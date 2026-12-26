@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0
+
+- Expand the interface to 13 languages: English, Arabic, German, Spanish, Latin American Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, and Turkish.
+- Detect regional language variants and fall back to the browser language or English.
+- Bundle all interface translations locally, including status messages and errors.
+- Use right-to-left dialog layout for Arabic and request cosmetic metadata in the detected language.
+
 ## 1.8.0
 
 - Detect the installer's own Fortnite.GG locker from the page.

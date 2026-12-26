@@ -35,12 +35,12 @@ class Element {
   close() { this.open = false; }
   remove() { this.removed = true; }
 }
-function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [] } = {}) {
+function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [], language = 'en', browserLanguage = 'en' } = {}) {
   let time = 0, nextTimer = 0;
   const timers = new Map();
   const listeners = new Map();
   const document = {
-    documentElement: { lang: 'en' }, frames: [], nodes: [], hidden: false,
+    documentElement: { lang: language }, frames: [], nodes: [], hidden: false,
     createElement(tag) { const node = new Element(tag, this); this.nodes.push(node); return node; },
     createElementNS(ns, tag) { return this.createElement(tag); },
     querySelector(selector) {
@@ -59,7 +59,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
   window.self = window; window.top = framed ? {} : window;
   const context = vm.createContext({
     URL, btoa, AbortController, console, document, window,
-    navigator: {}, location: { href: url, reload() {} },
+    navigator: { language: browserLanguage }, location: { href: url, reload() {} },
     Date: class extends Date { static now() { return time; } },
     setTimeout(fn, ms) { const id = ++nextTimer; timers.set(id, { fn, at: time + ms }); return id; },
     clearTimeout(id) { timers.delete(id); },
@@ -69,10 +69,11 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
     DOMParser: class { parseFromString() { throw Error('Unexpected HTML parse'); } }
   });
   const exports = `
-    globalThis.test = {config, valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved,
+    globalThis.test = {config, supportedLanguages, normalizeLanguage, lang, translations, tr,
+      valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved,
       deflateLocker, importLink, request, fetchData, collect, login, fresh,
       renderedLocker, descriptions, confirmImport, preview, once, pause,
-      launcher, close, dialog, ok, toggle, grid, tools, title, status,
+      launcher, close, dialog, ok, toggle, grid, tools, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -123,6 +124,70 @@ let groups = 0;
 async function check(name, run) { await run(); groups++; console.log('PASS', name); }
 
 (async () => {
+  await check('all 13 languages cover every interface message and preserve text boundaries', () => {
+    const codes = ['en', 'ar', 'de', 'es', 'es-419', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'tr'];
+    const pairs = new Map(Array.from(source.matchAll(/tr\('((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\)/g), match => [match[1], match[2]]));
+    assert(pairs.size >= 60);
+    assert.deepEqual(Array.from(harness().api.supportedLanguages), codes);
+    for (const language of codes) {
+      const { api } = harness({ language });
+      assert.equal(api.lang, language);
+      for (const [en, it] of pairs) {
+        const actual = api.tr(en, it);
+        assert.equal(typeof actual, 'string', language + ': ' + en);
+        assert(actual.trim(), language + ': ' + en);
+        if (language === 'en') assert.equal(actual, en);
+        else if (language === 'it') assert.equal(actual, it);
+        else {
+          assert(Object.hasOwn(api.translations[language], en), language + ': ' + en);
+          assert.equal(actual, api.translations[language][en]);
+        }
+        assert.equal(/^\s/.test(actual), /^\s/.test(en), language + ': leading boundary');
+        if (/\s$/.test(en)) assert(/\s$/.test(actual), language + ': trailing boundary');
+      }
+      assert.equal(api.tr('Future untranslated text'), 'Future untranslated text');
+    }
+  });
+  await check('regional language tags and browser fallback resolve consistently', () => {
+    for (const [language, expected] of [
+      ['es-419', 'es-419'], ['es_MX', 'es-419'], ['es-AR', 'es-419'], ['es-419-u-nu-latn', 'es-419'],
+      ['es-ES', 'es'], ['pt_BR', 'pt-BR'], ['PT-pt', 'pt-BR'], ['ja-JP', 'ja'],
+      ['ko-KR', 'ko'], ['ar-SA', 'ar'], ['fr-CA', 'fr'], ['EN-us', 'en']
+    ]) assert.equal(harness({ language }).api.lang, expected);
+    assert.equal(harness({ language: '', browserLanguage: 'pl-PL' }).api.lang, 'pl');
+    assert.equal(harness({ language: 'zh-CN', browserLanguage: 'ja-JP' }).api.lang, 'ja');
+    assert.equal(harness({ language: 'fr', browserLanguage: 'ru' }).api.lang, 'fr');
+    assert.equal(harness({ language: 'unknown', browserLanguage: 'unknown' }).api.lang, 'en');
+  });
+  await check('localized preview controls render for every language, with RTL only for Arabic', async () => {
+    const labels = { en: 'Import', ar: 'استيراد', de: 'Importieren', es: 'Importar', 'es-419': 'Importar', fr: 'Importer', it: 'Importa', ja: 'インポート', ko: '가져오기', pl: 'Importuj', 'pt-BR': 'Importar', ru: 'Импорт', tr: 'İçe aktar' };
+    for (const [language, label] of Object.entries(labels)) {
+      const h = harness({ language }), controller = h.start();
+      assert.equal(h.api.launcher.textContent, label);
+      assert.equal(h.api.dialog.lang, language);
+      assert.equal(h.api.dialog.dir, language === 'ar' ? 'rtl' : 'ltr');
+      const preview = h.api.preview([
+        { id: 1, name: 'Example A', type: 'Outfit', known: true },
+        { id: 2, name: 'Example B', type: 'Outfit', known: false }
+      ], 10000, controller.signal);
+      assert.equal(h.api.count.textContent, h.api.tr('Selected: ', 'Selezionati: ') + '1 / 2');
+      assert.equal(h.api.ok.textContent, h.api.tr('Import (', 'Importa (') + '1)');
+      controller.abort(); assert.deepEqual(Array.from(await preview), []);
+      assert.equal(h.timers.size, 0);
+    }
+  });
+  await check('public cosmetic requests use the detected locale without account credentials', async () => {
+    for (const language of harness().api.supportedLanguages) {
+      const h = harness({ language }), controller = h.start(); let calls = 0;
+      h.replace('request', async (url, auth, body) => {
+        calls++; assert.equal(new URL(url).searchParams.get('language'), language);
+        assert.equal(auth, undefined); assert.equal(body, undefined);
+        return { data: [{ id: 'example', name: 'Example', type: { displayValue: 'Example type' } }] };
+      });
+      const rows = await h.api.descriptions([1], new Map([[1, { key: 'example', prefix: 'AthenaCharacter' }]]), controller.signal);
+      assert.equal(rows[0].known, true); assert.equal(calls, 1);
+    }
+  });
   await check('startup scope, license, and all numeric safety settings', () => {
     for (const options of [
       { url: 'https://fortnite.gg/shop?id=2' },

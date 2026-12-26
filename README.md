@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.8.0</code> &nbsp;·&nbsp; English &amp; Italiano &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.9.0</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -33,7 +33,18 @@
 | **Automatic account setup** | Detects your own locker and reads the Epic profile date at runtime. No IDs or dates to edit. |
 | **Collections of different sizes** | Supports small collections, verified empty lockers, and larger first imports. |
 | **Compact item cards** | Images capped at 104 pixels, with smaller names and a responsive grid. |
-| **English and Italian** | The interface follows your Fortnite.GG page language. |
+| **13 languages** | Automatic language detection, regional variants, and right-to-left layout for Arabic. |
+
+<details>
+<summary><strong>Supported languages</strong></summary>
+
+English · العربية · Deutsch · Español · Español (Latinoamérica) · Français · Italiano · 日本語 · 한국어 · Polski · Português (Brasil) · Русский · Türkçe
+
+The interface uses the Fortnite.GG page language, then the browser language, with English as the fallback. Translations cover controls, status messages, and errors. Public cosmetic metadata requests use the detected language too.
+
+All UI translations are bundled in the userscript; no translation files are downloaded.
+
+</details>
 
 ## Install
 
@@ -133,7 +144,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 19 check groups passed, including 254 compression round trips. Coverage includes dynamic locker detection, small and empty lockers, larger first imports, profile ownership, date validation, cancellation, deadlines, foreground-tab arguments, selected-only merging, confirmation retries, and submission guards.
+**Local validation:** 23 check groups passed, including translation coverage for all 13 languages and 254 compression round trips. Coverage includes regional language detection, Arabic RTL, localized metadata requests, dynamic locker detection, small and empty lockers, larger first imports, profile ownership, date validation, cancellation, deadlines, foreground-tab arguments, selected-only merging, confirmation retries, and submission guards.
 
 The suite was run with Node.js 26.15.1. It does not sign in or perform a live import; actual browser focus, layout, and userscript-manager behavior require browser testing.
 
