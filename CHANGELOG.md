@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.1
+
+- Fix Sprite imports stopping with error S06 when the Sprites page is in list view with a season or other filter active. Fortnite.GG removes filtered Sprites from the page in that view, so the first comparison now uses a freshly downloaded copy, like every later one.
+
 ## 1.12.0
 
 - Redesign the locker preview to match the Sprite preview, using Fortnite.GG's own stylesheets. New items appear as cards grouped by type, each group with its own select button.

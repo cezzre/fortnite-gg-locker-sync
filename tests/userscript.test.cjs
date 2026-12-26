@@ -730,9 +730,10 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   function prepareSpriteFlow(h, { selected = [1], expires = 3600000, conflict = false, failWrite = false, failAt = 0, target = 3, stamps } = {}) {
     const before = fakeSnapshot(), saved = { id: 1, key: 'example:base', level: 1, stamps: 2 };
     let reads = 0, previewed = false, posts = 0;
-    h.replace('readSpriteId', () => '424242'); h.replace('spriteSnapshot', () => before);
+    h.replace('readSpriteId', () => '424242'); // The open page may lack filtered cards (list view); the flow must not read it.
+    h.replace('spriteSnapshot', () => { throw Error('open page read'); });
     h.replace('login', async (signal, sprites) => { assert.equal(sprites, true); return { account_id: account, access_token: 'eg1~synthetic', displayName: 'Synthetic account' }; });
-    h.replace('collectSprites', async () => ({ incoming: new Map([[1, { level: target, currentLevel: target, xp: 1000, mastered: target === 5, stamps }]]), skipped: new Set(), incomplete: new Set(), expires }));
+    h.replace('collectSprites', async (session, snapshot) => (assert.equal(snapshot, before), { incoming: new Map([[1, { level: target, currentLevel: target, xp: 1000, mastered: target === 5, stamps }]]), skipped: new Set(), incomplete: new Set(), expires }));
     h.replace('preview', async rows => {
       assert.equal(posts, 0); assert.equal(rows.length, 1); assert.equal(Object.hasOwn(rows[0].patch, 'stamps'), stamps !== undefined);
       previewed = true; return selected;
@@ -758,7 +759,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   await check('Sprite import previews first, rereads, posts selected fields once, and confirms with read-only requests', async () => {
     const h = spriteHarness(), flow = prepareSpriteFlow(h);
     await h.api.launcher.onclick({ isTrusted: true });
-    assert.equal(flow.posts, 1); assert.equal(flow.reads, 4);
+    assert.equal(flow.posts, 1); assert.equal(flow.reads, 5);
     assert.equal(h.api.status.textContent, 'Sprites updated: 1.'); assert.equal(h.api.close.textContent, 'Reload');
     assert.equal(h.document.frames.length, 0); assert.equal(h.api.state().active, false);
   });

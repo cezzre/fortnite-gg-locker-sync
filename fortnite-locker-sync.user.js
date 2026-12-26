@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.12.0
+// @version      1.12.1
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -1425,8 +1425,10 @@ async function confirmSprites(rows,id,signal){
   throw new Error(st('failure'));
 }
 async function onceSprites(id,signal){
-  const initial=spriteSnapshot();
-  if(initial.id!==id)throw new Error(st('own'));
+  // Never read the open page: its list view detaches every family outside the
+  // active filters, so its cards can be incomplete. Downloaded HTML has them all.
+  const initial=await freshSprites(id,signal);
+  assertRunning(signal);
   status.textContent=tr('Connecting to Epic Games…','Connessione a Epic…');
   const session=await login(signal,true);
   assertRunning(signal);
