@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.9.0</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.9.1</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -48,11 +48,13 @@ All UI translations are bundled in the userscript; no translation files are down
 
 ## Install
 
-1. **Get a userscript manager.** Use [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/), or another manager providing `GM_xmlhttpRequest` and `GM.openInTab`.
-2. **Install the script.** Open [fortnite-locker-sync.user.js](fortnite-locker-sync.user.js), choose **Raw** on GitHub, and accept the installation in your manager. You can also paste the complete file into a new userscript.
+1. **Get a userscript manager.** Use [Userscripts for Safari](https://github.com/quoid/userscripts), [Violentmonkey](https://violentmonkey.github.io/), or another manager providing `GM.xmlHttpRequest` or `GM_xmlhttpRequest`, plus `GM.openInTab`.
+2. **Install the script.** Open the [raw userscript](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js) and accept the installation in your manager. In Userscripts, open the Safari extension popup to access its installation prompt. You can also paste the complete file into a new userscript.
 3. **Open your locker.** Sign in to [Fortnite.GG](https://fortnite.gg/locker) and open your own locker using its locker link.
 
-> **Updating?** Replace the older copy of this script. Updates are manual; automatic update and download URLs are disabled.
+> **Updating from v1.9.0 or earlier?** Reinstall once from the raw link: those versions disabled remote updates. Starting with v1.9.1, the script provides GitHub update and download URLs.
+
+**Violentmonkey:** enable its script-update checks and automatic updates in the extension settings. **Userscripts:** the extension periodically checks for updates and shows them in its popup; applying an available update can require confirmation, depending on the installed version. See the [Userscripts update documentation](https://github.com/quoid/userscripts#metadata).
 
 ## Use
 
@@ -144,7 +146,9 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 23 check groups passed, including translation coverage for all 13 languages and 254 compression round trips. Coverage includes regional language detection, Arabic RTL, localized metadata requests, dynamic locker detection, small and empty lockers, larger first imports, profile ownership, date validation, cancellation, deadlines, foreground-tab arguments, selected-only merging, confirmation retries, and submission guards.
+**Local validation:** 26 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes regional language detection, Arabic RTL, localized metadata requests, dynamic locker detection, small and empty lockers, larger first imports, profile ownership, date validation, cancellation, deadlines, foreground-tab arguments, selected-only merging, confirmation retries, and submission guards.
+
+For a release, increment `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). Publish both files to `main`; the tests reject mismatched metadata. Update checks follow the userscript manager's schedule and settings.
 
 The suite was run with Node.js 26.15.1. It does not sign in or perform a live import; actual browser focus, layout, and userscript-manager behavior require browser testing.
 

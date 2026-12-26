@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.1
+
+- Match the Import button's dimensions and baseline to the adjacent native locker button; position the Epic icon without changing the text line height.
+- Support modern `GM.xmlHttpRequest` and legacy `GM_xmlhttpRequest` transports, preserving cancellation and request deadlines.
+- Add GitHub update/download URLs and a matching metadata file for userscript-manager update checks.
+
 ## 1.9.0
 
 - Expand the interface to 13 languages: English, Arabic, German, Spanish, Latin American Spanish, French, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, and Turkish.

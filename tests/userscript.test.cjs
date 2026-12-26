@@ -12,6 +12,8 @@ assert(source.includes(license), 'The userscript must retain the MIT license not
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 class Element {
+  get textContent() { return this._text + this.children.map(node => node.textContent || '').join(''); }
+  set textContent(value) { this._text = String(value); if (this.children) this.children = []; }
   constructor(tag, document) {
     this.tag = tag; this.document = document; this.children = []; this.style = {};
     this.hidden = false; this.disabled = false; this.textContent = ''; this.open = false;
@@ -124,6 +126,42 @@ let groups = 0;
 async function check(name, run) { await run(); groups++; console.log('PASS', name); }
 
 (async () => {
+  await check('update metadata matches the userscript and points to the public distribution files', () => {
+    const header = source.slice(0, source.indexOf('// ==/UserScript==') + '// ==/UserScript=='.length) + '\n';
+    assert.equal(fs.readFileSync(path.join(root, 'fortnite-locker-sync.meta.js'), 'utf8'), header);
+    assert.match(header, /@updateURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/main\/fortnite-locker-sync\.meta\.js/);
+    assert.match(header, /@downloadURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/main\/fortnite-locker-sync\.user\.js/);
+    assert.match(header, /@grant\s+GM\.xmlHttpRequest/);
+    assert.match(header, /@grant\s+GM_xmlhttpRequest/);
+  });
+  await check('modern GM requests work with promise-only and callback-plus-promise transports', async () => {
+    for (const callbacks of [false, true]) {
+      const h = harness(), controller = h.start(); let calls = 0;
+      h.context.GM.xmlHttpRequest = details => {
+        calls++; assert.equal(details.anonymous, true); assert.equal(details.redirect, 'error');
+        const response = { status: 200, responseText: '{"ok":true}' };
+        const promise = Promise.resolve().then(() => { if (callbacks) details.onload(response); return response; });
+        promise.abort = () => {}; return promise;
+      };
+      const data = await h.api.request('https://example.invalid/test', undefined, undefined, controller.signal);
+      assert.equal(data.ok, true); assert.equal(calls, 1); assert.equal(h.timers.size, 0);
+    }
+  });
+  await check('modern request cancellation and rejected promises preserve cleanup', async () => {
+    const h = harness(), controller = h.start(); let aborts = 0;
+    h.context.GM.xmlHttpRequest = () => {
+      let reject;
+      const promise = new Promise((resolve, rej) => { reject = rej; });
+      promise.abort = () => { aborts++; reject(Error('aborted')); }; return promise;
+    };
+    const canceled = assert.rejects(h.api.request('https://example.invalid/test', undefined, undefined, controller.signal), signalError);
+    controller.abort(); await canceled; await flush();
+    assert.equal(aborts, 1); assert.equal(h.timers.size, 0);
+    const other = h.start();
+    h.context.GM.xmlHttpRequest = () => Promise.reject(Error('transport error'));
+    await assert.rejects(h.api.request('https://example.invalid/test', undefined, undefined, other.signal), /Could not connect/);
+    assert.equal(h.timers.size, 0);
+  });
   await check('all 13 languages cover every interface message and preserve text boundaries', () => {
     const codes = ['en', 'ar', 'de', 'es', 'es-419', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'tr'];
     const pairs = new Map(Array.from(source.matchAll(/tr\('((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\)/g), match => [match[1], match[2]]));
