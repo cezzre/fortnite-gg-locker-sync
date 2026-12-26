@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.10.2
+// @version      1.10.3
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -1347,6 +1347,22 @@ function stampLabel(value){
     value&1?'First Edition':'',value&2?'Victory Royale':''
   ].filter(Boolean).join(' + ');
 }
+const spritePreviewLabels={
+ en:['Before','After','Not owned','Owned','Yes','No','Collection','Level on Fortnite.GG','Changes'],
+ it:['Prima','Dopo','Non posseduto','Posseduto','Sì','No','Collezione','Livello su Fortnite.GG','Modifiche'],
+ ar:['قبل','بعد','غير مملوك','مملوك','نعم','لا','المجموعة','المستوى على Fortnite.GG','التغييرات'],
+ de:['Vorher','Nachher','Nicht im Besitz','Im Besitz','Ja','Nein','Sammlung','Level auf Fortnite.GG','Änderungen'],
+ es:['Antes','Después','No obtenido','Obtenido','Sí','No','Colección','Nivel en Fortnite.GG','Cambios'],
+ 'es-419':['Antes','Después','No obtenido','Obtenido','Sí','No','Colección','Nivel en Fortnite.GG','Cambios'],
+ fr:['Avant','Après','Non possédé','Possédé','Oui','Non','Collection','Niveau sur Fortnite.GG','Modifications'],
+ ja:['変更前','変更後','未所持','所持','はい','いいえ','コレクション','Fortnite.GGのレベル','変更内容'],
+ ko:['변경 전','변경 후','미보유','보유','예','아니요','컬렉션','Fortnite.GG 레벨','변경 사항'],
+ pl:['Przed','Po','Nieposiadany','Posiadany','Tak','Nie','Kolekcja','Poziom w Fortnite.GG','Zmiany'],
+ 'pt-BR':['Antes','Depois','Não obtido','Obtido','Sim','Não','Coleção','Nível no Fortnite.GG','Alterações'],
+ ru:['До','После','Нет в коллекции','В коллекции','Да','Нет','Коллекция','Уровень на Fortnite.GG','Изменения'],
+ tr:['Önce','Sonra','Sahip değil','Sahip','Evet','Hayır','Koleksiyon','Fortnite.GG seviyesi','Değişiklikler']
+};
+const sp=index=>(spritePreviewLabels[lang]||spritePreviewLabels.en)[index];
 function spritePlan(snapshot,incoming){
   const rows=[];
   for(const [id,source] of incoming){
@@ -1356,6 +1372,14 @@ function spritePlan(snapshot,incoming){
     if(before.level!==source.level)patch.level=source.level;
     if(source.stamps!==undefined&&before.stamps!==source.stamps)patch.stamps=source.stamps;
     if(!Object.keys(patch).length)continue;
+    const changes=[];
+    if(Object.hasOwn(patch,'level')){
+      if(before.level<0)changes.push({label:sp(6),before:sp(2),after:sp(3)});
+      if((before.level===5)!==source.mastered)
+        changes.push({label:st('mastery'),before:sp(before.level===5?4:5),after:sp(source.mastered?4:5)});
+      changes.push({label:sp(7),before:before.level<0?'—':String(before.level),after:String(source.level)});
+    }
+    if(Object.hasOwn(patch,'stamps'))changes.push({label:st('stamps'),before:stampLabel(before.stamps),after:stampLabel(source.stamps)});
     const lines=[];
     if(Object.hasOwn(patch,'level')){
       lines.push('Fortnite.GG: '+(before.level<0?'—':before.level)+' → '+source.level,
@@ -1368,7 +1392,7 @@ function spritePlan(snapshot,incoming){
       lines.push(st('stamps')+': '+stampLabel(before.stamps)+' → '+stampLabel(source.stamps));
     else if(source.stamps===undefined)lines.push(st('stamps')+': '+st('unknown'));
     rows.push({id,key:before.key,name:before.name,type:lines.join('\n'),img:before.img,href:'/sprites/'+id,
-      known:true,isSprite:true,before:{level:before.level,stamps:before.stamps},patch,source});
+      known:true,isSprite:true,changes,before:{level:before.level,stamps:before.stamps},patch,source});
   }
   return rows.sort((a,b)=>a.id-b.id);
 }
@@ -1518,7 +1542,15 @@ img{display:block;width:100%;max-width:104px;margin:0 auto;aspect-ratio:1;object
 strong,small{display:block;padding:0 9px;overflow-wrap:anywhere}
 strong{font:16px/1.15 fn,Impact,sans-serif;margin:8px 0 4px;text-transform:uppercase}
 small{font-size:14px;color:#dcdee5;padding-bottom:9px;white-space:pre-line}
-.grid.sprites{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
+.grid.sprites{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.sprite-reason{font-weight:bold;color:#fce51e;padding:4px 10px 8px}
+.changes{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed;margin:4px 0 10px}
+.changes th,.changes td{padding:8px;text-align:start;overflow-wrap:anywhere;border-bottom:1px solid #ffffff18}
+.changes thead{background:#24262b}
+.changes th:first-child{width:38%}
+.changes td:last-child{background:#243e35;color:#c5f8dc;font-weight:bold}
+.sprite-context{font-size:12px;padding:4px 10px 10px;color:#bfc3cc}
+@media(max-width:410px){.grid.sprites{grid-template-columns:minmax(0,1fr)}}
 a{display:block;font-size:14px;text-decoration:none;padding:9px;color:#9ad9ff}
 a:hover{text-decoration:underline}
 footer{padding:14px 20px;background:#24262b;justify-content:flex-end}
@@ -1566,7 +1598,21 @@ function preview(rows,expires,signal){
       if(r.isSprite){if(r.img)img.src=r.img;else img.hidden=true}
       else img.src='/img/items/'+r.id+'/icon.jpg';
       link.href=r.isSprite?r.href:'/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
-      label.append(img,check,el('strong',r.name),el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
+      label.append(img,check,el('strong',r.name));
+      if(r.isSprite){
+        label.append(el('div',r.changes.map(change=>change.label).join(' · '),'sprite-reason'));
+        const table=el('table','','changes'),head=el('thead'),heading=el('tr'),body=el('tbody');
+        for(const text of [sp(8),sp(0),sp(1)]){const th=el('th',text);th.setAttribute('scope','col');heading.append(th)}
+        head.append(heading);
+        for(const change of r.changes){
+          const row=el('tr'),name=el('th',change.label);name.setAttribute('scope','row');
+          row.append(name,el('td',change.before),el('td',change.after));body.append(row);
+        }
+        table.append(head,body);label.append(table);
+        label.append(el('div',st('level')+': '+r.source.currentLevel+' · XP '+r.source.xp+' · '+st('mastery')+': '+sp(r.source.mastered?4:5),'sprite-context'));
+        if(r.source.stamps===undefined)label.append(el('div',st('stamps')+': '+st('unknown'),'sprite-context'));
+        if(!r.source.mastered&&r.source.currentLevel===5)label.append(el('div',st('capped'),'sprite-context'));
+      }else label.append(el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
       tile.append(label,link);grid.append(tile);
     }
     let settled=false;

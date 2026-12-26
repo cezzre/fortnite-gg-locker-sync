@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.3
+
+- Replace Sprite preview shorthand with localized Before/After comparison tables and explicit ownership and permanent mastery states.
+- Highlight changed fields and keep current Epic progress in a separate context line.
+
 ## 1.10.2
 
 - Show only changed fields on Sprite preview cards so stamp-only differences are distinguishable from level or mastery corrections. Identical variants remain excluded.
