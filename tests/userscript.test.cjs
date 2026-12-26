@@ -78,7 +78,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      launcher, close, dialog, ok, toggle, grid, tools, title, status, count,
+      launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -221,6 +221,24 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       controller.abort(); assert.deepEqual(Array.from(await preview), []);
       assert.equal(h.timers.size, 0);
     }
+  });
+  await check('locker preview groups items by type, keeps unnamed items last, and shares the site stylesheets', async () => {
+    const h = harness(), controller = h.start(), { api } = h;
+    assert.deepEqual(h.document.nodes.filter(node => node.tag === 'link').map(node => node.href),
+      ['https://fortnite.gg/css/global.css', 'https://fortnite.gg/css/sprites.css']);
+    const pending = api.preview([
+      { id: 1, name: 'Unnamed', type: 'AthenaDance', known: false }, { id: 2, name: 'Wave', type: 'Emote', known: true },
+      { id: 3, name: 'Dance', type: 'Emote', known: true }, { id: 4, name: 'Knight', type: 'Outfit', known: true }
+    ], 10000, controller.signal);
+    assert.deepEqual(h.document.nodes.filter(node => node.tag === 'h3').map(node => node.textContent), ['Emote 2', 'Outfit 1', 'ID only 1']);
+    assert.equal(api.toggle.hidden, false); assert.equal(api.ok.textContent, 'Import (3)');
+    const [emotes] = h.document.nodes.filter(node => node.className === 'sprite-chip' && node !== api.toggle);
+    assert.equal(emotes.textContent, 'Deselect all'); emotes.onclick();
+    assert.equal(api.ok.textContent, 'Import (1)'); assert.equal(emotes.textContent, 'Select all');
+    api.toggle.onclick(); assert.equal(api.ok.textContent, 'Import (4)');
+    api.toggle.onclick(); assert.equal(api.ok.disabled, true); emotes.onclick();
+    api.ok.onclick({ isTrusted: true }); assert.deepEqual(Array.from(await pending).sort(), [2, 3]);
+    assert.equal(api.toggle.hidden, true);
   });
   await check('public cosmetic requests use the detected locale without account credentials', async () => {
     for (const language of harness().api.supportedLanguages) {
@@ -809,8 +827,8 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     const picks = h.document.nodes.filter(node => node.className === 'checkbox-v2 pick');
     assert.deepEqual(picks.map(node => node.checked), [true, true, true, false, false]);
     assert.equal(api.ok.textContent, 'Import (3)');
-    const buttons = h.document.nodes.filter(node => node.className === 'sprite-chip');
-    assert.equal(buttons.length, 3); buttons[2].onclick();
+    const buttons = h.document.nodes.filter(node => node.className === 'sprite-chip' && node !== api.toggle);
+    assert.equal(api.toggle.hidden, true); assert.equal(buttons.length, 3); buttons[2].onclick();
     assert.equal(api.ok.textContent, 'Import (5)'); buttons[2].onclick(); buttons[0].onclick();
     assert.equal(api.ok.textContent, 'Import (2)');
     api.ok.onclick({ isTrusted: true });

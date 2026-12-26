@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.0
+
+- Redesign the locker preview to match the Sprite preview, using Fortnite.GG's own stylesheets. New items appear as cards grouped by type, each group with its own select button.
+- Collect items without a name in a separate "ID only" group at the end, still unselected by default.
+- Use one shared style for both import dialogs.
+
 ## 1.11.0
 
 - Redesign the Sprite preview with Fortnite.GG's own stylesheets, artwork, stamps and buttons. Changes are grouped as New, Improved and Going down, each with a plain description and its own select button. Exact Epic level, XP and before/after values appear when hovering over a row.

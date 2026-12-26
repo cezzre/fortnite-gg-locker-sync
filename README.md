@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.11.0</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.12.0</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -28,13 +28,13 @@
 
 | | |
 | :--- | :--- |
-| **Preview before importing** | See item images, names, and categories before confirming. |
+| **Preview before importing** | See new items as cards grouped by category before confirming. |
 | **Choose individual additions** | Import your selection while preserving existing locker items. |
 | **Sprite sync** | Preview levels, permanent mastery, and stamps across four season modules. |
 | **Preserve unknown stamps** | Missing or unsupported Epic stamp values never overwrite Fortnite.GG stamps. |
 | **Automatic account setup** | Detects your own locker and reads the Epic profile date at runtime. No IDs or dates to edit. |
 | **Collections of different sizes** | Supports small collections, verified empty lockers, and larger first imports. |
-| **Compact item cards** | Images capped at 104 pixels, with smaller names and a responsive grid. |
+| **Native look** | Both previews reuse Fortnite.GG's own fonts, cards, and buttons in a responsive layout. |
 | **13 languages** | Automatic language detection, regional variants, and right-to-left layout for Arabic. |
 
 <details>
@@ -79,7 +79,7 @@ Open your own **Sprites collection** and click **Import**. The script signs in d
 | **Going down** | Sprites that would lose a level, mastery, or a stamp because Epic reports less than Fortnite.GG. **Not selected** unless you choose them. |
 | **Old value → new value** | The destination change you are approving. Fortnite.GG represents mastery as level 5. |
 
-Hover over a row for the exact Epic level, XP, and before/after values. The preview uses Fortnite.GG's own stylesheets, already loaded by the page.
+Hover over a row for the exact Epic level, XP, and before/after values. Both previews use Fortnite.GG's own stylesheets.
 
 **Mastery and levels:** a permanently mastered Sprite is imported as level 5 to preserve its Mastered status on Fortnite.GG, while its actual Epic level remains available when hovering over its row. For a level-5 Sprite that has not earned permanent mastery, the destination is capped at level 4 and explained in the preview. Fortnite.GG cannot independently represent both current level and permanent mastery.
 
@@ -173,7 +173,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 44 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
+**Local validation:** 45 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
 
 For a release, increment `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). Publish both files to `main`; the tests reject mismatched metadata. Update checks follow the userscript manager's schedule and settings.
 

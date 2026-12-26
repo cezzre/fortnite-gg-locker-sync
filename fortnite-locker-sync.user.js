@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.11.0
+// @version      1.12.0
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -103,8 +103,7 @@ const translations={
     "Deselect all": "إلغاء تحديد الكل",
     "Select all": "تحديد الكل",
     "Selected: ": "العناصر المحددة: ",
-    "Details ↗": "التفاصيل ↗",
-    " · ID only": " · المعرّف فقط",
+    "ID only": "المعرّف فقط",
     "Checking locker…": "جارٍ التحقق من الخزانة…",
     "Locker changed. Reload and try again.": "تغيرت الخزانة. أعد تحميل الصفحة وحاول مجددًا.",
     "Connecting to Epic Games…": "جارٍ الاتصال بـ Epic Games…",
@@ -168,8 +167,7 @@ const translations={
     "Deselect all": "Auswahl aufheben",
     "Select all": "Alle auswählen",
     "Selected: ": "Ausgewählt: ",
-    "Details ↗": "Details ↗",
-    " · ID only": " · nur ID",
+    "ID only": "nur ID",
     "Checking locker…": "Spind wird überprüft…",
     "Locker changed. Reload and try again.": "Spind geändert. Lade die Seite neu und versuche es erneut.",
     "Connecting to Epic Games…": "Verbindung zu Epic Games wird hergestellt…",
@@ -233,8 +231,7 @@ const translations={
     "Deselect all": "Deseleccionar todo",
     "Select all": "Seleccionar todo",
     "Selected: ": "Seleccionados: ",
-    "Details ↗": "Detalles ↗",
-    " · ID only": " · solo ID",
+    "ID only": "solo ID",
     "Checking locker…": "Comprobando la taquilla…",
     "Locker changed. Reload and try again.": "La taquilla ha cambiado. Recarga la página e inténtalo de nuevo.",
     "Connecting to Epic Games…": "Conectando con Epic Games…",
@@ -298,8 +295,7 @@ const translations={
     "Deselect all": "Deseleccionar todo",
     "Select all": "Seleccionar todo",
     "Selected: ": "Seleccionados: ",
-    "Details ↗": "Detalles ↗",
-    " · ID only": " · solo ID",
+    "ID only": "solo ID",
     "Checking locker…": "Comprobando el casillero…",
     "Locker changed. Reload and try again.": "El casillero cambió. Recarga la página e inténtalo de nuevo.",
     "Connecting to Epic Games…": "Conectando con Epic Games…",
@@ -363,8 +359,7 @@ const translations={
     "Deselect all": "Tout désélectionner",
     "Select all": "Tout sélectionner",
     "Selected: ": "Sélectionnés : ",
-    "Details ↗": "Détails ↗",
-    " · ID only": " · ID uniquement",
+    "ID only": "ID uniquement",
     "Checking locker…": "Vérification du casier…",
     "Locker changed. Reload and try again.": "Le casier a changé. Rechargez la page et réessayez.",
     "Connecting to Epic Games…": "Connexion à Epic Games…",
@@ -428,8 +423,7 @@ const translations={
     "Deselect all": "すべて選択解除",
     "Select all": "すべて選択",
     "Selected: ": "選択済み: ",
-    "Details ↗": "詳細 ↗",
-    " · ID only": " · IDのみ",
+    "ID only": "IDのみ",
     "Checking locker…": "ロッカーを確認しています…",
     "Locker changed. Reload and try again.": "ロッカーが変更されました。再読み込みしてもう一度お試しください。",
     "Connecting to Epic Games…": "Epic Gamesに接続しています…",
@@ -493,8 +487,7 @@ const translations={
     "Deselect all": "모두 선택 해제",
     "Select all": "모두 선택",
     "Selected: ": "선택됨: ",
-    "Details ↗": "자세히 ↗",
-    " · ID only": " · ID만 표시",
+    "ID only": "ID만 표시",
     "Checking locker…": "보관함 확인 중…",
     "Locker changed. Reload and try again.": "보관함이 변경되었습니다. 새로고침한 후 다시 시도해 주세요.",
     "Connecting to Epic Games…": "Epic Games에 연결 중…",
@@ -558,8 +551,7 @@ const translations={
     "Deselect all": "Odznacz wszystko",
     "Select all": "Zaznacz wszystko",
     "Selected: ": "Wybrano: ",
-    "Details ↗": "Szczegóły ↗",
-    " · ID only": " · tylko ID",
+    "ID only": "tylko ID",
     "Checking locker…": "Sprawdzanie szafki…",
     "Locker changed. Reload and try again.": "Szafka się zmieniła. Odśwież stronę i spróbuj ponownie.",
     "Connecting to Epic Games…": "Łączenie z Epic Games…",
@@ -623,8 +615,7 @@ const translations={
     "Deselect all": "Desmarcar tudo",
     "Select all": "Selecionar tudo",
     "Selected: ": "Selecionados: ",
-    "Details ↗": "Detalhes ↗",
-    " · ID only": " · somente ID",
+    "ID only": "somente ID",
     "Checking locker…": "Verificando o vestiário…",
     "Locker changed. Reload and try again.": "O vestiário mudou. Recarregue a página e tente novamente.",
     "Connecting to Epic Games…": "Conectando à Epic Games…",
@@ -688,8 +679,7 @@ const translations={
     "Deselect all": "Снять выделение",
     "Select all": "Выбрать всё",
     "Selected: ": "Выбрано: ",
-    "Details ↗": "Подробнее ↗",
-    " · ID only": " · только ID",
+    "ID only": "только ID",
     "Checking locker…": "Проверка шкафчика…",
     "Locker changed. Reload and try again.": "Шкафчик изменился. Обновите страницу и попробуйте снова.",
     "Connecting to Epic Games…": "Подключение к Epic Games…",
@@ -753,8 +743,7 @@ const translations={
     "Deselect all": "Tüm seçimleri kaldır",
     "Select all": "Tümünü seç",
     "Selected: ": "Seçilen: ",
-    "Details ↗": "Ayrıntılar ↗",
-    " · ID only": " · yalnızca kimlik",
+    "ID only": "yalnızca kimlik",
     "Checking locker…": "Dolap kontrol ediliyor…",
     "Locker changed. Reload and try again.": "Dolap değişti. Sayfayı yenileyip tekrar dene.",
     "Connecting to Epic Games…": "Epic Games'e bağlanılıyor…",
@@ -1534,45 +1523,10 @@ launcher.title=isSprites?st('title'):tr('Import from Epic Games','Importa da Epi
 if(reorder)reorder.after(launcher);
 else (document.querySelector('.wishlist-card')||document.body).prepend(launcher);
 const host=el('div'),root=host.attachShadow({mode:'closed'}),style=el('style');
+// Both dialogs share this one style. They reuse Fortnite.GG's own stylesheets
+// and class names, so cards, chips, stamps and buttons follow the site. These
+// rules only lay out the dialog and keep it usable if a stylesheet fails to load.
 style.textContent=`
-*{box-sizing:border-box}
-dialog{background:#2f3136;color:white;font:16px/1.35 fn-normal,Helvetica,Arial,sans-serif;
- padding:0;border:1px solid #ffffff20;border-radius:14px;width:min(760px,94vw);max-width:94vw;
- max-height:90dvh;box-shadow:0 12px 64px #0009;color-scheme:dark}
-dialog[open]{display:flex;flex-direction:column}
-dialog:not(.wide){width:min(440px,94vw)}
-dialog::backdrop{background:#090b11bc}
-header,footer,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header{background:#24262b;padding:17px 20px;justify-content:space-between}
-h2{font:28px/1 fn,Impact,sans-serif;text-transform:uppercase;margin:4px 0 0}
-p{padding:16px 20px;margin:0;color:#e3e5ea;overflow-wrap:anywhere}
-button,a{cursor:pointer;color:inherit}
-button{border:0;background:#50545e;border-radius:8px;font:18px/25px fn,Impact,sans-serif;
- text-transform:uppercase;padding:7px 14px 3px;box-shadow:inset 0 2px #ffffff38,0 4px 10px #0003}
-button:hover:not(:disabled){filter:brightness(1.13)}
-button:disabled{opacity:.45;cursor:default}
-.primary{background:var(--fngg-yellow,#fce51e);color:#000;box-shadow:inset 0 2px #fff,0 4px 10px #0004}
-button:focus-visible,a:focus-visible,label:has(input:focus-visible){outline:3px solid white;outline-offset:2px}
-.tools{padding:0 20px 12px;justify-content:space-between}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;padding:5px 20px 18px;overflow:auto;min-height:0}
-article{min-width:0;background:#393c43;border-radius:8px;box-shadow:0 0 10px #0003;position:relative}
-label{position:relative;display:block;border-radius:8px;cursor:pointer}
-label:has(:checked){box-shadow:0 0 0 3px var(--fngg-yellow,#fce51e)}
-input{position:absolute;top:6px;inset-inline-start:6px;width:21px;height:21px;accent-color:var(--fngg-yellow,#fce51e);cursor:pointer}
-img{display:block;width:100%;max-width:104px;margin:0 auto;aspect-ratio:1;object-fit:cover;background:#23252a;border-radius:8px}
-strong,small{display:block;padding:0 9px;overflow-wrap:anywhere}
-strong{font:16px/1.15 fn,Impact,sans-serif;margin:8px 0 4px;text-transform:uppercase}
-small{font-size:14px;color:#dcdee5;padding-bottom:9px;white-space:pre-line}
-a{display:block;font-size:14px;text-decoration:none;padding:9px;color:#9ad9ff}
-a:hover{text-decoration:underline}
-footer{padding:14px 20px;background:#24262b;justify-content:flex-end}
-[hidden]{display:none!important}
-@media(max-width:410px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-`;
-// Sprites reuse Fortnite.GG's own stylesheets and class names, so cards, chips,
-// stamps and buttons follow the site. These rules only lay out the dialog and
-// keep it usable if a stylesheet fails to load.
-const spriteStyle=`
 dialog{--green:#6ee959;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.85,.2,1);--sprite-scale:1;
  width:min(440px,100% - 24px);max-width:none;max-height:min(860px,100dvh - 40px);margin:auto;padding:0;border:0;
  background:#24262b;color:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px -20px rgba(0,0,0,.85);
@@ -1580,8 +1534,8 @@ dialog{--green:#6ee959;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier
 dialog[open]{display:flex;flex-direction:column}
 dialog.wide{width:min(720px,100% - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-header{padding:20px 20px 0}
-h2{margin:0;font:22px/1 fn,sans-serif;text-transform:uppercase;text-shadow:none}
+header{display:flex;align-items:center;gap:12px;padding:20px 20px 0}
+h2{flex:1;margin:0;font:22px/1 fn,sans-serif;text-transform:uppercase;text-shadow:none}
 p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:anywhere}
 .sprites-meter-bar{flex:none;margin:0 20px 20px;--c:var(--fngg-yellow)}
 .groups{flex:1;min-height:0;padding:0 20px 20px;overflow:auto;scrollbar-color:#aaa transparent;scrollbar-width:thin}
@@ -1590,11 +1544,22 @@ p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:a
 .group h3{flex:1;margin:0;font:18px/1 fn,sans-serif;text-transform:uppercase}
 .group h3 span{color:#8e9297}
 .group.down h3{color:#ffb199}
-.group .sprite-chip{flex:none;border:0}
+.sprite-chip{flex:none;border:0}
+.sprites-grid{display:grid}
+.sprite-card{cursor:pointer}
 .sprites-grid.list-view{grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible}
-.list-view .sprite-card{align-items:center;padding-inline-end:14px;min-height:72px;cursor:pointer}
-.list-view .sprite-card:has(.pick:checked)::after{display:block;opacity:1;--ring:var(--fngg-yellow)}
-.list-view .sprite-card:has(.pick:focus-visible)::after{display:block;opacity:1;--ring:#fff}
+.list-view .sprite-card{align-items:center;padding-inline-end:14px;min-height:72px}
+.sprites-grid .sprite-card:has(.pick:checked)::after{display:block;opacity:1;--ring:var(--fngg-yellow)}
+.sprites-grid .sprite-card:has(.pick:focus-visible)::after{display:block;opacity:1;--ring:#fff}
+.sprites-grid.items{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.items .sprite-card{contain-intrinsic-size:auto 190px}
+.items .sprite-art{width:auto;aspect-ratio:4/5;padding:0;overflow:hidden;background:rgba(255,255,255,.05)}
+.items .sprite-art img,.items .sprite-card:hover .sprite-art img{width:100%;height:100%;object-fit:cover;filter:none}
+.items .sprite-card:hover .sprite-art img{transform:scale(1.05)}
+.items .sprite-body{gap:3px;padding:9px 10px 8px}
+.items .sprite-name{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.items .pick{position:absolute;top:8px;inset-inline-end:8px;z-index:4}
+.items .pick:not(:checked){background:rgba(0,0,0,.55)}
 .sprite-art{flex:none;align-self:stretch;width:84px}
 .list-view .sprite-body{gap:3px;justify-content:center}
 .list-view .sprite-name{align-self:flex-start;max-width:100%;font-size:16px}
@@ -1620,33 +1585,31 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  .result{flex-direction:column;align-items:flex-end;gap:3px;margin-inline-end:10px;padding:8px 0}
  .result .becomes,.result .crown{display:none}
  .sprite-art{width:66px}.list-view .sprite-card{padding-inline-end:10px}
+ .sprites-grid.items{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
  footer span{display:none}
 }
 `;
-if(isSprites)style.textContent=spriteStyle;
-const buttonClass=primary=>isSprites?(primary?'button':'button-grey'):primary?'primary':'';
 const dialog=el('dialog'),header=el('header'),title=el('h2',tr('Import from Epic Games','Importa da Epic Games')),
- status=el('p'),tools=el('div','','tools'),grid=el('div','',isSprites?'groups':'grid'),footer=el('footer'),
- close=el('button',tr('Cancel','Annulla'),buttonClass(false)),ok=el('button','',buttonClass(true)),toggle=el('button'),count=el('span'),
+ status=el('p'),grid=el('div','','groups'),footer=el('footer'),
+ close=el('button',tr('Cancel','Annulla'),'button-grey'),ok=el('button','','button'),toggle=el('button','','sprite-chip'),count=el('span'),
  meter=el('div','','sprites-meter-bar'),fill=el('i');
 dialog.setAttribute('lang',lang);
 dialog.setAttribute('dir',lang==='ar'?'rtl':'ltr');
 status.setAttribute('role','status');
 dialog.setAttribute('aria-label',tr('Import from Epic Games','Importa da Epic Games'));
-header.append(title);meter.append(fill);meter.hidden=true;
-if(isSprites){
-  footer.append(count,close,ok);
-  // Clone the page's links so the exact versions already in use are reused.
-  for(const link of document.querySelectorAll('link[rel="stylesheet"]')){
-    const url=new URL(link.href,siteBase);
-    if(url.origin!==siteBase||!/^\/css\/(?:global|sprites)\.css$/.test(url.pathname))continue;
-    const sheet=el('link');sheet.rel='stylesheet';sheet.href=url.href;root.append(sheet);
-  }
-}else{tools.append(count,toggle);footer.append(close,ok)}
-dialog.append(header,status,meter,tools,grid,footer);root.append(style,dialog);document.body.append(host);
+header.append(title,toggle);meter.append(fill);footer.append(count,close,ok);
+// Reuse the page's own link when it has one: that exact version is cached.
+// sprites.css holds the card style and is not linked on locker pages.
+for(const name of ['global','sprites']){
+  const sheet=el('link'),used=[...document.querySelectorAll('link[rel="stylesheet"]')].map(link=>new URL(link.href,siteBase))
+    .find(url=>url.origin===siteBase&&url.pathname==='/css/'+name+'.css');
+  sheet.rel='stylesheet';sheet.href=used?used.href:siteBase+'/css/'+name+'.css';root.append(sheet);
+}
+dialog.append(header,status,meter,grid,footer);root.append(style,dialog);document.body.append(host);
 let committed=false,reloadReady=false;
+clearList();
 function clearList(){
-  tools.hidden=grid.hidden=ok.hidden=meter.hidden=true;count.textContent='';
+  toggle.hidden=grid.hidden=ok.hidden=meter.hidden=true;count.textContent='';
   grid.replaceChildren();dialog.classList.remove('wide');
   ok.onclick=toggle.onclick=null;
 }
@@ -1660,49 +1623,45 @@ function preview(rows,expires,signal){
   return new Promise(resolve=>{
     if(signal.aborted){resolve([]);return}
     dialog.classList.add('wide');
-    grid.hidden=ok.hidden=false;tools.hidden=isSprites;
-    const chosen=new Set(rows.filter(r=>r.known).map(r=>r.id)),checks=[],groups=[];
+    grid.hidden=ok.hidden=false;
+    // One button for everything would sweep Sprite decreases in.
+    toggle.hidden=isSprites;
+    const chosen=new Set(rows.filter(r=>r.known).map(r=>r.id)),groups=[];
     function update(){
       ok.textContent=tr('Import (','Importa (')+chosen.size+')';ok.disabled=!chosen.size;
       toggle.textContent=chosen.size===rows.length?tr('Deselect all','Deseleziona tutti'):tr('Select all','Seleziona tutti');
       count.textContent=tr('Selected: ','Selezionati: ')+chosen.size+' / '+rows.length;
-      // Each group has its own button: one global button would sweep decreases in.
       for(const g of groups)g.button.textContent=g.items.every(([,id])=>chosen.has(id))?tr('Deselect all','Deseleziona tutti'):tr('Select all','Seleziona tutti');
     }
     function setAll(items,all){for(const [check,id] of items){check.checked=all;if(all)chosen.add(id);else chosen.delete(id)}update()}
-    for(const r of rows){
-      if(r.isSprite){spriteRow(r);continue}
-      const tile=el('article'),label=el('label'),check=el('input'),img=el('img'),link=el('a',tr('Details ↗','Dettagli ↗'));
-      check.type='checkbox';check.checked=chosen.has(r.id);checks.push([check,r.id]);
-      check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);update()};
-      img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};
-      img.src='/img/items/'+r.id+'/icon.jpg';
-      link.href='/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
-      label.append(img,check,el('strong',r.name),
-        el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
-      tile.append(label,link);grid.append(tile);
-    }
-    function spriteGroup(r){
-      let g=groups.find(x=>x.group===r.group);
+    function group(key,label,cls,listClass){
+      let g=groups.find(x=>x.key===key);
       if(g)return g;
-      const head=el('div','',r.group===2?'group down':'group'),name=el('h3',sp(r.group)+' '),list=el('div','','sprites-grid list-view');
-      g={group:r.group,items:[],list,button:el('button','','sprite-chip')};
-      name.append(el('span',String(rows.filter(x=>x.group===r.group).length)));
+      const head=el('div','',cls),name=el('h3',label+' ');
+      g={key,items:[],total:el('span'),list:el('div','','sprites-grid '+listClass),button:el('button','','sprite-chip')};
       g.button.onclick=()=>setAll(g.items,!g.items.every(([,id])=>chosen.has(id)));
-      head.append(name,g.button);grid.append(head,list);groups.push(g);
+      name.append(g.total);head.append(name,g.button);grid.append(head,g.list);groups.push(g);
       return g;
     }
-    function spriteRow(r){
-      const g=spriteGroup(r),card=el('label','','sprite-card'+(r.group===2?' down-row':'')),art=el('div','','sprite-art '+(r.theme||'')),
-        body=el('div','','sprite-body'),name=el('a',r.name,'sprite-name'),result=el('div','','result'),check=el('input','','checkbox-v2 pick');
+    // The selectable card shared by cosmetics and Sprites.
+    function card(g,r,img,href,note,cls,art,...extra){
+      const node=el('label','','sprite-card'+cls),picture=el('div','','sprite-art '+art),body=el('div','','sprite-body'),
+        name=el('a',r.name,'sprite-name'),check=el('input','','checkbox-v2 pick');
       check.type='checkbox';check.checked=chosen.has(r.id);check.setAttribute('aria-label',r.name);
       check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);update()};
-      g.items.push([check,r.id]);
-      if(r.img){const img=el('img');img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};img.src=r.img;art.append(img)}
-      name.href=r.href;name.target='_blank';name.rel='noopener noreferrer';
-      // Exact Epic level, XP and before/after values stay one hover away.
-      card.title=r.type;
-      body.append(name,el('div',r.notes.join(' · '),'note'));
+      g.items.push([check,r.id]);g.total.textContent=String(g.items.length);
+      if(img){const icon=el('img');icon.loading='lazy';icon.alt='';icon.onerror=()=>{icon.hidden=true};icon.src=img;picture.append(icon)}
+      name.href=href;name.target='_blank';name.rel='noopener noreferrer';
+      body.append(name);if(note)body.append(el('div',note,'note'));
+      node.append(picture,body,...extra,check);g.list.append(node);
+      return node;
+    }
+    function itemCard(r){
+      const g=r.known?group('type:'+r.type,r.type,'group','items'):group('unknown',tr('ID only','Solo ID'),'group','items');
+      card(g,r,'/img/items/'+r.id+'/icon.jpg','/cosmetics?id='+r.id,r.known?'':r.type+' · #'+r.id,'','').title=r.name+' · '+r.type+' · #'+r.id;
+    }
+    function spriteCard(r){
+      const down=r.group===2,g=group(r.group,sp(r.group),down?'group down':'group','list-view'),result=el('div','','result');
       if(r.patch.level!==undefined){
         const text=level=>level===5?sp(4):sp(3)+' '+level;
         if(r.before.level>0)result.append(el('span',text(r.before.level),'old'),el('span','→','becomes'));
@@ -1714,8 +1673,12 @@ function preview(rows,expires,signal){
         stamp.setAttribute('role','img');stamp.setAttribute('aria-label',(r.lost&bit?'− ':'+ ')+stampLabel(bit));
         stamp.title=stampLabel(bit);result.append(stamp);
       }
-      card.append(art,body,result,check);g.list.append(card);
+      // Exact Epic level, XP and before/after values stay one hover away.
+      card(g,r,r.img,r.href,r.notes.join(' · '),down?' down-row':'',r.theme||'',result).title=r.type;
     }
+    // Items without a name come last, in a group of their own.
+    if(isSprites)rows.forEach(spriteCard);
+    else for(const known of [true,false])rows.filter(r=>r.known===known).forEach(itemCard);
     let settled=false;
     function finish(ids){
       if(settled)return;
@@ -1726,7 +1689,7 @@ function preview(rows,expires,signal){
     const onAbort=()=>finish([]);
     const timer=setTimeout(()=>finish([]),Math.max(1,expires-Date.now()));
     signal.addEventListener('abort',onAbort,{once:true});
-    toggle.onclick=()=>setAll(checks,chosen.size!==rows.length);
+    toggle.onclick=()=>setAll(groups.flatMap(g=>g.items),chosen.size!==rows.length);
     ok.onclick=e=>{if(e.isTrusted&&active&&chosen.size)finish(Date.now()<expires?[...chosen]:[])};
     update();
   });
@@ -1791,7 +1754,7 @@ launcher.onclick=async e=>{
   const controller=new AbortController();
   runController=controller;
   const {signal}=controller;
-  launcher.disabled=true;active=true;committed=false;reloadReady=false;close.className=buttonClass(false);
+  launcher.disabled=true;active=true;committed=false;reloadReady=false;close.className='button-grey';
   clearList();close.textContent=tr('Cancel','Annulla');title.textContent=isSprites?st('title'):tr('Import from Epic Games','Importa da Epic Games');
   try{
     dialog.showModal();
@@ -1812,7 +1775,7 @@ launcher.onclick=async e=>{
     controller.abort();runController=null;
     active=committed=false;clearList();
     close.disabled=launcher.disabled=false;
-    close.className=buttonClass(reloadReady);
+    close.className=reloadReady?'button':'button-grey';
     close.textContent=reloadReady?tr('Reload','Ricarica'):tr('Close','Chiudi');
   }
 };

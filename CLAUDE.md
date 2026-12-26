@@ -67,7 +67,7 @@ These protect users' collections and credentials. Do not relax them for convenie
   - `tr('English','Italiano')` for general text. Pass both as single-quoted literals, since the tests find them by regex, and add the English string as a key in the 11 other `translations` blocks. Preserve leading and trailing spaces; strings are concatenated.
   - `st('key')` for Sprite text and `sp(index)` for preview labels. Both are **positional arrays**: append at the end, in every language.
 - Each Sprite validation failure has its own `spriteError('Sxx')` code. Give new checks a new code.
-- The Sprite dialog clones the page's `global.css` and `sprites.css` into its shadow root and reuses their class names; `spriteStyle` only adds layout. Check new class names against those files (`.arrow`, for example, is already taken). The locker dialog keeps its own `style`.
+- **Locker and Sprite dialogs must keep the same look.** They share one `style`, the `group()`/`card()` helpers in `preview`, and Fortnite.GG's `global.css` and `sprites.css`, linked in the shadow root. Reuse the site's class names and add only layout; apply any visual change to both. Check new class names against those files (`.arrow`, for example, is already taken).
 - Build DOM with `el()` and `textContent`, never `innerHTML`. The dialog lives in a closed shadow root.
 
 ## Hardcoded values that go stale
