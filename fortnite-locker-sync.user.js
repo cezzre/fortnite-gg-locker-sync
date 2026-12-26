@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.10.3
+// @version      1.10.4
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -881,8 +881,8 @@ function request(url, authorization, body, signal) {
       try{handle?.abort()}catch{}
     }
     const onAbort=()=>abort(canceled());
-    const connectionError=()=>new Error(tr('Could not connect to ','Connessione non riuscita a ')+hostname);
-    const timeoutError=()=>new Error(tr('Request timed out: ','Tempo scaduto per la richiesta a ')+hostname);
+    const connectionError=()=>Object.assign(new Error(tr('Could not connect to ','Connessione non riuscita a ')+hostname),{transient:true});
+    const timeoutError=()=>Object.assign(new Error(tr('Request timed out: ','Tempo scaduto per la richiesta a ')+hostname),{transient:true});
     // Keep an independent deadline: some managers ignore timeout in fetch mode.
     const timer=setTimeout(()=>abort(timeoutError()),config.requestTimeoutMs);
     signal.addEventListener('abort',onAbort,{once:true});
@@ -897,7 +897,7 @@ function request(url, authorization, body, signal) {
         try{data=JSON.parse(r.responseText)}catch{}
         if(r.status===200&&data)finish(null,data);
         else finish(Object.assign(new Error(hostname+' • HTTP '+r.status),
-          {code:String(data?.errorCode||data?.error||'')}));
+          {code:String(data?.errorCode||data?.error||''),transient:r.status===429||r.status>=500}));
       };
       handle=start({url,method:body?'POST':'GET',headers,data:body,anonymous:true,
         timeout:config.requestTimeoutMs,redirect:'error',
@@ -971,7 +971,9 @@ async function login(signal,sprites=false) {
         return {account_id:session.account_id,access_token:session.access_token,expires_in:session.expires_in,displayName:session.displayName||''};
       } catch(e) {
         if(/slow_down/.test(e.code)) delay+=5000;
-        else if(!/pending/.test(e.code)) throw e;
+        // Polling is read-only: a network blip must not end a pending sign-in.
+        // The device code's own expiry still bounds the loop.
+        else if(!/pending/.test(e.code)&&!e.transient) throw e;
       }
     }
     throw Error(tr('Sign-in expired. Try again.','Accesso scaduto. Riprova.'));
@@ -989,17 +991,27 @@ function locker(doc=document){
   const counter=doc.querySelector('#js-locker-count');
   const text=(counter?.textContent||'').trim();
   const count=text?Number(text.replace(/[.,\s]/g,'')):NaN;
+  const cards=Array.from(doc.querySelectorAll('.locker-items a[href*="cosmetics?id="]'),
+    a=>Number(new URL(a.href,siteBase).searchParams.get('id')));
+  const scripts=Array.from(doc.querySelectorAll('script:not([src])'),script=>script.textContent);
+  // The site may assign the list indirectly: LockerItems=ThisItems.
+  const alias=scripts.some(code=>/\bLockerItems\s*=\s*ThisItems\b/.test(code));
   let raw,fromScript=false;
-  for(const script of doc.querySelectorAll('script:not([src])')){
-    const match=script.textContent.match(/\bLockerItems\s*[:=]\s*(\[[\s\d,"']*\])/);
+  for(const code of scripts){
+    const match=code.match(alias?/\bThisItems\s*[:=]\s*(\[[\s\d,"']*\])/:/\bLockerItems\s*[:=]\s*(\[[\s\d,"']*\])/);
     if(!match)continue;
     try{raw=JSON.parse(match[1].replace(/'/g,'"').replace(/,\s*\]$/,']'));}catch{}
-    if(Array.isArray(raw)&&raw.length===count&&valid(raw.map(Number),true)){fromScript=true;break}
+    if(!Array.isArray(raw)||!valid(raw.map(Number),true))continue;
+    if(raw.length===count){fromScript=true;break}
+    // The counter is filled in by the page, so fetched HTML leaves it blank.
+    // Accept the list only if it contains every server-rendered card. A blank
+    // counter never proves an empty locker: that needs the rendered copy.
+    if(alias&&counter&&!text&&cards.length&&doc.querySelector('#change-privacy')){
+      const ids=raw.map(Number),listed=new Set(ids);
+      if(cards.every(id=>listed.has(id)))return ids;
+    }
   }
-  if(!fromScript){
-    raw=Array.from(doc.querySelectorAll('.locker-items a[href*="cosmetics?id="]'),
-      a=>Number(new URL(a.href,siteBase).searchParams.get('id')));
-  }
+  if(!fromScript)raw=cards;
   if(!Array.isArray(raw)) throw Error(tr('Locker items unavailable.','Elenco LockerItems non disponibile.'));
   const ids=Array.from(raw,Number);
   // An explicit empty LockerItems array is required to distinguish an empty
@@ -1164,19 +1176,20 @@ async function renderedLocker(lockerId,signal){
 }
 async function descriptions(ids,details,signal){
   const wanted=new Set(ids.map(id=>details.get(id).key)),metadata=new Map();
-  for(const path of ['cosmetics/br','cosmetics/cars','cosmetics/tracks','cosmetics/instruments','cosmetics/lego/kits','banners']){
+  for(const path of ['v2/cosmetics/br','v2/cosmetics/cars','v2/cosmetics/tracks','v2/cosmetics/instruments','v2/cosmetics/lego/kits','v1/banners']){
     assertRunning(signal);
     if(!wanted.size)break;
     try{
-      const response=await request('https://fortnite-api.com/v2/'+path+'?language='+lang,undefined,undefined,signal);
+      const response=await request('https://fortnite-api.com/'+path+'?language='+lang,undefined,undefined,signal);
       assertRunning(signal);
       if(!Array.isArray(response.data))continue;
       for(const x of response.data){
         const k=String(x?.id||'').toLowerCase();
         if(!wanted.has(k))continue;
-        const name=x.name||x.title;
+        // Banner names are generic ("Banner Icon"); devName tells them apart.
+        const name=(path==='v1/banners'&&x.devName)||x.name||x.title;
         if(name){
-          metadata.set(k,{name,type:x.type?.displayValue||x.type?.value||({'cosmetics/tracks':tr('Jam Track','Brano jam'),'banners':tr('Banner','Stendardo')})[path]});
+          metadata.set(k,{name,type:x.type?.displayValue||x.type?.value||({'v2/cosmetics/tracks':tr('Jam Track','Brano jam'),'v1/banners':tr('Banner','Stendardo')})[path]});
           wanted.delete(k);
         }
       }
@@ -1448,7 +1461,7 @@ async function onceSprites(id,signal){
   const pending=approved.filter(row=>spriteWritePending(row,latest));
   let written=0;
   try{
-    for(const row of pending){
+    for(const [index,row] of pending.entries()){
       let changed=false;
       for(const [field,value] of Object.entries(row.patch)){
         assertRunning(signal);
@@ -1460,13 +1473,13 @@ async function onceSprites(id,signal){
         // Match native requests: one field per POST, never an undocumented bulk
         // payload. No POST retries: a timeout may mean it was already saved.
         committed=true;close.disabled=true;reloadReady=true;
-        status.textContent=st('saving')+(written+1)+' / '+pending.length;
+        status.textContent=st('saving')+(index+1)+' / '+pending.length;
         const body=new URLSearchParams({sprite:String(row.id),[field]:value}).toString();
         await fetchData('/sprites',{method:'POST',credentials:'same-origin',redirect:'error',
           headers:{'Content-Type':'application/x-www-form-urlencoded'},body},'text',signal);
-        changed=true;
+        // Count the row at its first saved field so a later failure reports it.
+        if(!changed){changed=true;written++}
       }
-      if(changed)written++;
     }
     await confirmSprites(approved,id,signal);
     title.textContent=st('title');status.textContent=st('success')+written+'.';

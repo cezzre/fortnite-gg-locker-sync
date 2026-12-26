@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.10.3</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.10.4</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -171,7 +171,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 38 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
+**Local validation:** 42 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
 
 For a release, increment `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). Publish both files to `main`; the tests reject mismatched metadata. Update checks follow the userscript manager's schedule and settings.
 

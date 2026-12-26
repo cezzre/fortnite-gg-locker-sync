@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A single-file browser userscript that syncs an Epic Games account's Fortnite cosmetics and Sprites into the user's own Fortnite.GG collection pages. There is no build step, `package.json`, dependency or linter: `fortnite-locker-sync.user.js` is both the source and the shipped artifact.
+
+**Pushing to `main` is a release.** `@updateURL`/`@downloadURL` point at the raw files on `main`, so installed copies update from there once `@version` increases.
+
+## Commands
+
+```sh
+node --check fortnite-locker-sync.user.js   # syntax
+node tests/userscript.test.cjs              # full suite, ~1s, no network
+```
+
+There is no test filter; the suite is one sequential script of `check(name, fn)` groups that stops at the first failure.
+
+After any change to the userscript header, regenerate the metadata file (the tests require an exact match):
+
+```sh
+sed '/^\/\/ ==\/UserScript==$/q' fortnite-locker-sync.user.js > fortnite-locker-sync.meta.js
+```
+
+## Release checklist
+
+1. Bump `@version` in the userscript and regenerate `fortnite-locker-sync.meta.js`.
+2. Add a `CHANGELOG.md` section.
+3. Update the version badge in `README.md`, and its check-group count under "Development". No test covers these.
+4. Commit messages follow `Release vX.Y.Z: summary`.
+
+## Architecture
+
+Everything lives in one IIFE. It returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
+
+**Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
+- The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.
+- `fresh` parses fetched HTML and falls back to scrolling a hidden iframe (`renderedLocker`).
+  The site emits `LockerItems=ThisItems` with the literal array in `ThisItems`, and leaves `#js-locker-count` blank in fetched HTML (seen live 2026-12-26). `locker()` then accepts the list only if it contains every server-rendered card; a blank counter never counts as an empty locker.
+
+**Sprite flow (`onceSprites`)**: `login` with an EG1 token → `collectSprites` (public FN Api catalog, EOS token exchange, Magpie inventory) → `freshSprites` → `spritePlan` → `preview` → preflight → one POST per changed field, with a re-read before each → `confirmSprites`.
+- `spriteCatalog` joins backend IDs to page cards on a `parent:variant` key, with style aliases. `Jeweled` (Fortune) and `LiquidGold` (Gold) are different variants.
+- Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
+- Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
+
+**Transports**: `request` uses the GM API for cross-origin JSON; `fetchData` uses `fetch` for Fortnite.GG. Both enforce their own deadline because some userscript managers ignore `timeout`.
+
+## Invariants
+
+These protect users' collections and credentials. Do not relax them for convenience.
+
+- Nothing is written before the preview is confirmed by a trusted click (`isTrusted`).
+- Re-read the destination immediately before writing. Submit each write once and never retry it, even after a timeout; only confirmation reads may be retried.
+- Set `committed=true` before the first write. It disables cancelling and changes how errors are reported.
+- Fail closed: partial, duplicate or ambiguous data throws. Never remove locker items or Sprites the source lacks, and never send a stamp value Epic did not clearly supply.
+- Epic tokens go only to Epic hosts and stay in memory. Requests to Fortnite-API and FN Api carry no credentials or account data.
+- After every `await`, call `assertRunning(signal)` before continuing.
+- The two embedded OAuth client credentials (`switchToken`, `eosClient`) are intentional static client IDs, not leaked user secrets.
+- Keep the MIT notice in the userscript; the tests compare it with `LICENSE`.
+
+## Conventions
+
+- Dense style: no spaces around operators, short names, comments that explain *why*.
+- Any new cross-origin host needs an `@connect` line, a regenerated meta file and a row in the README privacy table.
+- User-visible text is translated into all 13 languages and never fetched remotely:
+  - `tr('English','Italiano')` for general text. Pass both as single-quoted literals, since the tests find them by regex, and add the English string as a key in the 11 other `translations` blocks. Preserve leading and trailing spaces; strings are concatenated.
+  - `st('key')` for Sprite text and `sp(index)` for preview labels. Both are **positional arrays**: append at the end, in every language.
+- Each Sprite validation failure has its own `spriteError('Sxx')` code. Give new checks a new code.
+- Build DOM with `el()` and `textContent`, never `innerHTML`. The dialog lives in a closed shadow root.
+
+## Hardcoded values that go stale
+
+- `spriteModules`: one ID per season. A module missing here is never requested.
+- XP thresholds in `spriteLevel`, and the style aliases in `spriteCatalog`.
+- Fortnite.GG selectors (`#change-privacy`, `#js-locker-count`, `.sprite-card` and its data attributes).
+
+## Tests
+
+`harness()` runs the real userscript in a `vm` context with a minimal fake DOM and manual timers. It injects an `exports` string before the closing `})();`, so:
+
+- The script must still end with `})();`.
+- To test a new function, add it to `globalThis.test` in `exports`; to stub one, add a `case` to `replace`. Stubbing works by reassigning function declarations, so do not turn those into `const`.
+- `h.start()` sets the active state and returns the controller; `h.fireNext()` advances to the next timer.
+
+Use synthetic accounts only. The suite cannot verify layout, focus, real userscript managers or the live sites; say so when a change touches those, and never run a live import to check something without the user's explicit approval.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.4
+
+- Restore fast locker reads after a Fortnite.GG page change. When the page's item counter is blank, accept the embedded list only if it contains every item card in the downloaded page; otherwise use the rendered copy as before.
+- Load banner names from the correct Fortnite-API endpoint and show Epic's internal banner name, since most public names are identical. Named banners now start selected in the preview.
+- Keep waiting for Epic sign-in after temporary network or server errors, until the sign-in code expires. Rejected sign-ins still stop immediately.
+- Count a Sprite as updated once any of its fields is saved, so partial failures no longer report zero.
+
 ## 1.10.3
 
 - Replace Sprite preview shorthand with localized Before/After comparison tables and explicit ownership and permanent mastery states.

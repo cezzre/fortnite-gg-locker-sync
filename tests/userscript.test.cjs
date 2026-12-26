@@ -308,6 +308,23 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.throws(() => locker(snapshot([], '')), /Incomplete locker/);
     for (const doc of [snapshot([1, 2], 3), snapshot([1, 1]), snapshot([1, 0]), snapshot([1, 2], 2, false)]) assert.throws(() => locker(doc), /Incomplete locker/);
   });
+  await check('locker parsing reads the aliased list and requires cards when the counter is blank', () => {
+    const { locker } = harness().api;
+    const page = ({ ids = [1, 2, 3], cards = [1, 2], count = '', owns = true, counter = true, code } = {}) => ({
+      querySelector: selector => selector === '#change-privacy' ? (owns ? {} : null) : counter ? { textContent: String(count) } : null,
+      querySelectorAll: selector => selector.startsWith('script')
+        ? (code || ['var ThisItems=' + JSON.stringify(ids) + ';', 'LockerItems=ThisItems;IsMy=true;']).map(textContent => ({ textContent }))
+        : cards.map(id => ({ href: 'https://fortnite.gg/cosmetics?id=' + id }))
+    });
+    assert.deepEqual(Array.from(locker(page())), [1, 2, 3]);
+    assert.deepEqual(Array.from(locker(page({ count: '3' }))), [1, 2, 3]);
+    assert.deepEqual(Array.from(locker(page({ ids: [], cards: [], count: '0' }))), []);
+    for (const options of [
+      { cards: [1, 9] }, { cards: [] }, { ids: [], cards: [] }, { ids: [1, 1, 2] }, { count: '4' },
+      { owns: false }, { counter: false }, { code: ['var ThisItems=[1,2,3];'] }, { code: ['LockerItems=ThisItems;'] },
+      { code: ['var ThisItems=[1,2,', 'LockerItems=ThisItems;'] }
+    ]) assert.throws(() => locker(page(options)), /Incomplete locker/, JSON.stringify(options));
+  });
   await check('GM cancellation aborts transport, clears deadline, and rejects already-canceled work', async () => {
     const h = harness(), controller = h.start(); let calls = 0, aborts = 0;
     h.context.GM_xmlhttpRequest = details => { calls++; return { abort() { aborts++; details.onabort(); } }; };
@@ -391,6 +408,37 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     await h.api.descriptions([10], details, controller.signal); assert.equal(calls, 2);
     h.replace('request', async () => { controller.abort(); return { data: [] }; });
     await assert.rejects(h.api.descriptions([10], details, controller.signal), signalError);
+  });
+  await check('banner names use the v1 endpoint and stay distinguishable', async () => {
+    const h = harness(), controller = h.start(); const paths = [];
+    h.replace('request', async url => {
+      const { pathname } = new URL(url); paths.push(pathname);
+      if (pathname !== '/v1/banners') return { data: [] };
+      return { data: [{ id: 'BannerA', devName: 'ClawPad', name: 'Banner Icon' }, { id: 'BannerB', name: 'Banner Icon' }] };
+    });
+    const rows = await h.api.descriptions([1, 2], new Map([[1, { key: 'bannera', prefix: 'HomebaseBannerIcon' }], [2, { key: 'bannerb', prefix: 'HomebaseBannerIcon' }]]), controller.signal);
+    assert.deepEqual(Array.from(rows, row => [row.id, row.name, row.type, row.known]), [[2, 'Banner Icon', 'Banner', true], [1, 'ClawPad', 'Banner', true]]);
+    assert(paths.includes('/v2/cosmetics/br')); assert.equal(paths.at(-1), '/v1/banners');
+  });
+  await check('sign-in polling survives transient errors but stops on real rejections', async () => {
+    const run = async responses => {
+      const h = harness(), controller = h.start(); let calls = 0;
+      h.context.GM_xmlhttpRequest = details => {
+        const reply = [{ access_token: 'client' }, { verification_uri_complete: 'https://www.epicgames.com/activate', device_code: 'test', expires_in: 600, interval: 5 }, ...responses][calls++];
+        queueMicrotask(() => reply === 'offline' ? details.onerror()
+          : details.onload({ status: reply.status || 200, responseText: JSON.stringify(reply) }));
+        return { abort() {} };
+      };
+      const result = h.api.login(controller.signal).then(session => session.account_id, error => error);
+      await flush(); await flush();
+      for (let i = 0; i < responses.length; i++) { await h.fireNext(); await flush(); }
+      const value = await result; assert.equal(h.listeners.size, 0); assert.equal(h.timers.size, 0);
+      return { value, polls: calls - 2 };
+    };
+    const session = { access_token: 'session', account_id: 'test' };
+    assert.deepEqual(await run(['offline', { status: 503 }, { status: 429 }, { status: 400, errorCode: 'authorization_pending' }, session]), { value: 'test', polls: 5 });
+    const denied = await run([{ status: 400, errorCode: 'access_denied' }]);
+    assert.equal(denied.value.code, 'access_denied'); assert.equal(denied.polls, 1);
   });
   await check('login uses a foreground Epic tab, handles polling, and cleans listeners on cancel', async () => {
     const h = harness(), controller = h.start(); const calls = []; let tab;
@@ -712,7 +760,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.equal(h.api.status.textContent, 'Sprites updated: 1.');
     const failed = spriteHarness(), partial = prepareSpriteFlow(failed, { stamps: 3, failAt: 2 });
     await failed.api.launcher.onclick({ isTrusted: true }); assert.equal(partial.posts, 2);
-    assert.match(failed.api.status.textContent, /Import not confirmed/);
+    assert.match(failed.api.status.textContent, /Import not confirmed.*Sprites updated: 1\./);
   });
   await check('Sprite confirmation retries only reads and keeps the separate cross-tab lock', async () => {
     const h = spriteHarness(), c = h.start(); let reads = 0;
