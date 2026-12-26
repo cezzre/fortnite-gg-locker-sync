@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.10.1
+// @version      1.10.2
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -1356,11 +1356,17 @@ function spritePlan(snapshot,incoming){
     if(before.level!==source.level)patch.level=source.level;
     if(source.stamps!==undefined&&before.stamps!==source.stamps)patch.stamps=source.stamps;
     if(!Object.keys(patch).length)continue;
-    const lines=[st('level')+': '+source.currentLevel+' · XP '+source.xp,
-      st('mastery')+': '+(source.mastered?'✓':'—'),
-      'Fortnite.GG: '+(before.level<0?'—':before.level)+' → '+source.level,
-      st('stamps')+': '+stampLabel(before.stamps)+' → '+stampLabel(source.stamps)];
-    if(!source.mastered&&source.currentLevel===5)lines.push(st('capped'));
+    const lines=[];
+    if(Object.hasOwn(patch,'level')){
+      lines.push('Fortnite.GG: '+(before.level<0?'—':before.level)+' → '+source.level,
+        st('level')+': '+source.currentLevel+' · XP '+source.xp);
+      if((before.level===5)!==source.mastered)
+        lines.push(st('mastery')+': '+(before.level===5?'✓':'—')+' → '+(source.mastered?'✓':'—'));
+      if(!source.mastered&&source.currentLevel===5)lines.push(st('capped'));
+    }
+    if(Object.hasOwn(patch,'stamps'))
+      lines.push(st('stamps')+': '+stampLabel(before.stamps)+' → '+stampLabel(source.stamps));
+    else if(source.stamps===undefined)lines.push(st('stamps')+': '+st('unknown'));
     rows.push({id,key:before.key,name:before.name,type:lines.join('\n'),img:before.img,href:'/sprites/'+id,
       known:true,isSprite:true,before:{level:before.level,stamps:before.stamps},patch,source});
   }

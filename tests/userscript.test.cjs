@@ -726,5 +726,19 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     } };
     await locked.api.launcher.onclick({ isTrusted: true }); assert.match(locked.api.status.textContent, /Another tab/);
   });
+  await check('Sprite preview excludes identical entries and explains only actual differences', () => {
+    const { api } = spriteHarness();
+    const snapshot = fakeSnapshot([{ id: 1, key: 'example:base', level: 5, stamps: 3 }]);
+    const source = { level: 5, currentLevel: 1, xp: 0, mastered: true, stamps: 3 };
+    assert.equal(api.spritePlan(snapshot, new Map([[1, source]])).length, 0);
+    const stamps = api.spritePlan(snapshot, new Map([[1, { ...source, stamps: 1 }]]));
+    assert.equal(stamps.length, 1); assert.match(stamps[0].type, /Stamps:/);
+    assert.doesNotMatch(stamps[0].type, /Fortnite.GG:|Epic level/);
+    const mastery = api.spritePlan(snapshot, new Map([[1, { ...source, level: 3, currentLevel: 3, xp: 1650, mastered: false }]]));
+    assert.equal(mastery.length, 1); assert.match(mastery[0].type, /5 → 3/);
+    assert.match(mastery[0].type, /Permanent mastery: ✓ → —/);
+    assert.doesNotMatch(mastery[0].type, /Stamps:/);
+    assert.equal(api.spritePlan(fakeSnapshot([{ id: 1, key: 'example:base', level: -1, stamps: 0 }]), new Map([[1, source]])).length, 1);
+  });
   console.log(`All ${groups} check groups passed. No live network, sign-in, or import was used.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

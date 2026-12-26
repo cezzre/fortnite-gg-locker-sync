@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.2
+
+- Show only changed fields on Sprite preview cards so stamp-only differences are distinguishable from level or mastery corrections. Identical variants remain excluded.
+- Add regression coverage for unchanged variants, incorrect mastery, missing variants, and stamp-only differences.
+
 ## 1.10.1
 
 - Accept validated numeric-string EOS token lifetimes as well as numbers, retaining expiry safeguards.
