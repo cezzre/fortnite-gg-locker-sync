@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.10.4
+// @version      1.11.0
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -786,19 +786,19 @@ const tr=(en,it)=>(lang==='it'?it:translations[lang]?.[en])??en;
 // Sprite messages use the same bundled languages. No remote locale requests.
 const spriteMessageKeys=['title','own','invalid','policy','conflict','failure','success','level','mastery','stamps','unknown','reading','none','saving','capped'];
 const spriteMessages={
- en:['Sprite Sync','Open your own Sprite collection.','Incomplete or ambiguous Sprite data.','Permanent mastery is preserved. No Sprites are removed. Unknown stamps stay unchanged.','Collection changed. Review a new preview.','Import not confirmed. Check your collection before retrying.','Sprites updated: ','Epic level','Permanent mastery','Stamps','Unknown: preserved','Reading Sprites…','No Sprite changes.','Updating Sprites… ','Level 5 without mastery is represented as level 4 on Fortnite.GG.'],
- it:['Sincronizza Sprite','Apri la tua collezione di Sprite.','Dati Sprite incompleti o ambigui.','La maestria permanente viene conservata. Nessuno Sprite viene rimosso. I timbri sconosciuti restano invariati.','La collezione è cambiata. Controlla una nuova anteprima.','Importazione non confermata. Controlla la collezione prima di riprovare.','Sprite aggiornati: ','Livello Epic','Maestria permanente','Timbri','Sconosciuti: conservati','Lettura degli Sprite…','Nessuna modifica agli Sprite.','Aggiornamento degli Sprite… ','Il livello 5 senza maestria viene rappresentato come livello 4 su Fortnite.GG.'],
- ar:['مزامنة السبرايت','افتح مجموعة السبرايت الخاصة بك.','بيانات السبرايت غير مكتملة أو ملتبسة.','يُحفظ الإتقان الدائم. لا تُحذف أي سبرايت. تبقى الأختام غير المعروفة دون تغيير.','تغيّرت المجموعة. راجع معاينة جديدة.','لم يتم تأكيد الاستيراد. تحقق من مجموعتك قبل المحاولة مجددًا.','السبرايت المحدّثة: ','مستوى Epic','الإتقان الدائم','الأختام','غير معروفة: محفوظة','جارٍ قراءة السبرايت…','لا تغييرات على السبرايت.','جارٍ تحديث السبرايت… ','يُمثّل المستوى 5 دون إتقان بالمستوى 4 على Fortnite.GG.'],
- de:['Sprites synchronisieren','Öffne deine eigene Sprite-Sammlung.','Unvollständige oder mehrdeutige Sprite-Daten.','Dauerhafte Meisterschaft bleibt erhalten. Keine Sprites werden entfernt. Unbekannte Stempel bleiben unverändert.','Sammlung geändert. Prüfe eine neue Vorschau.','Import nicht bestätigt. Prüfe deine Sammlung vor einem neuen Versuch.','Aktualisierte Sprites: ','Epic-Level','Dauerhafte Meisterschaft','Stempel','Unbekannt: beibehalten','Sprites werden gelesen…','Keine Sprite-Änderungen.','Sprites werden aktualisiert… ','Level 5 ohne Meisterschaft wird auf Fortnite.GG als Level 4 dargestellt.'],
- es:['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','Se conserva la maestría permanente. No se elimina ningún sprite. Los sellos desconocidos no cambian.','La colección ha cambiado. Revisa una nueva vista previa.','Importación no confirmada. Comprueba tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
- 'es-419':['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','Se conserva la maestría permanente. No se elimina ningún sprite. Los sellos desconocidos no cambian.','La colección cambió. Revisa una nueva vista previa.','Importación no confirmada. Revisa tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
- fr:['Synchroniser les sprites','Ouvre ta propre collection de sprites.','Données de sprites incomplètes ou ambiguës.','La maîtrise permanente est conservée. Aucun sprite ne sera supprimé. Les tampons inconnus restent inchangés.','La collection a changé. Vérifie un nouvel aperçu.','Importation non confirmée. Vérifie ta collection avant de réessayer.','Sprites mis à jour : ','Niveau Epic','Maîtrise permanente','Tampons','Inconnus : conservés','Lecture des sprites…','Aucune modification des sprites.','Mise à jour des sprites… ','Le niveau 5 sans maîtrise est représenté par le niveau 4 sur Fortnite.GG.'],
- ja:['スプライトを同期','自分のスプライトコレクションを開いてください。','スプライトデータが不完全または不明確です。','永続的なマスター状態を保持します。スプライトは削除されません。不明なスタンプは変更しません。','コレクションが変更されました。新しいプレビューを確認してください。','インポートを確認できませんでした。再試行前にコレクションを確認してください。','更新したスプライト: ','Epicのレベル','永続的なマスター状態','スタンプ','不明: 保持','スプライトを読み込み中…','スプライトの変更はありません。','スプライトを更新中… ','マスター未達成のレベル5はFortnite.GGでレベル4として表示します。'],
- ko:['스프라이트 동기화','자신의 스프라이트 컬렉션을 여세요.','스프라이트 데이터가 불완전하거나 모호합니다.','영구 마스터 상태를 유지합니다. 스프라이트를 삭제하지 않습니다. 알 수 없는 스탬프는 변경하지 않습니다.','컬렉션이 변경되었습니다. 새 미리보기를 확인하세요.','가져오기를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.','업데이트한 스프라이트: ','Epic 레벨','영구 마스터 상태','스탬프','알 수 없음: 유지','스프라이트 읽는 중…','스프라이트 변경 사항이 없습니다.','스프라이트 업데이트 중… ','마스터하지 않은 레벨 5는 Fortnite.GG에서 레벨 4로 표시됩니다.'],
- pl:['Synchronizuj duszki','Otwórz własną kolekcję duszków.','Niepełne lub niejednoznaczne dane duszków.','Trwałe mistrzostwo zostaje zachowane. Żadne duszki nie są usuwane. Nieznane pieczątki pozostają bez zmian.','Kolekcja się zmieniła. Sprawdź nowy podgląd.','Import niepotwierdzony. Sprawdź kolekcję przed ponowną próbą.','Zaktualizowane duszki: ','Poziom Epic','Trwałe mistrzostwo','Pieczątki','Nieznane: zachowane','Odczytywanie duszków…','Brak zmian duszków.','Aktualizowanie duszków… ','Poziom 5 bez mistrzostwa jest przedstawiany jako poziom 4 w Fortnite.GG.'],
- 'pt-BR':['Sincronizar Sprites','Abra sua própria coleção de Sprites.','Dados de Sprites incompletos ou ambíguos.','A maestria permanente é preservada. Nenhum Sprite é removido. Selos desconhecidos permanecem inalterados.','A coleção mudou. Confira uma nova prévia.','Importação não confirmada. Confira sua coleção antes de tentar novamente.','Sprites atualizados: ','Nível da Epic','Maestria permanente','Selos','Desconhecidos: preservados','Lendo Sprites…','Nenhuma alteração nos Sprites.','Atualizando Sprites… ','O nível 5 sem maestria é representado como nível 4 no Fortnite.GG.'],
- ru:['Синхронизация спрайтов','Откройте свою коллекцию спрайтов.','Неполные или неоднозначные данные спрайтов.','Постоянное мастерство сохраняется. Спрайты не удаляются. Неизвестные штампы остаются без изменений.','Коллекция изменилась. Проверьте новый предпросмотр.','Импорт не подтверждён. Проверьте коллекцию перед повторной попыткой.','Обновлено спрайтов: ','Уровень Epic','Постоянное мастерство','Штампы','Неизвестны: сохранены','Чтение спрайтов…','Нет изменений спрайтов.','Обновление спрайтов… ','Уровень 5 без мастерства отображается как уровень 4 на Fortnite.GG.'],
- tr:['Sprite eşitle','Kendi Sprite koleksiyonunu aç.','Eksik veya belirsiz Sprite verileri.','Kalıcı ustalık korunur. Hiçbir Sprite kaldırılmaz. Bilinmeyen damgalar değişmez.','Koleksiyon değişti. Yeni önizlemeyi incele.','İçe aktarma doğrulanamadı. Yeniden denemeden önce koleksiyonunu kontrol et.','Güncellenen Sprite: ','Epic seviyesi','Kalıcı ustalık','Damgalar','Bilinmiyor: korundu','Sprite verileri okunuyor…','Sprite değişikliği yok.','Sprite verileri güncelleniyor… ','Ustalık olmadan 5. seviye Fortnite.GG üzerinde 4. seviye olarak gösterilir.']
+ en:['Sprite Sync','Open your own Sprite collection.','Incomplete or ambiguous Sprite data.','No Sprites are removed. Values that go down start unselected.','Collection changed. Review a new preview.','Import not confirmed. Check your collection before retrying.','Sprites updated: ','Epic level','Permanent mastery','Stamps','Unknown: preserved','Reading Sprites…','No Sprite changes.','Updating Sprites… ','Level 5 without mastery is represented as level 4 on Fortnite.GG.'],
+ it:['Sincronizza Sprite','Apri la tua collezione di Sprite.','Dati Sprite incompleti o ambigui.','Nessuno Sprite viene rimosso. I valori che scendono non sono selezionati.','La collezione è cambiata. Controlla una nuova anteprima.','Importazione non confermata. Controlla la collezione prima di riprovare.','Sprite aggiornati: ','Livello Epic','Maestria permanente','Timbri','Sconosciuti: conservati','Lettura degli Sprite…','Nessuna modifica agli Sprite.','Aggiornamento degli Sprite… ','Il livello 5 senza maestria viene rappresentato come livello 4 su Fortnite.GG.'],
+ ar:['مزامنة السبرايت','افتح مجموعة السبرايت الخاصة بك.','بيانات السبرايت غير مكتملة أو ملتبسة.','لا تُحذف أي سبرايت. القيم التي تنخفض غير محددة مسبقًا.','تغيّرت المجموعة. راجع معاينة جديدة.','لم يتم تأكيد الاستيراد. تحقق من مجموعتك قبل المحاولة مجددًا.','السبرايت المحدّثة: ','مستوى Epic','الإتقان الدائم','الأختام','غير معروفة: محفوظة','جارٍ قراءة السبرايت…','لا تغييرات على السبرايت.','جارٍ تحديث السبرايت… ','يُمثّل المستوى 5 دون إتقان بالمستوى 4 على Fortnite.GG.'],
+ de:['Sprites synchronisieren','Öffne deine eigene Sprite-Sammlung.','Unvollständige oder mehrdeutige Sprite-Daten.','Keine Sprites werden entfernt. Sinkende Werte sind nicht ausgewählt.','Sammlung geändert. Prüfe eine neue Vorschau.','Import nicht bestätigt. Prüfe deine Sammlung vor einem neuen Versuch.','Aktualisierte Sprites: ','Epic-Level','Dauerhafte Meisterschaft','Stempel','Unbekannt: beibehalten','Sprites werden gelesen…','Keine Sprite-Änderungen.','Sprites werden aktualisiert… ','Level 5 ohne Meisterschaft wird auf Fortnite.GG als Level 4 dargestellt.'],
+ es:['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','No se elimina ningún sprite. Los valores que bajan no están seleccionados.','La colección ha cambiado. Revisa una nueva vista previa.','Importación no confirmada. Comprueba tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
+ 'es-419':['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','No se elimina ningún sprite. Los valores que bajan no están seleccionados.','La colección cambió. Revisa una nueva vista previa.','Importación no confirmada. Revisa tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
+ fr:['Synchroniser les sprites','Ouvre ta propre collection de sprites.','Données de sprites incomplètes ou ambiguës.','Aucun sprite ne sera supprimé. Les valeurs en baisse ne sont pas sélectionnées.','La collection a changé. Vérifie un nouvel aperçu.','Importation non confirmée. Vérifie ta collection avant de réessayer.','Sprites mis à jour : ','Niveau Epic','Maîtrise permanente','Tampons','Inconnus : conservés','Lecture des sprites…','Aucune modification des sprites.','Mise à jour des sprites… ','Le niveau 5 sans maîtrise est représenté par le niveau 4 sur Fortnite.GG.'],
+ ja:['スプライトを同期','自分のスプライトコレクションを開いてください。','スプライトデータが不完全または不明確です。','スプライトは削除されません。値が下がる変更は選択されていません。','コレクションが変更されました。新しいプレビューを確認してください。','インポートを確認できませんでした。再試行前にコレクションを確認してください。','更新したスプライト: ','Epicのレベル','永続的なマスター状態','スタンプ','不明: 保持','スプライトを読み込み中…','スプライトの変更はありません。','スプライトを更新中… ','マスター未達成のレベル5はFortnite.GGでレベル4として表示します。'],
+ ko:['스프라이트 동기화','자신의 스프라이트 컬렉션을 여세요.','스프라이트 데이터가 불완전하거나 모호합니다.','스프라이트를 삭제하지 않습니다. 값이 내려가는 항목은 선택되어 있지 않습니다.','컬렉션이 변경되었습니다. 새 미리보기를 확인하세요.','가져오기를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.','업데이트한 스프라이트: ','Epic 레벨','영구 마스터 상태','스탬프','알 수 없음: 유지','스프라이트 읽는 중…','스프라이트 변경 사항이 없습니다.','스프라이트 업데이트 중… ','마스터하지 않은 레벨 5는 Fortnite.GG에서 레벨 4로 표시됩니다.'],
+ pl:['Synchronizuj duszki','Otwórz własną kolekcję duszków.','Niepełne lub niejednoznaczne dane duszków.','Żadne duszki nie są usuwane. Malejące wartości nie są zaznaczone.','Kolekcja się zmieniła. Sprawdź nowy podgląd.','Import niepotwierdzony. Sprawdź kolekcję przed ponowną próbą.','Zaktualizowane duszki: ','Poziom Epic','Trwałe mistrzostwo','Pieczątki','Nieznane: zachowane','Odczytywanie duszków…','Brak zmian duszków.','Aktualizowanie duszków… ','Poziom 5 bez mistrzostwa jest przedstawiany jako poziom 4 w Fortnite.GG.'],
+ 'pt-BR':['Sincronizar Sprites','Abra sua própria coleção de Sprites.','Dados de Sprites incompletos ou ambíguos.','Nenhum Sprite é removido. Valores que diminuem não vêm selecionados.','A coleção mudou. Confira uma nova prévia.','Importação não confirmada. Confira sua coleção antes de tentar novamente.','Sprites atualizados: ','Nível da Epic','Maestria permanente','Selos','Desconhecidos: preservados','Lendo Sprites…','Nenhuma alteração nos Sprites.','Atualizando Sprites… ','O nível 5 sem maestria é representado como nível 4 no Fortnite.GG.'],
+ ru:['Синхронизация спрайтов','Откройте свою коллекцию спрайтов.','Неполные или неоднозначные данные спрайтов.','Спрайты не удаляются. Понижающиеся значения не выбраны.','Коллекция изменилась. Проверьте новый предпросмотр.','Импорт не подтверждён. Проверьте коллекцию перед повторной попыткой.','Обновлено спрайтов: ','Уровень Epic','Постоянное мастерство','Штампы','Неизвестны: сохранены','Чтение спрайтов…','Нет изменений спрайтов.','Обновление спрайтов… ','Уровень 5 без мастерства отображается как уровень 4 на Fortnite.GG.'],
+ tr:['Sprite eşitle','Kendi Sprite koleksiyonunu aç.','Eksik veya belirsiz Sprite verileri.','Hiçbir Sprite kaldırılmaz. Düşen değerler seçili değildir.','Koleksiyon değişti. Yeni önizlemeyi incele.','İçe aktarma doğrulanamadı. Yeniden denemeden önce koleksiyonunu kontrol et.','Güncellenen Sprite: ','Epic seviyesi','Kalıcı ustalık','Damgalar','Bilinmiyor: korundu','Sprite verileri okunuyor…','Sprite değişikliği yok.','Sprite verileri güncelleniyor… ','Ustalık olmadan 5. seviye Fortnite.GG üzerinde 4. seviye olarak gösterilir.']
 };
 const st=key=>(spriteMessages[lang]||spriteMessages.en)[spriteMessageKeys.indexOf(key)];
 const siteBase='https://fortnite.gg';
@@ -1269,7 +1269,8 @@ function spriteSnapshot(doc=document){
     const image=card.querySelector('.sprite-art img'),src=image?.getAttribute('src')||image?.getAttribute('data-src');
     let img;
     if(src){const url=new URL(src,siteBase);if(url.origin===siteBase&&url.pathname.startsWith('/img/x/sprites/'))img=url.href}
-    const item={id:n,key,level,stamps,unreleased,img,name:card.querySelector('.sprite-name')?.textContent.trim()||'#'+n};
+    const theme=String(card.querySelector('.sprite-art')?.className||'').match(/(?:^|\s)(sprite-theme-[a-z0-9]+)(?=\s|$)/)?.[1]||'';
+    const item={id:n,key,level,stamps,unreleased,img,theme,name:card.querySelector('.sprite-name')?.textContent.trim()||'#'+n};
     items.set(n,item);keys.set(key,item);
   }
   if(!items.size)throw spriteError('S03');
@@ -1306,7 +1307,7 @@ function spriteLevel(xp){
 function spriteInventory(data,account,catalog){
   if(!object(data)||data.accountId!==account||data.deploymentId!==spriteDeployment||
      data.domain!=='FN1'||data.workspace!=='default'||data.linkMode!=='live'||!Array.isArray(data.inventory))throw spriteError('S09');
-  const allowed=new Set(Object.values(spriteModules)),modules=new Set(),incoming=new Map(),skipped=new Set();
+  const allowed=new Set(Object.values(spriteModules)),modules=new Set(),incoming=new Map(),skipped=new Set(),incomplete=new Set();
   for(const module of data.inventory){
     if(!object(module)||!allowed.has(module.moduleId)||modules.has(module.moduleId)||
        !object(module.counts)||!object(module.entitlementMetadata))throw spriteError('S10');
@@ -1320,7 +1321,7 @@ function spriteInventory(data,account,catalog){
       let meta;
       try{meta=typeof raw==='string'?JSON.parse(raw):raw}catch{throw spriteError()}
       // Missing XP/mastery is not evidence that a known value should be reset.
-      if(!object(meta)||typeof meta.ml!=='boolean'||!Number.isSafeInteger(meta.xp)||meta.xp<0){skipped.add(backend);continue}
+      if(!object(meta)||typeof meta.ml!=='boolean'||!Number.isSafeInteger(meta.xp)||meta.xp<0){incomplete.add(backend);continue}
       const currentLevel=spriteLevel(meta.xp);
       const stamps=Number.isInteger(meta.bdg)&&meta.bdg>=0&&meta.bdg<=3?meta.bdg:undefined;
       const entry={id,xp:meta.xp,mastered:meta.ml,currentLevel,level:meta.ml?5:Math.min(4,currentLevel),stamps};
@@ -1330,8 +1331,8 @@ function spriteInventory(data,account,catalog){
     }
   }
   // Absent modules/entries never cause removals; only verified entries can change.
-  if(!incoming.size&&skipped.size)throw spriteError('S13');
-  return {incoming,skipped};
+  if(!incoming.size&&(skipped.size||incomplete.size))throw spriteError('S13');
+  return {incoming,skipped,incomplete};
 }
 async function collectSprites(session,snapshot,signal){
   if(!/^[a-f0-9]{32}$/i.test(session.account_id)||!session.access_token?.startsWith('eg1~'))throw spriteError('S14');
@@ -1361,19 +1362,19 @@ function stampLabel(value){
   ].filter(Boolean).join(' + ');
 }
 const spritePreviewLabels={
- en:['Before','After','Not owned','Owned','Yes','No','Collection','Level on Fortnite.GG','Changes'],
- it:['Prima','Dopo','Non posseduto','Posseduto','Sì','No','Collezione','Livello su Fortnite.GG','Modifiche'],
- ar:['قبل','بعد','غير مملوك','مملوك','نعم','لا','المجموعة','المستوى على Fortnite.GG','التغييرات'],
- de:['Vorher','Nachher','Nicht im Besitz','Im Besitz','Ja','Nein','Sammlung','Level auf Fortnite.GG','Änderungen'],
- es:['Antes','Después','No obtenido','Obtenido','Sí','No','Colección','Nivel en Fortnite.GG','Cambios'],
- 'es-419':['Antes','Después','No obtenido','Obtenido','Sí','No','Colección','Nivel en Fortnite.GG','Cambios'],
- fr:['Avant','Après','Non possédé','Possédé','Oui','Non','Collection','Niveau sur Fortnite.GG','Modifications'],
- ja:['変更前','変更後','未所持','所持','はい','いいえ','コレクション','Fortnite.GGのレベル','変更内容'],
- ko:['변경 전','변경 후','미보유','보유','예','아니요','컬렉션','Fortnite.GG 레벨','변경 사항'],
- pl:['Przed','Po','Nieposiadany','Posiadany','Tak','Nie','Kolekcja','Poziom w Fortnite.GG','Zmiany'],
- 'pt-BR':['Antes','Depois','Não obtido','Obtido','Sim','Não','Coleção','Nível no Fortnite.GG','Alterações'],
- ru:['До','После','Нет в коллекции','В коллекции','Да','Нет','Коллекция','Уровень на Fortnite.GG','Изменения'],
- tr:['Önce','Sonra','Sahip değil','Sahip','Evet','Hayır','Koleksiyon','Fortnite.GG seviyesi','Değişiklikler']
+ en:['New','Improved','Going down','Level','Mastered','Added to your collection','Level goes up','Becomes mastered','New stamp','Level goes down','Not mastered on Epic','Stamp removed',' Skipped, incomplete Epic data: '],
+ it:['Nuovi','Migliorati','In calo','Livello','Masterizzato','Si aggiunge alla collezione','Il livello sale','Diventa masterizzato','Nuovo timbro','Il livello scende','Non masterizzato su Epic','Timbro rimosso',' Saltati, dati Epic incompleti: '],
+ ar:['جديد','تحسّن','انخفاض','المستوى','متقن','يُضاف إلى مجموعتك','يرتفع المستوى','يصبح متقنًا','ختم جديد','ينخفض المستوى','غير متقن على Epic','يُزال الختم',' تم التخطي لنقص بيانات Epic: '],
+ de:['Neu','Verbessert','Sinkend','Level','Gemeistert','Wird deiner Sammlung hinzugefügt','Level steigt','Wird gemeistert','Neuer Stempel','Level sinkt','Bei Epic nicht gemeistert','Stempel entfernt',' Übersprungen, unvollständige Epic-Daten: '],
+ es:['Nuevos','Mejorados','A la baja','Nivel','Dominado','Se añade a tu colección','Sube de nivel','Pasa a dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: '],
+ 'es-419':['Nuevos','Mejorados','A la baja','Nivel','Dominado','Se agrega a tu colección','Sube de nivel','Pasa a dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: '],
+ fr:['Nouveaux','Améliorés','En baisse','Niveau','Maîtrisé','Ajouté à ta collection','Le niveau augmente','Devient maîtrisé','Nouveau tampon','Le niveau baisse','Non maîtrisé sur Epic','Tampon retiré',' Ignorés, données Epic incomplètes : '],
+ ja:['新規','アップ','ダウン','レベル','マスター済み','コレクションに追加','レベルが上がります','マスター済みになります','新しいスタンプ','レベルが下がります','Epicでは未マスター','スタンプを削除',' Epicのデータ不足でスキップ: '],
+ ko:['신규','향상','하락','레벨','마스터함','컬렉션에 추가','레벨 상승','마스터 상태로 변경','새 스탬프','레벨 하락','Epic에서 마스터하지 않음','스탬프 제거',' Epic 데이터가 불완전하여 건너뜀: '],
+ pl:['Nowe','Ulepszone','Spadek','Poziom','Mistrzostwo','Dodanie do kolekcji','Poziom rośnie','Zyskuje mistrzostwo','Nowa pieczątka','Poziom spada','Bez mistrzostwa w Epic','Pieczątka usunięta',' Pominięto, niepełne dane Epic: '],
+ 'pt-BR':['Novos','Melhorados','Em queda','Nível','Dominado','Adicionado à sua coleção','O nível sobe','Passa a dominado','Novo selo','O nível desce','Não dominado na Epic','Selo removido',' Ignorados, dados da Epic incompletos: '],
+ ru:['Новые','Улучшены','Понижение','Уровень','Освоен','Добавляется в коллекцию','Уровень повышается','Становится освоенным','Новый штамп','Уровень понижается','Не освоен в Epic','Штамп удаляется',' Пропущено, неполные данные Epic: '],
+ tr:['Yeni','Gelişen','Düşen','Seviye','Ustalaşıldı','Koleksiyonuna eklenir','Seviye yükselir','Ustalaşılmış olur','Yeni damga','Seviye düşer','Epic üzerinde ustalaşılmadı','Damga kaldırılır',' Atlandı, eksik Epic verisi: ']
 };
 const sp=index=>(spritePreviewLabels[lang]||spritePreviewLabels.en)[index];
 function spritePlan(snapshot,incoming){
@@ -1385,14 +1386,14 @@ function spritePlan(snapshot,incoming){
     if(before.level!==source.level)patch.level=source.level;
     if(source.stamps!==undefined&&before.stamps!==source.stamps)patch.stamps=source.stamps;
     if(!Object.keys(patch).length)continue;
-    const changes=[];
-    if(Object.hasOwn(patch,'level')){
-      if(before.level<0)changes.push({label:sp(6),before:sp(2),after:sp(3)});
-      if((before.level===5)!==source.mastered)
-        changes.push({label:st('mastery'),before:sp(before.level===5?4:5),after:sp(source.mastered?4:5)});
-      changes.push({label:sp(7),before:before.level<0?'—':String(before.level),after:String(source.level)});
-    }
-    if(Object.hasOwn(patch,'stamps'))changes.push({label:st('stamps'),before:stampLabel(before.stamps),after:stampLabel(source.stamps)});
+    // Anything Fortnite.GG would lose is grouped apart and starts unselected.
+    const lost=before.stamps&~(patch.stamps??before.stamps),gained=(patch.stamps??0)&~before.stamps;
+    const down=lost>0||(patch.level!==undefined&&patch.level<before.level);
+    const group=down?2:before.level<0?0:1,notes=[];
+    if(patch.level!==undefined)notes.push(sp(before.level<0?5:source.mastered?7:before.level===5?10:patch.level<before.level?9:6));
+    if(gained)notes.push(sp(8));
+    if(lost)notes.push(sp(11));
+    if(patch.level!==undefined&&!source.mastered&&source.currentLevel===5)notes.push(st('capped'));
     const lines=[];
     if(Object.hasOwn(patch,'level')){
       lines.push('Fortnite.GG: '+(before.level<0?'—':before.level)+' → '+source.level,
@@ -1405,9 +1406,9 @@ function spritePlan(snapshot,incoming){
       lines.push(st('stamps')+': '+stampLabel(before.stamps)+' → '+stampLabel(source.stamps));
     else if(source.stamps===undefined)lines.push(st('stamps')+': '+st('unknown'));
     rows.push({id,key:before.key,name:before.name,type:lines.join('\n'),img:before.img,href:'/sprites/'+id,
-      known:true,isSprite:true,changes,before:{level:before.level,stamps:before.stamps},patch,source});
+      known:!down,isSprite:true,group,notes,gained,lost,theme:before.theme,before:{level:before.level,stamps:before.stamps},patch,source});
   }
-  return rows.sort((a,b)=>a.id-b.id);
+  return rows.sort((a,b)=>a.group-b.group||a.id-b.id);
 }
 async function freshSprites(id,signal){
   const html=await fetchData(spriteURL(id),{credentials:'same-origin',cache:'no-store',redirect:'error'},'text',signal);
@@ -1441,7 +1442,7 @@ async function onceSprites(id,signal){
   const session=await login(signal,true);
   assertRunning(signal);
   status.textContent=st('reading');
-  const {incoming,skipped,expires}=await collectSprites(session,initial,signal);
+  const {incoming,skipped,incomplete,expires}=await collectSprites(session,initial,signal);
   const current=await freshSprites(id,signal);
   // Validate catalog structure again before showing a preview.
   if(initial.items.size!==current.items.size||[...initial.items].some(([n,v])=>current.items.get(n)?.key!==v.key))throw spriteError('S17');
@@ -1450,7 +1451,8 @@ async function onceSprites(id,signal){
   title.textContent=st('title');
   status.textContent=tr('Epic account: ','Account Epic: ')+(session.displayName||session.account_id)+
     ' · Fortnite.GG Sprites #'+id+'. '+st('policy')+
-    (skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti esclusi dal confronto: ')+skipped.size+'.':'');
+    (skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti esclusi dal confronto: ')+skipped.size+'.':'')+
+    (incomplete.size?sp(12)+incomplete.size+'.':'');
   const selected=new Set(await preview(rows,expires,signal));
   assertRunning(signal);
   if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
@@ -1468,12 +1470,14 @@ async function onceSprites(id,signal){
         const now=await freshSprites(id,signal);
         const change={...row,patch:{[field]:value}};
         if(!spriteWritePending(change,now))continue;
+        // Epic's session is no longer needed here: stopping on its expiry would
+        // only leave a partial import.
         if(readSpriteId()!==id)throw new Error(st('own'));
-        if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
         // Match native requests: one field per POST, never an undocumented bulk
         // payload. No POST retries: a timeout may mean it was already saved.
         committed=true;close.disabled=true;reloadReady=true;
         status.textContent=st('saving')+(index+1)+' / '+pending.length;
+        meter.hidden=false;fill.style.cssText='--p:'+index/pending.length;
         const body=new URLSearchParams({sprite:String(row.id),[field]:value}).toString();
         await fetchData('/sprites',{method:'POST',credentials:'same-origin',redirect:'error',
           headers:{'Content-Type':'application/x-www-form-urlencoded'},body},'text',signal);
@@ -1481,9 +1485,13 @@ async function onceSprites(id,signal){
         if(!changed){changed=true;written++}
       }
     }
+    fill.style.cssText='--p:1';
     await confirmSprites(approved,id,signal);
     title.textContent=st('title');status.textContent=st('success')+written+'.';
-  }catch(error){throw new Error(st('failure')+' '+st('success')+written+'. '+error.message)}
+  }catch(error){
+    if(!committed)throw error;
+    throw new Error(st('failure')+' '+st('success')+written+'. '+error.message);
+  }
 }
 
 // Inherit the live Fortnite.GG button, font faces and theme variables.
@@ -1555,34 +1563,91 @@ img{display:block;width:100%;max-width:104px;margin:0 auto;aspect-ratio:1;object
 strong,small{display:block;padding:0 9px;overflow-wrap:anywhere}
 strong{font:16px/1.15 fn,Impact,sans-serif;margin:8px 0 4px;text-transform:uppercase}
 small{font-size:14px;color:#dcdee5;padding-bottom:9px;white-space:pre-line}
-.grid.sprites{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-.sprite-reason{font-weight:bold;color:#fce51e;padding:4px 10px 8px}
-.changes{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed;margin:4px 0 10px}
-.changes th,.changes td{padding:8px;text-align:start;overflow-wrap:anywhere;border-bottom:1px solid #ffffff18}
-.changes thead{background:#24262b}
-.changes th:first-child{width:38%}
-.changes td:last-child{background:#243e35;color:#c5f8dc;font-weight:bold}
-.sprite-context{font-size:12px;padding:4px 10px 10px;color:#bfc3cc}
-@media(max-width:410px){.grid.sprites{grid-template-columns:minmax(0,1fr)}}
 a{display:block;font-size:14px;text-decoration:none;padding:9px;color:#9ad9ff}
 a:hover{text-decoration:underline}
 footer{padding:14px 20px;background:#24262b;justify-content:flex-end}
 [hidden]{display:none!important}
 @media(max-width:410px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
+// Sprites reuse Fortnite.GG's own stylesheets and class names, so cards, chips,
+// stamps and buttons follow the site. These rules only lay out the dialog and
+// keep it usable if a stylesheet fails to load.
+const spriteStyle=`
+dialog{--green:#6ee959;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.85,.2,1);--sprite-scale:1;
+ width:min(440px,100% - 24px);max-width:none;max-height:min(860px,100dvh - 40px);margin:auto;padding:0;border:0;
+ background:#24262b;color:#fff;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px -20px rgba(0,0,0,.85);
+ font:16px/1.4 fn-normal,Helvetica,Arial,sans-serif;color-scheme:dark;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog.wide{width:min(720px,100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+header{padding:20px 20px 0}
+h2{margin:0;font:22px/1 fn,sans-serif;text-transform:uppercase;text-shadow:none}
+p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:anywhere}
+.sprites-meter-bar{flex:none;margin:0 20px 20px;--c:var(--fngg-yellow)}
+.groups{flex:1;min-height:0;padding:0 20px 20px;overflow:auto;scrollbar-color:#aaa transparent;scrollbar-width:thin}
+.group{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.group:first-child{margin-top:0}
+.group h3{flex:1;margin:0;font:18px/1 fn,sans-serif;text-transform:uppercase}
+.group h3 span{color:#8e9297}
+.group.down h3{color:#ffb199}
+.group .sprite-chip{flex:none;border:0}
+.sprites-grid.list-view{grid-template-columns:minmax(0,1fr);gap:8px;overflow:visible}
+.list-view .sprite-card{align-items:center;padding-inline-end:14px;min-height:72px;cursor:pointer}
+.list-view .sprite-card:has(.pick:checked)::after{display:block;opacity:1;--ring:var(--fngg-yellow)}
+.list-view .sprite-card:has(.pick:focus-visible)::after{display:block;opacity:1;--ring:#fff}
+.sprite-art{flex:none;align-self:stretch;width:84px}
+.list-view .sprite-body{gap:3px;justify-content:center}
+.list-view .sprite-name{align-self:flex-start;max-width:100%;font-size:16px}
+.note{color:#b9bbbe;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+.result{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;max-width:45%;margin-inline-end:14px;font:bold 15px/1.2 fn-normal,sans-serif}
+.result .old{color:#8e9297}
+.result .new{color:#9af589}
+.result .mastered{color:var(--fngg-yellow)}
+.down-row .result .new{color:#ffb199}
+.crown{width:22px;height:15px;background:url(/img/x/sprites/crown.webp) center/contain no-repeat}
+.result .sprite-stamp{flex:none}
+.result .sprite-stamp.lost{opacity:.45;filter:grayscale(1)}
+.becomes{color:#8e9297}
+[dir=rtl] .becomes{display:inline-block;transform:scaleX(-1)}
+.pick{margin:0}
+footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 20px;background:rgba(0,0,0,.18)}
+footer span{flex:1;color:#b9bbbe;font-size:14px}
+footer .button,footer .button-grey{min-width:110px;font-size:17px;line-height:25px}
+footer button:disabled{opacity:.45;cursor:default}
+footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:520px){
+ .result{flex-direction:column;align-items:flex-end;gap:3px;margin-inline-end:10px;padding:8px 0}
+ .result .becomes,.result .crown{display:none}
+ .sprite-art{width:66px}.list-view .sprite-card{padding-inline-end:10px}
+ footer span{display:none}
+}
+`;
+if(isSprites)style.textContent=spriteStyle;
+const buttonClass=primary=>isSprites?(primary?'button':'button-grey'):primary?'primary':'';
 const dialog=el('dialog'),header=el('header'),title=el('h2',tr('Import from Epic Games','Importa da Epic Games')),
- status=el('p'),tools=el('div','','tools'),grid=el('div','','grid'),footer=el('footer'),
- close=el('button',tr('Cancel','Annulla')),ok=el('button','','primary'),toggle=el('button'),count=el('span');
+ status=el('p'),tools=el('div','','tools'),grid=el('div','',isSprites?'groups':'grid'),footer=el('footer'),
+ close=el('button',tr('Cancel','Annulla'),buttonClass(false)),ok=el('button','',buttonClass(true)),toggle=el('button'),count=el('span'),
+ meter=el('div','','sprites-meter-bar'),fill=el('i');
 dialog.setAttribute('lang',lang);
 dialog.setAttribute('dir',lang==='ar'?'rtl':'ltr');
 status.setAttribute('role','status');
 dialog.setAttribute('aria-label',tr('Import from Epic Games','Importa da Epic Games'));
-header.append(title);tools.append(count,toggle);footer.append(close,ok);
-dialog.append(header,status,tools,grid,footer);root.append(style,dialog);document.body.append(host);
+header.append(title);meter.append(fill);meter.hidden=true;
+if(isSprites){
+  footer.append(count,close,ok);
+  // Clone the page's links so the exact versions already in use are reused.
+  for(const link of document.querySelectorAll('link[rel="stylesheet"]')){
+    const url=new URL(link.href,siteBase);
+    if(url.origin!==siteBase||!/^\/css\/(?:global|sprites)\.css$/.test(url.pathname))continue;
+    const sheet=el('link');sheet.rel='stylesheet';sheet.href=url.href;root.append(sheet);
+  }
+}else{tools.append(count,toggle);footer.append(close,ok)}
+dialog.append(header,status,meter,tools,grid,footer);root.append(style,dialog);document.body.append(host);
 let committed=false,reloadReady=false;
 function clearList(){
-  tools.hidden=grid.hidden=ok.hidden=true;
-  grid.replaceChildren();grid.classList.remove('sprites');dialog.classList.remove('wide');
+  tools.hidden=grid.hidden=ok.hidden=meter.hidden=true;count.textContent='';
+  grid.replaceChildren();dialog.classList.remove('wide');
   ok.onclick=toggle.onclick=null;
 }
 function dismiss(){
@@ -1595,38 +1660,61 @@ function preview(rows,expires,signal){
   return new Promise(resolve=>{
     if(signal.aborted){resolve([]);return}
     dialog.classList.add('wide');
-    if(rows.some(r=>r.isSprite))grid.classList.add('sprites');
-    tools.hidden=grid.hidden=ok.hidden=false;
-    const chosen=new Set(rows.filter(r=>r.known).map(r=>r.id)),checks=[];
+    grid.hidden=ok.hidden=false;tools.hidden=isSprites;
+    const chosen=new Set(rows.filter(r=>r.known).map(r=>r.id)),checks=[],groups=[];
     function update(){
       ok.textContent=tr('Import (','Importa (')+chosen.size+')';ok.disabled=!chosen.size;
       toggle.textContent=chosen.size===rows.length?tr('Deselect all','Deseleziona tutti'):tr('Select all','Seleziona tutti');
       count.textContent=tr('Selected: ','Selezionati: ')+chosen.size+' / '+rows.length;
+      // Each group has its own button: one global button would sweep decreases in.
+      for(const g of groups)g.button.textContent=g.items.every(([,id])=>chosen.has(id))?tr('Deselect all','Deseleziona tutti'):tr('Select all','Seleziona tutti');
     }
+    function setAll(items,all){for(const [check,id] of items){check.checked=all;if(all)chosen.add(id);else chosen.delete(id)}update()}
     for(const r of rows){
+      if(r.isSprite){spriteRow(r);continue}
       const tile=el('article'),label=el('label'),check=el('input'),img=el('img'),link=el('a',tr('Details ↗','Dettagli ↗'));
       check.type='checkbox';check.checked=chosen.has(r.id);checks.push([check,r.id]);
       check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);update()};
       img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};
-      if(r.isSprite){if(r.img)img.src=r.img;else img.hidden=true}
-      else img.src='/img/items/'+r.id+'/icon.jpg';
-      link.href=r.isSprite?r.href:'/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
-      label.append(img,check,el('strong',r.name));
-      if(r.isSprite){
-        label.append(el('div',r.changes.map(change=>change.label).join(' · '),'sprite-reason'));
-        const table=el('table','','changes'),head=el('thead'),heading=el('tr'),body=el('tbody');
-        for(const text of [sp(8),sp(0),sp(1)]){const th=el('th',text);th.setAttribute('scope','col');heading.append(th)}
-        head.append(heading);
-        for(const change of r.changes){
-          const row=el('tr'),name=el('th',change.label);name.setAttribute('scope','row');
-          row.append(name,el('td',change.before),el('td',change.after));body.append(row);
-        }
-        table.append(head,body);label.append(table);
-        label.append(el('div',st('level')+': '+r.source.currentLevel+' · XP '+r.source.xp+' · '+st('mastery')+': '+sp(r.source.mastered?4:5),'sprite-context'));
-        if(r.source.stamps===undefined)label.append(el('div',st('stamps')+': '+st('unknown'),'sprite-context'));
-        if(!r.source.mastered&&r.source.currentLevel===5)label.append(el('div',st('capped'),'sprite-context'));
-      }else label.append(el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
+      img.src='/img/items/'+r.id+'/icon.jpg';
+      link.href='/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
+      label.append(img,check,el('strong',r.name),
+        el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
       tile.append(label,link);grid.append(tile);
+    }
+    function spriteGroup(r){
+      let g=groups.find(x=>x.group===r.group);
+      if(g)return g;
+      const head=el('div','',r.group===2?'group down':'group'),name=el('h3',sp(r.group)+' '),list=el('div','','sprites-grid list-view');
+      g={group:r.group,items:[],list,button:el('button','','sprite-chip')};
+      name.append(el('span',String(rows.filter(x=>x.group===r.group).length)));
+      g.button.onclick=()=>setAll(g.items,!g.items.every(([,id])=>chosen.has(id)));
+      head.append(name,g.button);grid.append(head,list);groups.push(g);
+      return g;
+    }
+    function spriteRow(r){
+      const g=spriteGroup(r),card=el('label','','sprite-card'+(r.group===2?' down-row':'')),art=el('div','','sprite-art '+(r.theme||'')),
+        body=el('div','','sprite-body'),name=el('a',r.name,'sprite-name'),result=el('div','','result'),check=el('input','','checkbox-v2 pick');
+      check.type='checkbox';check.checked=chosen.has(r.id);check.setAttribute('aria-label',r.name);
+      check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);update()};
+      g.items.push([check,r.id]);
+      if(r.img){const img=el('img');img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};img.src=r.img;art.append(img)}
+      name.href=r.href;name.target='_blank';name.rel='noopener noreferrer';
+      // Exact Epic level, XP and before/after values stay one hover away.
+      card.title=r.type;
+      body.append(name,el('div',r.notes.join(' · '),'note'));
+      if(r.patch.level!==undefined){
+        const text=level=>level===5?sp(4):sp(3)+' '+level;
+        if(r.before.level>0)result.append(el('span',text(r.before.level),'old'),el('span','→','becomes'));
+        if(r.patch.level===5)result.append(el('span','','crown'));
+        result.append(el('span',text(r.patch.level),r.patch.level===5?'new mastered':'new'));
+      }
+      for(const bit of [1,2])if((r.gained|r.lost)&bit){
+        const stamp=el('span','','sprite-stamp sprite-stamp-'+bit+(r.lost&bit?' lost':''));
+        stamp.setAttribute('role','img');stamp.setAttribute('aria-label',(r.lost&bit?'− ':'+ ')+stampLabel(bit));
+        stamp.title=stampLabel(bit);result.append(stamp);
+      }
+      card.append(art,body,result,check);g.list.append(card);
     }
     let settled=false;
     function finish(ids){
@@ -1638,7 +1726,7 @@ function preview(rows,expires,signal){
     const onAbort=()=>finish([]);
     const timer=setTimeout(()=>finish([]),Math.max(1,expires-Date.now()));
     signal.addEventListener('abort',onAbort,{once:true});
-    toggle.onclick=()=>{const all=chosen.size!==rows.length;chosen.clear();for(const [c,id] of checks){c.checked=all;if(all)chosen.add(id)}update()};
+    toggle.onclick=()=>setAll(checks,chosen.size!==rows.length);
     ok.onclick=e=>{if(e.isTrusted&&active&&chosen.size)finish(Date.now()<expires?[...chosen]:[])};
     update();
   });
@@ -1703,7 +1791,7 @@ launcher.onclick=async e=>{
   const controller=new AbortController();
   runController=controller;
   const {signal}=controller;
-  launcher.disabled=true;active=true;committed=false;reloadReady=false;close.className='';
+  launcher.disabled=true;active=true;committed=false;reloadReady=false;close.className=buttonClass(false);
   clearList();close.textContent=tr('Cancel','Annulla');title.textContent=isSprites?st('title'):tr('Import from Epic Games','Importa da Epic Games');
   try{
     dialog.showModal();
@@ -1724,7 +1812,7 @@ launcher.onclick=async e=>{
     controller.abort();runController=null;
     active=committed=false;clearList();
     close.disabled=launcher.disabled=false;
-    close.className=reloadReady?'primary':'';
+    close.className=buttonClass(reloadReady);
     close.textContent=reloadReady?tr('Reload','Ricarica'):tr('Close','Chiudi');
   }
 };

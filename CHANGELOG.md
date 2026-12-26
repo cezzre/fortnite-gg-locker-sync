@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0
+
+- Redesign the Sprite preview with Fortnite.GG's own stylesheets, artwork, stamps and buttons. Changes are grouped as New, Improved and Going down, each with a plain description and its own select button. Exact Epic level, XP and before/after values appear when hovering over a row.
+- Leave Sprites that would lose a level, mastery or a stamp unselected. Previously every change started selected.
+- Show a progress bar while saving.
+- Finish an import already being saved even if the Epic session expires, instead of stopping halfway.
+- Count recognized Sprites with incomplete Epic data separately from unmatched IDs, and report a collection change found before saving without the "not confirmed" warning.
+
 ## 1.10.4
 
 - Restore fast locker reads after a Fortnite.GG page change. When the page's item counter is blank, accept the embedded list only if it contains every item card in the downloaded page; otherwise use the rendered copy as before.

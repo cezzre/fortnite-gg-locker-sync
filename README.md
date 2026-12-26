@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.10.4</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.11.0</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
@@ -74,12 +74,14 @@ Open your own **Sprites collection** and click **Import**. The script signs in d
 
 | In the preview | What it means |
 | :--- | :--- |
-| **Epic level / XP** | The Sprite's current progress, which can reset after it is lost in a match. |
-| **Permanent mastery** | Once earned, mastery stays earned even if current progress resets. |
-| **Fortnite.GG level → level** | The destination change you are approving. Fortnite.GG represents mastery as level 5. |
-| **Stamps → stamps** | The explicit stamp change, or **Unknown: preserved** when Epic did not supply a supported value. |
+| **New** | Sprites that will be added to your collection. Selected by default. |
+| **Improved** | Sprites that gain a level, permanent mastery, or a stamp. Selected by default. |
+| **Going down** | Sprites that would lose a level, mastery, or a stamp because Epic reports less than Fortnite.GG. **Not selected** unless you choose them. |
+| **Old value → new value** | The destination change you are approving. Fortnite.GG represents mastery as level 5. |
 
-**Mastery and levels:** a permanently mastered Sprite is imported as level 5 to preserve its Mastered status on Fortnite.GG, while its actual Epic level remains visible in the preview. For a level-5 Sprite that has not earned permanent mastery, the destination is capped at level 4 and explained in the preview. Fortnite.GG cannot independently represent both current level and permanent mastery.
+Hover over a row for the exact Epic level, XP, and before/after values. The preview uses Fortnite.GG's own stylesheets, already loaded by the page.
+
+**Mastery and levels:** a permanently mastered Sprite is imported as level 5 to preserve its Mastered status on Fortnite.GG, while its actual Epic level remains available when hovering over its row. For a level-5 Sprite that has not earned permanent mastery, the destination is capped at level 4 and explained in the preview. Fortnite.GG cannot independently represent both current level and permanent mastery.
 
 **Stamps:** First Edition is bit 1, Victory Royale is bit 2, and both are bit 3. Known values can add or remove stamps, with the before/after shown in the preview. Missing, malformed, or unsupported values are omitted from writes entirely, preserving existing stamps. An absent Sprite is never removed from the collection.
 
@@ -171,7 +173,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 42 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
+**Local validation:** 44 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
 
 For a release, increment `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). Publish both files to `main`; the tests reject mismatched metadata. Update checks follow the userscript manager's schedule and settings.
 

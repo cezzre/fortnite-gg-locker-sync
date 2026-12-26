@@ -75,7 +75,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved,
       deflateLocker, importLink, request, fetchData, collect, login, fresh,
       renderedLocker, descriptions, confirmImport, preview, once, pause,
-      isSprites, spriteMessages, spriteMessageKeys, st, spriteModules, spriteDeployment,
+      isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
       launcher, close, dialog, ok, toggle, grid, tools, title, status, count,
@@ -651,6 +651,9 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.throws(() => api.spriteInventory(duplicate, account, catalog), /Incomplete or ambiguous/);
     const invalid = structuredClone(inv); invalid.inventory[0].counts.ExampleSprite_Variant_A = -1;
     assert.throws(() => api.spriteInventory(invalid, account, catalog), /Incomplete or ambiguous/);
+    const partial = structuredClone(inv); partial.inventory[0].entitlementMetadata.Example_Variant_Gold = '{}';
+    assert.deepEqual([...api.spriteInventory(partial, account, catalog).incomplete], ['Example_Variant_Gold']);
+    assert.equal(api.spriteInventory(partial, account, catalog).skipped.size, 0);
     const missing = structuredClone(inv); missing.inventory[0].entitlementMetadata = {};
     assert.throws(() => api.spriteInventory(missing, account, catalog), /Incomplete or ambiguous/);
     const unknownBadge = structuredClone(inv); unknownBadge.inventory[0].entitlementMetadata.ExampleSprite_Variant_A = { xp: 0, ml: true, bdg: 8 };
@@ -711,7 +714,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     let reads = 0, previewed = false, posts = 0;
     h.replace('readSpriteId', () => '424242'); h.replace('spriteSnapshot', () => before);
     h.replace('login', async (signal, sprites) => { assert.equal(sprites, true); return { account_id: account, access_token: 'eg1~synthetic', displayName: 'Synthetic account' }; });
-    h.replace('collectSprites', async () => ({ incoming: new Map([[1, { level: target, currentLevel: target, xp: 1000, mastered: target === 5, stamps }]]), skipped: new Set(), expires }));
+    h.replace('collectSprites', async () => ({ incoming: new Map([[1, { level: target, currentLevel: target, xp: 1000, mastered: target === 5, stamps }]]), skipped: new Set(), incomplete: new Set(), expires }));
     h.replace('preview', async rows => {
       assert.equal(posts, 0); assert.equal(rows.length, 1); assert.equal(Object.hasOwn(rows[0].patch, 'stamps'), stamps !== undefined);
       previewed = true; return selected;
@@ -787,6 +790,44 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.match(mastery[0].type, /Permanent mastery: ✓ → —/);
     assert.doesNotMatch(mastery[0].type, /Stamps:/);
     assert.equal(api.spritePlan(fakeSnapshot([{ id: 1, key: 'example:base', level: -1, stamps: 0 }]), new Map([[1, source]])).length, 1);
+  });
+  await check('Sprite preview groups changes, leaves decreases unselected, and keeps the site class names', async () => {
+    const h = spriteHarness(), controller = h.start(), { api } = h;
+    const theme = spriteDocument(), plain = theme.values[0].querySelector;
+    theme.values[0].querySelector = selector => selector === '.sprite-art' ? { className: 'sprite-art sprite-theme-gold sprite-mastered' } : plain(selector);
+    assert.equal(api.spriteSnapshot(theme).items.get(1).theme, 'sprite-theme-gold');
+    const snapshot = fakeSnapshot([
+      { id: 1, key: 'a:base', level: 5, stamps: 0 }, { id: 2, key: 'b:base', level: -1, stamps: 0 },
+      { id: 3, key: 'c:base', level: 2, stamps: 0 }, { id: 4, key: 'd:base', level: 3, stamps: 3 },
+      { id: 5, key: 'e:base', level: 3, stamps: 1 }
+    ]);
+    const entry = (level, stamps, mastered = false) => ({ level, currentLevel: level, xp: 0, mastered, stamps });
+    const rows = api.spritePlan(snapshot, new Map([[1, entry(3)], [2, entry(1, 1)], [3, entry(5, 0, true)], [4, entry(4, 1)], [5, entry(3, 3)]]));
+    assert.deepEqual(Array.from(rows, r => [r.id, r.group, r.known, r.gained, r.lost]),
+      [[2, 0, true, 1, 0], [3, 1, true, 0, 0], [5, 1, true, 2, 0], [1, 2, false, 0, 0], [4, 2, false, 0, 2]]);
+    const pending = api.preview(rows, 10000, controller.signal);
+    const picks = h.document.nodes.filter(node => node.className === 'checkbox-v2 pick');
+    assert.deepEqual(picks.map(node => node.checked), [true, true, true, false, false]);
+    assert.equal(api.ok.textContent, 'Import (3)');
+    const buttons = h.document.nodes.filter(node => node.className === 'sprite-chip');
+    assert.equal(buttons.length, 3); buttons[2].onclick();
+    assert.equal(api.ok.textContent, 'Import (5)'); buttons[2].onclick(); buttons[0].onclick();
+    assert.equal(api.ok.textContent, 'Import (2)');
+    api.ok.onclick({ isTrusted: true });
+    assert.deepEqual(Array.from(await pending).sort(), [3, 5]);
+    for (const language of api.supportedLanguages) {
+      assert.equal(spriteHarness({ language }).api.spritePreviewLabels[language].length, 13);
+    }
+  });
+  await check('Sprite saving finishes after the Epic session expires, and pre-write conflicts are reported plainly', async () => {
+    const h = spriteHarness(), flow = prepareSpriteFlow(h, { stamps: 3, expires: 1000 });
+    // The clock passes the session's expiry as soon as the first field is saved.
+    h.context.Date = class extends Date { static now() { return flow.posts ? 5000 : 0; } };
+    await h.api.launcher.onclick({ isTrusted: true });
+    assert.equal(flow.posts, 2);
+    const other = spriteHarness(), conflict = prepareSpriteFlow(other, { conflict: true });
+    await other.api.launcher.onclick({ isTrusted: true });
+    assert.equal(conflict.posts, 0); assert.doesNotMatch(other.api.status.textContent, /not confirmed/);
   });
   console.log(`All ${groups} check groups passed. No live network, sign-in, or import was used.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });
