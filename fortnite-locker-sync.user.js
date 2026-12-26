@@ -2,7 +2,7 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.10.0
+// @version      1.10.1
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
@@ -1220,11 +1220,11 @@ const spriteModules=Object.freeze({
 });
 const eosClient='ZWM2ODRiOGM2ODdmNDc5ZmFkZWEzY2IyYWQ4M2Y1YzY6ZTFmMzFjMjExZjI4NDEzMTg2MjYyZDM3YTEzZmM4NGQ=';
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
-function spriteError(){return new Error(st('invalid'))}
+function spriteError(code='S00'){return new Error(st('invalid')+' ['+code+']')}
 function spriteURL(id){return lockerURL(id).replace('/locker?','/sprites?')}
 function spriteLinkId(value){
   const url=new URL(value,siteBase),ids=url.searchParams.getAll('id');
-  if(url.origin!==siteBase||!/^\/sprites\/?$/.test(url.pathname)||ids.length!==1||!/^[1-9]\d*$/.test(ids[0]))throw spriteError();
+  if(url.origin!==siteBase||!/^\/sprites\/?$/.test(url.pathname)||ids.length!==1||!/^[1-9]\d*$/.test(ids[0]))throw spriteError('S01');
   return ids[0];
 }
 function readSpriteId(doc=document){
@@ -1252,21 +1252,21 @@ function spriteSnapshot(doc=document){
     if(!/^[1-9]\d*$/.test(data.sprite||'')||!Number.isSafeInteger(n)||items.has(n)||keys.has(key)||
        !/^[a-z0-9]+:[a-z0-9]+$/.test(key)||![-1,1,2,3,4,5].includes(level)||
        !Number.isInteger(stamps)||stamps<0||stamps>3||
-       (!unreleased&&(!own||!master||own.checked!==(level>=1)||master.checked!==(level===5))))throw spriteError();
+       (!unreleased&&(!own||!master||own.checked!==(level>=1)||master.checked!==(level===5))))throw spriteError('S02');
     const image=card.querySelector('.sprite-art img'),src=image?.getAttribute('src')||image?.getAttribute('data-src');
     let img;
     if(src){const url=new URL(src,siteBase);if(url.origin===siteBase&&url.pathname.startsWith('/img/x/sprites/'))img=url.href}
     const item={id:n,key,level,stamps,unreleased,img,name:card.querySelector('.sprite-name')?.textContent.trim()||'#'+n};
     items.set(n,item);keys.set(key,item);
   }
-  if(!items.size)throw spriteError();
+  if(!items.size)throw spriteError('S03');
   return {id,items,keys};
 }
 function spriteCatalog(data,snapshot){
-  if(!object(data)||data.status!==200||!Array.isArray(data.data)||data.count!==data.data.length||!data.count)throw spriteError();
+  if(!object(data)||data.status!==200||!Array.isArray(data.data)||data.count!==data.data.length||!data.count)throw spriteError('S04');
   const byBackend=new Map(),seen=new Set();
   for(const family of data.data){
-    if(!object(family)||!Array.isArray(family.variants)||!family.variants.length)throw spriteError();
+    if(!object(family)||!Array.isArray(family.variants)||!family.variants.length)throw spriteError('S05');
     for(const variant of family.variants){
       const backend=String(variant.mappingId||'').toLowerCase();
       const match=backend.match(/^([a-z0-9]+)_vari(?:ant|ation)_([a-z0-9]+)$/);
@@ -1277,29 +1277,29 @@ function spriteCatalog(data,snapshot){
       const suffix=match?.[2],backendStyle=aliases[suffix]||suffix;
       const key=match?match[1].replace(/sprite$/,'')+':'+style:'';
       const item=snapshot.keys.get(key);
-      if(!match||style!==backendStyle||!item||byBackend.has(backend)||seen.has(item.id))throw spriteError();
+      if(!match||style!==backendStyle||!item||byBackend.has(backend)||seen.has(item.id))throw spriteError('S06');
       byBackend.set(backend,item.id);seen.add(item.id);
     }
   }
   // A truncated page or a catalog/site disagreement must not produce an import.
-  if(seen.size!==snapshot.items.size)throw spriteError();
+  if(seen.size!==snapshot.items.size)throw spriteError('S07');
   return byBackend;
 }
 function spriteLevel(xp){
-  if(!Number.isSafeInteger(xp)||xp<0)throw spriteError();
+  if(!Number.isSafeInteger(xp)||xp<0)throw spriteError('S08');
   // FortExtractableSpriteLevelUpRates / ExtractableSprite.DefaultRates.
   return xp>=4000?5:xp>=2200?4:xp>=1000?3:xp>=400?2:1;
 }
 function spriteInventory(data,account,catalog){
   if(!object(data)||data.accountId!==account||data.deploymentId!==spriteDeployment||
-     data.domain!=='FN1'||data.workspace!=='default'||data.linkMode!=='live'||!Array.isArray(data.inventory))throw spriteError();
+     data.domain!=='FN1'||data.workspace!=='default'||data.linkMode!=='live'||!Array.isArray(data.inventory))throw spriteError('S09');
   const allowed=new Set(Object.values(spriteModules)),modules=new Set(),incoming=new Map(),skipped=new Set();
   for(const module of data.inventory){
     if(!object(module)||!allowed.has(module.moduleId)||modules.has(module.moduleId)||
-       !object(module.counts)||!object(module.entitlementMetadata))throw spriteError();
+       !object(module.counts)||!object(module.entitlementMetadata))throw spriteError('S10');
     modules.add(module.moduleId);
     for(const [backend,quantity] of Object.entries(module.counts)){
-      if(!Number.isSafeInteger(quantity)||quantity<0)throw spriteError();
+      if(!Number.isSafeInteger(quantity)||quantity<0)throw spriteError('S11');
       if(!quantity||backend.startsWith('Currency_'))continue;
       const id=catalog.get(backend.toLowerCase());
       if(!id){skipped.add(backend);continue}
@@ -1312,16 +1312,16 @@ function spriteInventory(data,account,catalog){
       const stamps=Number.isInteger(meta.bdg)&&meta.bdg>=0&&meta.bdg<=3?meta.bdg:undefined;
       const entry={id,xp:meta.xp,mastered:meta.ml,currentLevel,level:meta.ml?5:Math.min(4,currentLevel),stamps};
       const previous=incoming.get(id);
-      if(previous&&JSON.stringify(previous)!==JSON.stringify(entry))throw spriteError();
+      if(previous&&JSON.stringify(previous)!==JSON.stringify(entry))throw spriteError('S12');
       incoming.set(id,entry);
     }
   }
   // Absent modules/entries never cause removals; only verified entries can change.
-  if(!incoming.size&&skipped.size)throw spriteError();
+  if(!incoming.size&&skipped.size)throw spriteError('S13');
   return {incoming,skipped};
 }
 async function collectSprites(session,snapshot,signal){
-  if(!/^[a-f0-9]{32}$/i.test(session.account_id)||!session.access_token?.startsWith('eg1~'))throw spriteError();
+  if(!/^[a-f0-9]{32}$/i.test(session.account_id)||!session.access_token?.startsWith('eg1~'))throw spriteError('S14');
   // Public metadata is anonymous and never receives Epic credentials or IDs.
   const data=await request('https://prod.fn-api.cc/v1/sprites',undefined,undefined,signal);
   assertRunning(signal);
@@ -1330,9 +1330,11 @@ async function collectSprites(session,snapshot,signal){
     new URLSearchParams({grant_type:'external_auth',external_auth_type:'epicgames_access_token',
       external_auth_token:session.access_token,deployment_id:spriteDeployment,nonce:crypto.randomUUID()}).toString(),signal);
   assertRunning(signal);
+  const eosSeconds=typeof auth.expires_in==='number'?auth.expires_in:
+    typeof auth.expires_in==='string'&&/^\d+$/.test(auth.expires_in)?Number(auth.expires_in):NaN;
   if(!auth.access_token||auth.deployment_id!==spriteDeployment||!Array.isArray(auth.features)||
-     !auth.features.includes('MagpieService')||!Number.isFinite(auth.expires_in)||auth.expires_in<=0)throw spriteError();
-  const expires=Date.now()+1000*Math.min(Number(session.expires_in)||config.sessionFallbackSeconds,auth.expires_in)-config.sessionSafetyMarginMs;
+     !auth.features.includes('MagpieService')||!Number.isSafeInteger(eosSeconds)||eosSeconds<=0)throw spriteError('S15');
+  const expires=Date.now()+1000*Math.min(Number(session.expires_in)||config.sessionFallbackSeconds,eosSeconds)-config.sessionSafetyMarginMs;
   const query=new URLSearchParams({moduleFilters:Object.values(spriteModules).map(id=>id+':*').join(','),includeMetadata:'true'});
   const url='https://gc.svc.live.fngw.ol.epicgames.com/api/magpie/v2/deployment/'+spriteDeployment+
     '/domain/FN1/account/'+encodeURIComponent(session.account_id)+'/workspace/default/linkMode/live/inventory?'+query;
@@ -1372,7 +1374,7 @@ async function freshSprites(id,signal){
 }
 function spriteWritePending(row,snapshot){
   const now=snapshot.items.get(row.id);
-  if(!now||now.unreleased||now.key!==row.key)throw spriteError();
+  if(!now||now.unreleased||now.key!==row.key)throw spriteError('S16');
   const fields=Object.keys(row.patch);
   if(fields.every(key=>now[key]===row.patch[key]))return false;
   // Check only the fields this row will write. Unknown stamps are never sent.
@@ -1399,7 +1401,7 @@ async function onceSprites(id,signal){
   const {incoming,skipped,expires}=await collectSprites(session,initial,signal);
   const current=await freshSprites(id,signal);
   // Validate catalog structure again before showing a preview.
-  if(initial.items.size!==current.items.size||[...initial.items].some(([n,v])=>current.items.get(n)?.key!==v.key))throw spriteError();
+  if(initial.items.size!==current.items.size||[...initial.items].some(([n,v])=>current.items.get(n)?.key!==v.key))throw spriteError('S17');
   const rows=spritePlan(current,incoming);
   if(!rows.length){status.textContent=st('none');return}
   title.textContent=st('title');

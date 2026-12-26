@@ -625,13 +625,14 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   await check('Sprite collection uses EG1 and EOS; public metadata receives no credentials and all four modules are requested', async () => {
     const h = spriteHarness(), controller = h.start(), calls = [];
     const session = { account_id: account, access_token: 'eg1~synthetic', expires_in: 3600 };
+    let lifetime = 60;
     h.replace('request', async (url, auth, body) => {
       calls.push({ url, auth, body });
       if (calls.length === 1) { assert.equal(auth, undefined); assert.equal(body, undefined); return fakeCatalog(); }
       if (calls.length === 2) {
         assert.equal(new URL(url).hostname, 'api.epicgames.dev');
         assert.equal(new URLSearchParams(body).get('external_auth_token'), session.access_token);
-        return { access_token: 'synthetic-eos', features: ['MagpieService'], deployment_id: h.api.spriteDeployment, expires_in: 60 };
+        return { access_token: 'synthetic-eos', features: ['MagpieService'], deployment_id: h.api.spriteDeployment, expires_in: lifetime };
       }
       assert.equal(auth, 'Bearer synthetic-eos'); assert.equal(body, undefined);
       assert.equal(new URL(url).searchParams.get('includeMetadata'), 'true');
@@ -640,6 +641,11 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     });
     const data = await h.api.collectSprites(session, fakeSnapshot(), controller.signal);
     assert.equal(calls.length, 3); assert.equal(data.expires, 30000); assert.equal(data.incoming.get(1).level, 5);
+    lifetime = '60'; calls.length = 0;
+    assert.equal((await h.api.collectSprites(session, fakeSnapshot(), controller.signal)).expires, 30000);
+    lifetime = 'invalid'; calls.length = 0;
+    await assert.rejects(h.api.collectSprites(session, fakeSnapshot(), controller.signal), /Incomplete or ambiguous/);
+    assert.equal(calls.length, 2); calls.push({});
     await assert.rejects(h.api.collectSprites({ ...session, access_token: 'opaque' }, fakeSnapshot(), controller.signal), /Incomplete or ambiguous/);
     assert.equal(calls.length, 3);
   });

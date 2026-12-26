@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+
+- Accept validated numeric-string EOS token lifetimes as well as numbers, retaining expiry safeguards.
+- Include a distinct diagnostic code for each Sprite validation failure without exposing account data or tokens.
+
 ## 1.10.0
 
 - Add Sprite synchronization on the installer's own Fortnite.GG Sprites collection page, with selectable previews and trusted confirmation before any write.
