@@ -60,7 +60,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
   };
   window.self = window; window.top = framed ? {} : window;
   const context = vm.createContext({
-    URL, btoa, AbortController, console, document, window,
+    URL, URLSearchParams, btoa, AbortController, console, document, window, crypto: require('node:crypto').webcrypto,
     navigator: { language: browserLanguage }, location: { href: url, reload() {} },
     Date: class extends Date { static now() { return time; } },
     setTimeout(fn, ms) { const id = ++nextTimer; timers.set(id, { fn, at: time + ms }); return id; },
@@ -75,6 +75,9 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved,
       deflateLocker, importLink, request, fetchData, collect, login, fresh,
       renderedLocker, descriptions, confirmImport, preview, once, pause,
+      isSprites, spriteMessages, spriteMessageKeys, st, spriteModules, spriteDeployment,
+      spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
+      collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
       launcher, close, dialog, ok, toggle, grid, tools, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
@@ -89,6 +92,11 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
           case 'descriptions': descriptions=fn; break;
           case 'preview': preview=fn; break;
           case 'confirmImport': confirmImport=fn; break;
+          case 'readSpriteId': readSpriteId=fn; break;
+          case 'spriteSnapshot': spriteSnapshot=fn; break;
+          case 'collectSprites': collectSprites=fn; break;
+          case 'freshSprites': freshSprites=fn; break;
+          case 'confirmSprites': confirmSprites=fn; break;
           default: throw Error('Unknown test stub');
         }
       },
@@ -489,6 +497,228 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     let prevented = false; h.api.dialog.oncancel({ preventDefault() { prevented = true; } });
     assert.equal(prevented, true); assert.equal(h.api.dialog.open, true);
     finish(); await run; assert.equal(h.document.frames.length, 1); assert.equal(h.api.close.disabled, false);
+  });
+  const spriteHarness = options => harness({ url: 'https://fortnite.gg/sprites?id=424242', ...options });
+  const fakeSnapshot = (rows = [{ id: 1, key: 'example:base', level: 1, stamps: 2 }]) => {
+    const items = new Map(rows.map(row => [row.id, { name: 'Example Sprite', unreleased: false, ...row }]));
+    return { id: '424242', items, keys: new Map([...items.values()].map(row => [row.key, row])) };
+  };
+  const fakeCatalog = () => ({ status: 200, count: 1, data: [{ variants: [{ mappingId: 'ExampleSprite_Variant_A', variant: 'A' }] }] });
+  const account = '0123456789abcdef0123456789abcdef';
+  const fakeInventory = (api, counts, metadata) => ({
+    accountId: account, deploymentId: api.spriteDeployment, domain: 'FN1', workspace: 'default', linkMode: 'live',
+    inventory: [{ moduleId: api.spriteModules.C8S1, counts, entitlementMetadata: metadata }]
+  });
+
+  await check('Sprite scope and every Sprite message retain all 13 languages', () => {
+    assert.equal(spriteHarness().api.isSprites, true);
+    assert.equal(harness({ url: 'https://fortnite.gg/sprites/1-example' }).api, undefined);
+    assert.match(source, /@connect\s+api\.epicgames\.dev/);
+    assert.match(source, /@connect\s+gc\.svc\.live\.fngw\.ol\.epicgames\.com/);
+    assert.match(source, /@match\s+https:\/\/fortnite\.gg\/sprites\*/);
+    for (const language of harness().api.supportedLanguages) {
+      const { api } = spriteHarness({ language });
+      assert.equal(api.spriteMessages[language].length, api.spriteMessageKeys.length);
+      for (const key of api.spriteMessageKeys) assert(api.st(key)?.trim(), language + ': ' + key);
+    }
+  });
+  function spriteDocument({ owns = true, navId = '424242', cards } = {}) {
+    const card = (id, parent, variant, level = 1, stamps = '2') => ({
+      dataset: { sprite: String(id), parent, variant, level: String(level), stamps },
+      querySelector(selector) {
+        if (selector === '.sprite-owned-checkbox input') return { checked: level > 0 };
+        if (selector === '.sprite-mastered-checkbox input') return { checked: level === 5 };
+        if (selector === '.sprite-name') return { textContent: 'Example Sprite' };
+        if (selector === '.sprite-art img') return { getAttribute: name => name === 'src' ? '/img/x/sprites/example.webp' : null };
+        return null;
+      }
+    });
+    const values = cards || [card(1, 'Example', 'base')];
+    return {
+      values, card,
+      querySelector(selector) {
+        if (selector === '#sprites-copy') return { getAttribute: () => 'https://fortnite.gg/sprites?id=424242' };
+        return owns && ['#sprites-clear', '.sprites-grid'].includes(selector) ? {} : null;
+      },
+      querySelectorAll(selector) {
+        return selector.startsWith('header') ? [{ getAttribute: () => '/sprites?id=' + navId }] : values;
+      }
+    };
+  }
+  await check('Sprite snapshots reject non-owners, comparison pages, duplicate IDs, invalid levels, and partial controls', () => {
+    const { api } = spriteHarness();
+    const doc = spriteDocument();
+    assert.equal(api.spriteSnapshot(doc).items.get(1).stamps, 2);
+    assert.equal(api.spriteSnapshot(doc).items.get(1).img, 'https://fortnite.gg/img/x/sprites/example.webp');
+    assert.throws(() => api.spriteSnapshot(spriteDocument({ owns: false })), /own Sprite/);
+    assert.throws(() => api.spriteSnapshot(spriteDocument({ navId: '77' })), /own Sprite/);
+    assert.throws(() => spriteHarness({ url: 'https://fortnite.gg/sprites?id=424242&compare=1' }).api.spriteSnapshot(doc), /own Sprite/);
+    assert.throws(() => spriteHarness({ url: 'https://fortnite.gg/sprites?id=424242&id=77' }).api.spriteSnapshot(doc), /own Sprite/);
+    for (const values of [[], [doc.values[0], doc.values[0]], [doc.card(1, 'Example', 'base', 0)], [doc.card(1, 'Example', 'base', 1, '9')]]) {
+      assert.throws(() => api.spriteSnapshot(spriteDocument({ cards: values })), /Incomplete or ambiguous/);
+    }
+    const broken = doc.card(1, 'Example', 'base'); broken.querySelector = () => null;
+    assert.throws(() => api.spriteSnapshot(spriteDocument({ cards: [broken] })), /Incomplete or ambiguous/);
+  });
+  await check('Sprite catalog maps backend variations uniquely and keeps Gold separate from Fortune', () => {
+    const { api } = spriteHarness();
+    const snap = fakeSnapshot([
+      { id: 1, key: 'example:gold', level: 1, stamps: 0 },
+      { id: 2, key: 'example:jeweled', level: 1, stamps: 0 },
+      { id: 3, key: 'second:holofoil', level: 1, stamps: 0 }
+    ]);
+    const data = { status: 200, count: 2, data: [
+      { variants: [{ mappingId: 'Example_Variant_LiquidGold', variant: 'LiquidGold' }, { mappingId: 'Example_Variant_Jeweled', variant: 'Jeweled' }] },
+      { variants: [{ mappingId: 'Second_Variation_Holofoil', variant: 'Holofoil' }] }
+    ] };
+    const map = api.spriteCatalog(data, snap);
+    assert.equal(map.get('example_variant_liquidgold'), 1);
+    assert.equal(map.get('example_variant_jeweled'), 2);
+    assert.equal(map.get('second_variation_holofoil'), 3);
+    const swapped = structuredClone(data); swapped.data[0].variants[0].variant = 'Jeweled';
+    assert.throws(() => api.spriteCatalog(swapped, snap), /Incomplete or ambiguous/);
+    const bad = structuredClone(data); bad.data[0].variants.push(bad.data[0].variants[0]);
+    assert.throws(() => api.spriteCatalog(bad, snap), /Incomplete or ambiguous/);
+    assert.throws(() => api.spriteCatalog(data, fakeSnapshot()), /Incomplete or ambiguous/);
+    assert.throws(() => api.spriteCatalog({ ...data, count: 9 }, snap), /Incomplete or ambiguous/);
+  });
+  await check('Sprite inventory validates identity, modules, quantities, and permanent mastery independently of XP', () => {
+    const { api } = spriteHarness();
+    const catalog = new Map([['examplesprite_variant_a', 1], ['example_variant_gold', 2]]);
+    const inv = fakeInventory(api, { ExampleSprite_Variant_A: 2, Example_Variant_Gold: 1, Currency_ExtractionPoints: 123 }, {
+      ExampleSprite_Variant_A: JSON.stringify({ xp: 0, ml: true, bdg: 3 }),
+      Example_Variant_Gold: JSON.stringify({ xp: 1650, ml: false })
+    });
+    const result = api.spriteInventory(inv, account, catalog);
+    assert.equal(result.incoming.get(1).level, 5);
+    assert.equal(result.incoming.get(1).currentLevel, 1);
+    assert.equal(result.incoming.get(1).stamps, 3);
+    assert.equal(result.incoming.get(2).level, 3);
+    assert.equal(result.incoming.get(2).stamps, undefined);
+    assert.throws(() => api.spriteInventory({ ...inv, accountId: 'different' }, account, catalog), /Incomplete or ambiguous/);
+    for (const patch of [{ deploymentId: 'other' }, { domain: 'other' }, { workspace: 'other' }, { linkMode: 'other' }]) {
+      assert.throws(() => api.spriteInventory({ ...inv, ...patch }, account, catalog), /Incomplete or ambiguous/);
+    }
+    const duplicate = structuredClone(inv); duplicate.inventory.push(duplicate.inventory[0]);
+    assert.throws(() => api.spriteInventory(duplicate, account, catalog), /Incomplete or ambiguous/);
+    const invalid = structuredClone(inv); invalid.inventory[0].counts.ExampleSprite_Variant_A = -1;
+    assert.throws(() => api.spriteInventory(invalid, account, catalog), /Incomplete or ambiguous/);
+    const missing = structuredClone(inv); missing.inventory[0].entitlementMetadata = {};
+    assert.throws(() => api.spriteInventory(missing, account, catalog), /Incomplete or ambiguous/);
+    const unknownBadge = structuredClone(inv); unknownBadge.inventory[0].entitlementMetadata.ExampleSprite_Variant_A = { xp: 0, ml: true, bdg: 8 };
+    assert.equal(api.spriteInventory(unknownBadge, account, catalog).incoming.get(1).stamps, undefined);
+  });
+  await check('Sprite level boundaries never infer permanent mastery; preview omits unknown stamp writes and all removals', () => {
+    const { api } = spriteHarness();
+    for (const [xp, level] of [[0, 1], [399, 1], [400, 2], [999, 2], [1000, 3], [2199, 3], [2200, 4], [3999, 4], [4000, 5], [5000, 5]]) assert.equal(api.spriteLevel(xp), level);
+    for (const xp of [-1, NaN, 1.5, '4000']) assert.throws(() => api.spriteLevel(xp));
+    const source = api.spriteInventory(fakeInventory(api, { ExampleSprite_Variant_A: 2 }, { ExampleSprite_Variant_A: { xp: 4000, ml: false } }), account, new Map([['examplesprite_variant_a', 1]])).incoming;
+    assert.equal(source.get(1).level, 4);
+    const snap = fakeSnapshot(); const rows = api.spritePlan(snap, source);
+    assert.equal(rows.length, 1); assert.equal(rows[0].patch.level, 4);
+    assert.equal(Object.hasOwn(rows[0].patch, 'stamps'), false);
+    assert.match(rows[0].type, /Unknown: preserved/); assert.match(rows[0].type, /without mastery/);
+    assert.equal(api.spritePlan(snap, new Map()).length, 0);
+    source.set(1, { ...source.get(1), stamps: 0 });
+    assert.equal(api.spritePlan(snap, source)[0].patch.stamps, 0);
+  });
+  await check('Sprite collection uses EG1 and EOS; public metadata receives no credentials and all four modules are requested', async () => {
+    const h = spriteHarness(), controller = h.start(), calls = [];
+    const session = { account_id: account, access_token: 'eg1~synthetic', expires_in: 3600 };
+    h.replace('request', async (url, auth, body) => {
+      calls.push({ url, auth, body });
+      if (calls.length === 1) { assert.equal(auth, undefined); assert.equal(body, undefined); return fakeCatalog(); }
+      if (calls.length === 2) {
+        assert.equal(new URL(url).hostname, 'api.epicgames.dev');
+        assert.equal(new URLSearchParams(body).get('external_auth_token'), session.access_token);
+        return { access_token: 'synthetic-eos', features: ['MagpieService'], deployment_id: h.api.spriteDeployment, expires_in: 60 };
+      }
+      assert.equal(auth, 'Bearer synthetic-eos'); assert.equal(body, undefined);
+      assert.equal(new URL(url).searchParams.get('includeMetadata'), 'true');
+      for (const module of Object.values(h.api.spriteModules)) assert(new URL(url).searchParams.get('moduleFilters').includes(module + ':*'));
+      return fakeInventory(h.api, { ExampleSprite_Variant_A: 2 }, { ExampleSprite_Variant_A: { xp: 0, ml: true } });
+    });
+    const data = await h.api.collectSprites(session, fakeSnapshot(), controller.signal);
+    assert.equal(calls.length, 3); assert.equal(data.expires, 30000); assert.equal(data.incoming.get(1).level, 5);
+    await assert.rejects(h.api.collectSprites({ ...session, access_token: 'opaque' }, fakeSnapshot(), controller.signal), /Incomplete or ambiguous/);
+    assert.equal(calls.length, 3);
+  });
+  await check('Sprite optimistic checks preserve unrelated stamp edits, reject changed keys, and require a new preview for conflicting fields', () => {
+    const { api } = spriteHarness();
+    const row = { id: 1, key: 'example:base', before: { level: 1, stamps: 2 }, patch: { level: 3 } };
+    assert.equal(api.spriteWritePending(row, fakeSnapshot()), true);
+    assert.equal(api.spriteWritePending(row, fakeSnapshot([{ id: 1, key: row.key, level: 1, stamps: 3 }])), true);
+    assert.equal(api.spriteWritePending(row, fakeSnapshot([{ id: 1, key: row.key, level: 3, stamps: 0 }])), false);
+    assert.throws(() => api.spriteWritePending(row, fakeSnapshot([{ id: 1, key: row.key, level: 2, stamps: 2 }])), /Collection changed/);
+    assert.throws(() => api.spriteWritePending(row, fakeSnapshot([{ id: 1, key: 'other:base', level: 1, stamps: 2 }])), /Incomplete or ambiguous/);
+  });
+  function prepareSpriteFlow(h, { selected = [1], expires = 3600000, conflict = false, failWrite = false, failAt = 0, target = 3, stamps } = {}) {
+    const before = fakeSnapshot(), saved = { id: 1, key: 'example:base', level: 1, stamps: 2 };
+    let reads = 0, previewed = false, posts = 0;
+    h.replace('readSpriteId', () => '424242'); h.replace('spriteSnapshot', () => before);
+    h.replace('login', async (signal, sprites) => { assert.equal(sprites, true); return { account_id: account, access_token: 'eg1~synthetic', displayName: 'Synthetic account' }; });
+    h.replace('collectSprites', async () => ({ incoming: new Map([[1, { level: target, currentLevel: target, xp: 1000, mastered: target === 5, stamps }]]), skipped: new Set(), expires }));
+    h.replace('preview', async rows => {
+      assert.equal(posts, 0); assert.equal(rows.length, 1); assert.equal(Object.hasOwn(rows[0].patch, 'stamps'), stamps !== undefined);
+      previewed = true; return selected;
+    });
+    h.replace('freshSprites', async id => {
+      assert.equal(id, '424242'); reads++;
+      if (conflict && previewed) return fakeSnapshot([{ id: 1, key: 'example:base', level: 2, stamps: 2 }]);
+      return posts ? fakeSnapshot([{ ...saved }]) : before;
+    });
+    h.replace('pause', async () => {});
+    h.replace('fetchData', async (url, options) => {
+      assert.equal(url, '/sprites'); assert.equal(previewed, true); assert.equal(h.api.state().committed, true);
+      assert.equal(options.method, 'POST'); assert.equal(options.credentials, 'same-origin'); assert.equal(options.redirect, 'error');
+      const fields = new URLSearchParams(options.body);
+      const field = fields.has('level') ? 'level' : 'stamps';
+      assert.deepEqual([...fields.keys()].sort(), [field, 'sprite'].sort());
+      assert.equal(fields.get(field), String(field === 'level' ? target : stamps));
+      saved[field] = Number(fields.get(field));
+      posts++; if (failWrite || posts === failAt) throw Error('HTTP 503'); return '';
+    });
+    return { get posts() { return posts; }, get reads() { return reads; } };
+  }
+  await check('Sprite import previews first, rereads, posts selected fields once, and confirms with read-only requests', async () => {
+    const h = spriteHarness(), flow = prepareSpriteFlow(h);
+    await h.api.launcher.onclick({ isTrusted: true });
+    assert.equal(flow.posts, 1); assert.equal(flow.reads, 4);
+    assert.equal(h.api.status.textContent, 'Sprites updated: 1.'); assert.equal(h.api.close.textContent, 'Reload');
+    assert.equal(h.document.frames.length, 0); assert.equal(h.api.state().active, false);
+  });
+  await check('Sprite deselection, expiry, untrusted launch, and concurrent edits prevent all writes', async () => {
+    for (const options of [{ selected: [] }, { expires: -1 }, { conflict: true }]) {
+      const h = spriteHarness(), flow = prepareSpriteFlow(h, options);
+      await h.api.launcher.onclick({ isTrusted: true }); assert.equal(flow.posts, 0);
+    }
+    const h = spriteHarness(), flow = prepareSpriteFlow(h);
+    await h.api.launcher.onclick({ isTrusted: false }); assert.equal(flow.posts, 0);
+  });
+  await check('ambiguous Sprite write failures are never retried and require reload before another import', async () => {
+    const h = spriteHarness(), flow = prepareSpriteFlow(h, { failWrite: true });
+    await h.api.launcher.onclick({ isTrusted: true }); assert.equal(flow.posts, 1);
+    assert.match(h.api.status.textContent, /Import not confirmed/); assert.equal(h.api.close.textContent, 'Reload');
+  });
+  await check('known stamps use a separate native POST; partial two-field failures stop without replaying either write', async () => {
+    const h = spriteHarness(), flow = prepareSpriteFlow(h, { stamps: 3 });
+    await h.api.launcher.onclick({ isTrusted: true }); assert.equal(flow.posts, 2);
+    assert.equal(h.api.status.textContent, 'Sprites updated: 1.');
+    const failed = spriteHarness(), partial = prepareSpriteFlow(failed, { stamps: 3, failAt: 2 });
+    await failed.api.launcher.onclick({ isTrusted: true }); assert.equal(partial.posts, 2);
+    assert.match(failed.api.status.textContent, /Import not confirmed/);
+  });
+  await check('Sprite confirmation retries only reads and keeps the separate cross-tab lock', async () => {
+    const h = spriteHarness(), c = h.start(); let reads = 0;
+    h.replace('pause', async () => {});
+    h.replace('freshSprites', async () => { reads++; if (reads === 1) throw Error('temporary'); return fakeSnapshot(); });
+    const row = { id: 1, key: 'example:base', patch: { level: 1 } };
+    await h.api.confirmSprites([row], '424242', c.signal); assert.equal(reads, 2);
+    const locked = spriteHarness(); locked.replace('readSpriteId', () => '424242');
+    locked.context.navigator.locks = { request: async (name, options, callback) => {
+      assert.equal(name, 'sprites-sync-424242'); return callback(null);
+    } };
+    await locked.api.launcher.onclick({ isTrusted: true }); assert.match(locked.api.status.textContent, /Another tab/);
   });
   console.log(`All ${groups} check groups passed. No live network, sign-in, or import was used.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

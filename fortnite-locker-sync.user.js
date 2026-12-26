@@ -2,10 +2,11 @@
 // @name         Fortnite.GG • Locker Sync
 // @name:it      Fortnite.GG • Sincronizza locker
 // @namespace    local.fortnite.sync
-// @version      1.9.1
-// @description  Preview and selectively import Epic Games cosmetics into your own Fortnite.GG locker.
-// @description:it Confronto manuale del locker con anteprima e importazione degli oggetti selezionati.
+// @version      1.10.0
+// @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
+// @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
 // @match        https://fortnite.gg/locker*
+// @match        https://fortnite.gg/sprites*
 // @inject-into  content
 // @noframes
 // @run-at       document-end
@@ -15,6 +16,9 @@
 // @connect      fortnite-api.com
 // @connect      account-public-service-prod.ol.epicgames.com
 // @connect      fortnite-public-service-prod11.ol.epicgames.com
+// @connect      api.epicgames.dev
+// @connect      gc.svc.live.fngw.ol.epicgames.com
+// @connect      prod.fn-api.cc
 // @updateURL    https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.meta.js
 // @downloadURL  https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js
 // @license      MIT
@@ -779,9 +783,28 @@ const translations={
   }
 };
 const tr=(en,it)=>(lang==='it'?it:translations[lang]?.[en])??en;
+// Sprite messages use the same bundled languages. No remote locale requests.
+const spriteMessageKeys=['title','own','invalid','policy','conflict','failure','success','level','mastery','stamps','unknown','reading','none','saving','capped'];
+const spriteMessages={
+ en:['Sprite Sync','Open your own Sprite collection.','Incomplete or ambiguous Sprite data.','Permanent mastery is preserved. No Sprites are removed. Unknown stamps stay unchanged.','Collection changed. Review a new preview.','Import not confirmed. Check your collection before retrying.','Sprites updated: ','Epic level','Permanent mastery','Stamps','Unknown: preserved','Reading Sprites…','No Sprite changes.','Updating Sprites… ','Level 5 without mastery is represented as level 4 on Fortnite.GG.'],
+ it:['Sincronizza Sprite','Apri la tua collezione di Sprite.','Dati Sprite incompleti o ambigui.','La maestria permanente viene conservata. Nessuno Sprite viene rimosso. I timbri sconosciuti restano invariati.','La collezione è cambiata. Controlla una nuova anteprima.','Importazione non confermata. Controlla la collezione prima di riprovare.','Sprite aggiornati: ','Livello Epic','Maestria permanente','Timbri','Sconosciuti: conservati','Lettura degli Sprite…','Nessuna modifica agli Sprite.','Aggiornamento degli Sprite… ','Il livello 5 senza maestria viene rappresentato come livello 4 su Fortnite.GG.'],
+ ar:['مزامنة السبرايت','افتح مجموعة السبرايت الخاصة بك.','بيانات السبرايت غير مكتملة أو ملتبسة.','يُحفظ الإتقان الدائم. لا تُحذف أي سبرايت. تبقى الأختام غير المعروفة دون تغيير.','تغيّرت المجموعة. راجع معاينة جديدة.','لم يتم تأكيد الاستيراد. تحقق من مجموعتك قبل المحاولة مجددًا.','السبرايت المحدّثة: ','مستوى Epic','الإتقان الدائم','الأختام','غير معروفة: محفوظة','جارٍ قراءة السبرايت…','لا تغييرات على السبرايت.','جارٍ تحديث السبرايت… ','يُمثّل المستوى 5 دون إتقان بالمستوى 4 على Fortnite.GG.'],
+ de:['Sprites synchronisieren','Öffne deine eigene Sprite-Sammlung.','Unvollständige oder mehrdeutige Sprite-Daten.','Dauerhafte Meisterschaft bleibt erhalten. Keine Sprites werden entfernt. Unbekannte Stempel bleiben unverändert.','Sammlung geändert. Prüfe eine neue Vorschau.','Import nicht bestätigt. Prüfe deine Sammlung vor einem neuen Versuch.','Aktualisierte Sprites: ','Epic-Level','Dauerhafte Meisterschaft','Stempel','Unbekannt: beibehalten','Sprites werden gelesen…','Keine Sprite-Änderungen.','Sprites werden aktualisiert… ','Level 5 ohne Meisterschaft wird auf Fortnite.GG als Level 4 dargestellt.'],
+ es:['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','Se conserva la maestría permanente. No se elimina ningún sprite. Los sellos desconocidos no cambian.','La colección ha cambiado. Revisa una nueva vista previa.','Importación no confirmada. Comprueba tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
+ 'es-419':['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','Se conserva la maestría permanente. No se elimina ningún sprite. Los sellos desconocidos no cambian.','La colección cambió. Revisa una nueva vista previa.','Importación no confirmada. Revisa tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
+ fr:['Synchroniser les sprites','Ouvre ta propre collection de sprites.','Données de sprites incomplètes ou ambiguës.','La maîtrise permanente est conservée. Aucun sprite ne sera supprimé. Les tampons inconnus restent inchangés.','La collection a changé. Vérifie un nouvel aperçu.','Importation non confirmée. Vérifie ta collection avant de réessayer.','Sprites mis à jour : ','Niveau Epic','Maîtrise permanente','Tampons','Inconnus : conservés','Lecture des sprites…','Aucune modification des sprites.','Mise à jour des sprites… ','Le niveau 5 sans maîtrise est représenté par le niveau 4 sur Fortnite.GG.'],
+ ja:['スプライトを同期','自分のスプライトコレクションを開いてください。','スプライトデータが不完全または不明確です。','永続的なマスター状態を保持します。スプライトは削除されません。不明なスタンプは変更しません。','コレクションが変更されました。新しいプレビューを確認してください。','インポートを確認できませんでした。再試行前にコレクションを確認してください。','更新したスプライト: ','Epicのレベル','永続的なマスター状態','スタンプ','不明: 保持','スプライトを読み込み中…','スプライトの変更はありません。','スプライトを更新中… ','マスター未達成のレベル5はFortnite.GGでレベル4として表示します。'],
+ ko:['스프라이트 동기화','자신의 스프라이트 컬렉션을 여세요.','스프라이트 데이터가 불완전하거나 모호합니다.','영구 마스터 상태를 유지합니다. 스프라이트를 삭제하지 않습니다. 알 수 없는 스탬프는 변경하지 않습니다.','컬렉션이 변경되었습니다. 새 미리보기를 확인하세요.','가져오기를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.','업데이트한 스프라이트: ','Epic 레벨','영구 마스터 상태','스탬프','알 수 없음: 유지','스프라이트 읽는 중…','스프라이트 변경 사항이 없습니다.','스프라이트 업데이트 중… ','마스터하지 않은 레벨 5는 Fortnite.GG에서 레벨 4로 표시됩니다.'],
+ pl:['Synchronizuj duszki','Otwórz własną kolekcję duszków.','Niepełne lub niejednoznaczne dane duszków.','Trwałe mistrzostwo zostaje zachowane. Żadne duszki nie są usuwane. Nieznane pieczątki pozostają bez zmian.','Kolekcja się zmieniła. Sprawdź nowy podgląd.','Import niepotwierdzony. Sprawdź kolekcję przed ponowną próbą.','Zaktualizowane duszki: ','Poziom Epic','Trwałe mistrzostwo','Pieczątki','Nieznane: zachowane','Odczytywanie duszków…','Brak zmian duszków.','Aktualizowanie duszków… ','Poziom 5 bez mistrzostwa jest przedstawiany jako poziom 4 w Fortnite.GG.'],
+ 'pt-BR':['Sincronizar Sprites','Abra sua própria coleção de Sprites.','Dados de Sprites incompletos ou ambíguos.','A maestria permanente é preservada. Nenhum Sprite é removido. Selos desconhecidos permanecem inalterados.','A coleção mudou. Confira uma nova prévia.','Importação não confirmada. Confira sua coleção antes de tentar novamente.','Sprites atualizados: ','Nível da Epic','Maestria permanente','Selos','Desconhecidos: preservados','Lendo Sprites…','Nenhuma alteração nos Sprites.','Atualizando Sprites… ','O nível 5 sem maestria é representado como nível 4 no Fortnite.GG.'],
+ ru:['Синхронизация спрайтов','Откройте свою коллекцию спрайтов.','Неполные или неоднозначные данные спрайтов.','Постоянное мастерство сохраняется. Спрайты не удаляются. Неизвестные штампы остаются без изменений.','Коллекция изменилась. Проверьте новый предпросмотр.','Импорт не подтверждён. Проверьте коллекцию перед повторной попыткой.','Обновлено спрайтов: ','Уровень Epic','Постоянное мастерство','Штампы','Неизвестны: сохранены','Чтение спрайтов…','Нет изменений спрайтов.','Обновление спрайтов… ','Уровень 5 без мастерства отображается как уровень 4 на Fortnite.GG.'],
+ tr:['Sprite eşitle','Kendi Sprite koleksiyonunu aç.','Eksik veya belirsiz Sprite verileri.','Kalıcı ustalık korunur. Hiçbir Sprite kaldırılmaz. Bilinmeyen damgalar değişmez.','Koleksiyon değişti. Yeni önizlemeyi incele.','İçe aktarma doğrulanamadı. Yeniden denemeden önce koleksiyonunu kontrol et.','Güncellenen Sprite: ','Epic seviyesi','Kalıcı ustalık','Damgalar','Bilinmiyor: korundu','Sprite verileri okunuyor…','Sprite değişikliği yok.','Sprite verileri güncelleniyor… ','Ustalık olmadan 5. seviye Fortnite.GG üzerinde 4. seviye olarak gösterilir.']
+};
+const st=key=>(spriteMessages[lang]||spriteMessages.en)[spriteMessageKeys.indexOf(key)];
 const siteBase='https://fortnite.gg';
 const page=new URL(location.href);
-if(!/^\/locker\/?$/.test(page.pathname)||page.searchParams.has('custom-sort')||
+const isSprites=/^\/sprites\/?$/.test(page.pathname);
+if((!/^\/locker\/?$/.test(page.pathname)&&!isSprites)||page.searchParams.has('custom-sort')||
    page.searchParams.has('import')||window.top!==window.self)return;
 let active=false,runController=null;
 
@@ -913,7 +936,7 @@ async function fetchData(url,options,type,signal,timeoutMs=config.requestTimeout
   }
 }
 
-async function login(signal) {
+async function login(signal,sprites=false) {
   assertRunning(signal);
   const oauth=epicBase+'/account/api/oauth/';
   const token=body=>request(oauth+'token','Basic '+switchToken,body,signal);
@@ -942,7 +965,7 @@ async function login(signal) {
       assertRunning(signal);
       if(Date.now()>=end)break;
       try {
-        const session=await token('grant_type=device_code&device_code='+encodeURIComponent(device.device_code));
+        const session=await token('grant_type=device_code&device_code='+encodeURIComponent(device.device_code)+(sprites?'&token_type=eg1':''));
         assertRunning(signal);
         if(!session.access_token || !session.account_id) throw Error(tr('Invalid session','Sessione non valida'));
         return {account_id:session.account_id,access_token:session.access_token,expires_in:session.expires_in,displayName:session.displayName||''};
@@ -1187,6 +1210,237 @@ async function confirmImport(ids,lockerId,signal){
   throw new Error(message+(lastError?tr(' Last read error: ',' Ultimo errore di lettura: ')+lastError.message:''));
 }
 
+// Epic's module IDs are public service identifiers, not installer account data.
+const spriteDeployment='62a9473a2dca46b29ccf17577fcf42d7';
+const spriteModules=Object.freeze({
+  C7S3:'70329e8f-f377-4a73-90cf-76b7ace87a07',
+  C7S4:'828c9446-3eb8-497e-a282-d95b92243c14',
+  C7MS:'05b7e211-c684-4622-a9e2-10e6ede94d60',
+  C8S1:'9cdd0076-97b9-428c-913a-acb19654245e'
+});
+const eosClient='ZWM2ODRiOGM2ODdmNDc5ZmFkZWEzY2IyYWQ4M2Y1YzY6ZTFmMzFjMjExZjI4NDEzMTg2MjYyZDM3YTEzZmM4NGQ=';
+const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+function spriteError(){return new Error(st('invalid'))}
+function spriteURL(id){return lockerURL(id).replace('/locker?','/sprites?')}
+function spriteLinkId(value){
+  const url=new URL(value,siteBase),ids=url.searchParams.getAll('id');
+  if(url.origin!==siteBase||!/^\/sprites\/?$/.test(url.pathname)||ids.length!==1||!/^[1-9]\d*$/.test(ids[0]))throw spriteError();
+  return ids[0];
+}
+function readSpriteId(doc=document){
+  // The navigation always points to the signed-in user's collection. A viewed
+  // collection must match it AND expose the owner's editable controls.
+  const copy=doc.querySelector('#sprites-copy'),own=new Set();
+  if(!copy||!doc.querySelector('#sprites-clear')||!doc.querySelector('.sprites-grid'))throw new Error(st('own'));
+  const id=spriteLinkId(copy.getAttribute('data-url'));
+  for(const a of doc.querySelectorAll('header a[href*="/sprites"], .header a[href*="/sprites"]')){
+    try{own.add(spriteLinkId(a.getAttribute('href')))}catch{}
+  }
+  if(own.size!==1||!own.has(id))throw new Error(st('own'));
+  const current=new URL(location.href),ids=current.searchParams.getAll('id');
+  if(current.origin!==siteBase||!/^\/sprites\/?$/.test(current.pathname)||current.searchParams.has('compare')||
+     ids.length>1||(ids.length&&ids[0]!==id))throw new Error(st('own'));
+  return id;
+}
+function spriteSnapshot(doc=document){
+  const id=readSpriteId(doc),items=new Map(),keys=new Map();
+  for(const card of doc.querySelectorAll('.sprites-grid .sprite-card[data-sprite]')){
+    const data=card.dataset,n=Number(data.sprite),level=Number(data.level),stamps=Number(data.stamps||0);
+    const key=String(data.parent||'').toLowerCase()+':'+String(data.variant||'').toLowerCase();
+    const unreleased=data.unreleased==='1';
+    const own=card.querySelector('.sprite-owned-checkbox input'),master=card.querySelector('.sprite-mastered-checkbox input');
+    if(!/^[1-9]\d*$/.test(data.sprite||'')||!Number.isSafeInteger(n)||items.has(n)||keys.has(key)||
+       !/^[a-z0-9]+:[a-z0-9]+$/.test(key)||![-1,1,2,3,4,5].includes(level)||
+       !Number.isInteger(stamps)||stamps<0||stamps>3||
+       (!unreleased&&(!own||!master||own.checked!==(level>=1)||master.checked!==(level===5))))throw spriteError();
+    const image=card.querySelector('.sprite-art img'),src=image?.getAttribute('src')||image?.getAttribute('data-src');
+    let img;
+    if(src){const url=new URL(src,siteBase);if(url.origin===siteBase&&url.pathname.startsWith('/img/x/sprites/'))img=url.href}
+    const item={id:n,key,level,stamps,unreleased,img,name:card.querySelector('.sprite-name')?.textContent.trim()||'#'+n};
+    items.set(n,item);keys.set(key,item);
+  }
+  if(!items.size)throw spriteError();
+  return {id,items,keys};
+}
+function spriteCatalog(data,snapshot){
+  if(!object(data)||data.status!==200||!Array.isArray(data.data)||data.count!==data.data.length||!data.count)throw spriteError();
+  const byBackend=new Map(),seen=new Set();
+  for(const family of data.data){
+    if(!object(family)||!Array.isArray(family.variants)||!family.variants.length)throw spriteError();
+    for(const variant of family.variants){
+      const backend=String(variant.mappingId||'').toLowerCase();
+      const match=backend.match(/^([a-z0-9]+)_vari(?:ant|ation)_([a-z0-9]+)$/);
+      let style=String(variant.variant||'').toLowerCase();
+      // LiquidGold is Gold; Jeweled is Fortune. Never merge these two variants.
+      const aliases={a:'base',liquidgold:'gold',galactic:'galaxy',loothacker:'hacker',special:'specialevent'};
+      style=aliases[style]||style;
+      const suffix=match?.[2],backendStyle=aliases[suffix]||suffix;
+      const key=match?match[1].replace(/sprite$/,'')+':'+style:'';
+      const item=snapshot.keys.get(key);
+      if(!match||style!==backendStyle||!item||byBackend.has(backend)||seen.has(item.id))throw spriteError();
+      byBackend.set(backend,item.id);seen.add(item.id);
+    }
+  }
+  // A truncated page or a catalog/site disagreement must not produce an import.
+  if(seen.size!==snapshot.items.size)throw spriteError();
+  return byBackend;
+}
+function spriteLevel(xp){
+  if(!Number.isSafeInteger(xp)||xp<0)throw spriteError();
+  // FortExtractableSpriteLevelUpRates / ExtractableSprite.DefaultRates.
+  return xp>=4000?5:xp>=2200?4:xp>=1000?3:xp>=400?2:1;
+}
+function spriteInventory(data,account,catalog){
+  if(!object(data)||data.accountId!==account||data.deploymentId!==spriteDeployment||
+     data.domain!=='FN1'||data.workspace!=='default'||data.linkMode!=='live'||!Array.isArray(data.inventory))throw spriteError();
+  const allowed=new Set(Object.values(spriteModules)),modules=new Set(),incoming=new Map(),skipped=new Set();
+  for(const module of data.inventory){
+    if(!object(module)||!allowed.has(module.moduleId)||modules.has(module.moduleId)||
+       !object(module.counts)||!object(module.entitlementMetadata))throw spriteError();
+    modules.add(module.moduleId);
+    for(const [backend,quantity] of Object.entries(module.counts)){
+      if(!Number.isSafeInteger(quantity)||quantity<0)throw spriteError();
+      if(!quantity||backend.startsWith('Currency_'))continue;
+      const id=catalog.get(backend.toLowerCase());
+      if(!id){skipped.add(backend);continue}
+      const raw=module.entitlementMetadata[backend];
+      let meta;
+      try{meta=typeof raw==='string'?JSON.parse(raw):raw}catch{throw spriteError()}
+      // Missing XP/mastery is not evidence that a known value should be reset.
+      if(!object(meta)||typeof meta.ml!=='boolean'||!Number.isSafeInteger(meta.xp)||meta.xp<0){skipped.add(backend);continue}
+      const currentLevel=spriteLevel(meta.xp);
+      const stamps=Number.isInteger(meta.bdg)&&meta.bdg>=0&&meta.bdg<=3?meta.bdg:undefined;
+      const entry={id,xp:meta.xp,mastered:meta.ml,currentLevel,level:meta.ml?5:Math.min(4,currentLevel),stamps};
+      const previous=incoming.get(id);
+      if(previous&&JSON.stringify(previous)!==JSON.stringify(entry))throw spriteError();
+      incoming.set(id,entry);
+    }
+  }
+  // Absent modules/entries never cause removals; only verified entries can change.
+  if(!incoming.size&&skipped.size)throw spriteError();
+  return {incoming,skipped};
+}
+async function collectSprites(session,snapshot,signal){
+  if(!/^[a-f0-9]{32}$/i.test(session.account_id)||!session.access_token?.startsWith('eg1~'))throw spriteError();
+  // Public metadata is anonymous and never receives Epic credentials or IDs.
+  const data=await request('https://prod.fn-api.cc/v1/sprites',undefined,undefined,signal);
+  assertRunning(signal);
+  const catalog=spriteCatalog(data,snapshot);
+  const auth=await request('https://api.epicgames.dev/auth/v1/oauth/token','Basic '+eosClient,
+    new URLSearchParams({grant_type:'external_auth',external_auth_type:'epicgames_access_token',
+      external_auth_token:session.access_token,deployment_id:spriteDeployment,nonce:crypto.randomUUID()}).toString(),signal);
+  assertRunning(signal);
+  if(!auth.access_token||auth.deployment_id!==spriteDeployment||!Array.isArray(auth.features)||
+     !auth.features.includes('MagpieService')||!Number.isFinite(auth.expires_in)||auth.expires_in<=0)throw spriteError();
+  const expires=Date.now()+1000*Math.min(Number(session.expires_in)||config.sessionFallbackSeconds,auth.expires_in)-config.sessionSafetyMarginMs;
+  const query=new URLSearchParams({moduleFilters:Object.values(spriteModules).map(id=>id+':*').join(','),includeMetadata:'true'});
+  const url='https://gc.svc.live.fngw.ol.epicgames.com/api/magpie/v2/deployment/'+spriteDeployment+
+    '/domain/FN1/account/'+encodeURIComponent(session.account_id)+'/workspace/default/linkMode/live/inventory?'+query;
+  const inventory=await request(url,'Bearer '+auth.access_token,undefined,signal);
+  assertRunning(signal);
+  return {...spriteInventory(inventory,session.account_id,catalog),expires};
+}
+function stampLabel(value){
+  return value===undefined?st('unknown'):value===0?'—':[
+    value&1?'First Edition':'',value&2?'Victory Royale':''
+  ].filter(Boolean).join(' + ');
+}
+function spritePlan(snapshot,incoming){
+  const rows=[];
+  for(const [id,source] of incoming){
+    const before=snapshot.items.get(id);
+    if(!before||before.unreleased)continue;
+    const patch={};
+    if(before.level!==source.level)patch.level=source.level;
+    if(source.stamps!==undefined&&before.stamps!==source.stamps)patch.stamps=source.stamps;
+    if(!Object.keys(patch).length)continue;
+    const lines=[st('level')+': '+source.currentLevel+' · XP '+source.xp,
+      st('mastery')+': '+(source.mastered?'✓':'—'),
+      'Fortnite.GG: '+(before.level<0?'—':before.level)+' → '+source.level,
+      st('stamps')+': '+stampLabel(before.stamps)+' → '+stampLabel(source.stamps)];
+    if(!source.mastered&&source.currentLevel===5)lines.push(st('capped'));
+    rows.push({id,key:before.key,name:before.name,type:lines.join('\n'),img:before.img,href:'/sprites/'+id,
+      known:true,isSprite:true,before:{level:before.level,stamps:before.stamps},patch,source});
+  }
+  return rows.sort((a,b)=>a.id-b.id);
+}
+async function freshSprites(id,signal){
+  const html=await fetchData(spriteURL(id),{credentials:'same-origin',cache:'no-store',redirect:'error'},'text',signal);
+  const snapshot=spriteSnapshot(new DOMParser().parseFromString(html,'text/html'));
+  if(snapshot.id!==id)throw new Error(st('own'));
+  return snapshot;
+}
+function spriteWritePending(row,snapshot){
+  const now=snapshot.items.get(row.id);
+  if(!now||now.unreleased||now.key!==row.key)throw spriteError();
+  const fields=Object.keys(row.patch);
+  if(fields.every(key=>now[key]===row.patch[key]))return false;
+  // Check only the fields this row will write. Unknown stamps are never sent.
+  if(fields.some(key=>now[key]!==row.before[key]))throw new Error(st('conflict'));
+  return true;
+}
+async function confirmSprites(rows,id,signal){
+  for(const ms of [500,1500,3000]){
+    await pause(ms,signal);
+    try{
+      const snapshot=await freshSprites(id,signal);
+      if(rows.every(row=>snapshot.items.get(row.id)?.key===row.key&&Object.entries(row.patch).every(([key,value])=>snapshot.items.get(row.id)?.[key]===value)))return;
+    }catch(error){if(signal.aborted)throw error}
+  }
+  throw new Error(st('failure'));
+}
+async function onceSprites(id,signal){
+  const initial=spriteSnapshot();
+  if(initial.id!==id)throw new Error(st('own'));
+  status.textContent=tr('Connecting to Epic Games…','Connessione a Epic…');
+  const session=await login(signal,true);
+  assertRunning(signal);
+  status.textContent=st('reading');
+  const {incoming,skipped,expires}=await collectSprites(session,initial,signal);
+  const current=await freshSprites(id,signal);
+  // Validate catalog structure again before showing a preview.
+  if(initial.items.size!==current.items.size||[...initial.items].some(([n,v])=>current.items.get(n)?.key!==v.key))throw spriteError();
+  const rows=spritePlan(current,incoming);
+  if(!rows.length){status.textContent=st('none');return}
+  title.textContent=st('title');
+  status.textContent=tr('Epic account: ','Account Epic: ')+(session.displayName||session.account_id)+
+    ' · Fortnite.GG Sprites #'+id+'. '+st('policy')+
+    (skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti esclusi dal confronto: ')+skipped.size+'.':'');
+  const selected=new Set(await preview(rows,expires,signal));
+  assertRunning(signal);
+  if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
+  const approved=rows.filter(row=>selected.has(row.id));
+  if(!approved.length)return;
+  // Preflight every selected field before the first write, then reread per row.
+  const latest=await freshSprites(id,signal);
+  const pending=approved.filter(row=>spriteWritePending(row,latest));
+  let written=0;
+  try{
+    for(const row of pending){
+      let changed=false;
+      for(const [field,value] of Object.entries(row.patch)){
+        assertRunning(signal);
+        const now=await freshSprites(id,signal);
+        const change={...row,patch:{[field]:value}};
+        if(!spriteWritePending(change,now))continue;
+        if(readSpriteId()!==id)throw new Error(st('own'));
+        if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
+        // Match native requests: one field per POST, never an undocumented bulk
+        // payload. No POST retries: a timeout may mean it was already saved.
+        committed=true;close.disabled=true;reloadReady=true;
+        status.textContent=st('saving')+(written+1)+' / '+pending.length;
+        const body=new URLSearchParams({sprite:String(row.id),[field]:value}).toString();
+        await fetchData('/sprites',{method:'POST',credentials:'same-origin',redirect:'error',
+          headers:{'Content-Type':'application/x-www-form-urlencoded'},body},'text',signal);
+        changed=true;
+      }
+      if(changed)written++;
+    }
+    await confirmSprites(approved,id,signal);
+    title.textContent=st('title');status.textContent=st('success')+written+'.';
+  }catch(error){throw new Error(st('failure')+' '+st('success')+written+'. '+error.message)}
+}
+
 // Inherit the live Fortnite.GG button, font faces and theme variables.
 // The dialog is isolated so the site's item handlers never toggle the locker.
 function el(tag,text='',cls=''){
@@ -1196,7 +1450,7 @@ function el(tag,text='',cls=''){
   return node;
 }
 const launcher=el('button',tr('Import','Importa'),'button');
-const reorder=document.querySelector('a[href*="custom-sort"]');
+const reorder=document.querySelector(isSprites?'#sprites-save-image':'a[href*="custom-sort"]');
 // Epic Games mark via Simple Icons v14 (https://simpleicons.org/).
 const ns='http://www.w3.org/2000/svg';
 const logo=document.createElementNS(ns,'svg'),mark=document.createElementNS(ns,'path');
@@ -1223,7 +1477,7 @@ if(reorder){
   window.addEventListener('resize',alignLauncher);
   if(typeof ResizeObserver==='function')new ResizeObserver(alignLauncher).observe(reorder);
 }
-launcher.title=tr('Import from Epic Games','Importa da Epic Games');
+launcher.title=isSprites?st('title'):tr('Import from Epic Games','Importa da Epic Games');
 if(reorder)reorder.after(launcher);
 else (document.querySelector('.wishlist-card')||document.body).prepend(launcher);
 const host=el('div'),root=host.attachShadow({mode:'closed'}),style=el('style');
@@ -1255,7 +1509,8 @@ input{position:absolute;top:6px;inset-inline-start:6px;width:21px;height:21px;ac
 img{display:block;width:100%;max-width:104px;margin:0 auto;aspect-ratio:1;object-fit:cover;background:#23252a;border-radius:8px}
 strong,small{display:block;padding:0 9px;overflow-wrap:anywhere}
 strong{font:16px/1.15 fn,Impact,sans-serif;margin:8px 0 4px;text-transform:uppercase}
-small{font-size:14px;color:#dcdee5;padding-bottom:9px}
+small{font-size:14px;color:#dcdee5;padding-bottom:9px;white-space:pre-line}
+.grid.sprites{grid-template-columns:repeat(auto-fill,minmax(195px,1fr))}
 a{display:block;font-size:14px;text-decoration:none;padding:9px;color:#9ad9ff}
 a:hover{text-decoration:underline}
 footer{padding:14px 20px;background:#24262b;justify-content:flex-end}
@@ -1274,7 +1529,7 @@ dialog.append(header,status,tools,grid,footer);root.append(style,dialog);documen
 let committed=false,reloadReady=false;
 function clearList(){
   tools.hidden=grid.hidden=ok.hidden=true;
-  grid.replaceChildren();dialog.classList.remove('wide');
+  grid.replaceChildren();grid.classList.remove('sprites');dialog.classList.remove('wide');
   ok.onclick=toggle.onclick=null;
 }
 function dismiss(){
@@ -1287,6 +1542,7 @@ function preview(rows,expires,signal){
   return new Promise(resolve=>{
     if(signal.aborted){resolve([]);return}
     dialog.classList.add('wide');
+    if(rows.some(r=>r.isSprite))grid.classList.add('sprites');
     tools.hidden=grid.hidden=ok.hidden=false;
     const chosen=new Set(rows.filter(r=>r.known).map(r=>r.id)),checks=[];
     function update(){
@@ -1299,8 +1555,9 @@ function preview(rows,expires,signal){
       check.type='checkbox';check.checked=chosen.has(r.id);checks.push([check,r.id]);
       check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);update()};
       img.loading='lazy';img.alt='';img.onerror=()=>{img.hidden=true};
-      img.src='/img/items/'+r.id+'/icon.jpg';
-      link.href='/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
+      if(r.isSprite){if(r.img)img.src=r.img;else img.hidden=true}
+      else img.src='/img/items/'+r.id+'/icon.jpg';
+      link.href=r.isSprite?r.href:'/cosmetics?id='+r.id;link.target='_blank';link.rel='noopener noreferrer';
       label.append(img,check,el('strong',r.name),el('small',r.type+' · #'+r.id+(r.known?'':tr(' · ID only',' · solo ID'))));
       tile.append(label,link);grid.append(tile);
     }
@@ -1380,19 +1637,20 @@ launcher.onclick=async e=>{
   runController=controller;
   const {signal}=controller;
   launcher.disabled=true;active=true;committed=false;reloadReady=false;close.className='';
-  clearList();close.textContent=tr('Cancel','Annulla');title.textContent=tr('Import from Epic Games','Importa da Epic Games');
+  clearList();close.textContent=tr('Cancel','Annulla');title.textContent=isSprites?st('title'):tr('Import from Epic Games','Importa da Epic Games');
   try{
     dialog.showModal();
-    const lockerId=readLockerId();
-    if(navigator.locks)await navigator.locks.request('locker-sync-'+lockerId,{ifAvailable:true},async lock=>{
+    const lockerId=isSprites?readSpriteId():readLockerId();
+    const run=()=>isSprites?onceSprites(lockerId,signal):once(lockerId,signal);
+    if(navigator.locks)await navigator.locks.request((isSprites?'sprites-sync-':'locker-sync-')+lockerId,{ifAvailable:true},async lock=>{
       if(!lock)throw Error(tr('Another tab is already checking your locker.','Controllo già avviato in un’altra scheda.'));
       assertRunning(signal);
-      await once(lockerId,signal);
+      await run();
     });
-    else await once(lockerId,signal);
+    else await run();
   }catch(err){
     if(!signal.aborted){
-      title.textContent=committed?tr('Check your locker','Verifica necessaria'):tr('Import stopped','Controllo interrotto');
+      title.textContent=isSprites?st('title'):committed?tr('Check your locker','Verifica necessaria'):tr('Import stopped','Controllo interrotto');
       status.textContent=err.message;
     }
   }finally{

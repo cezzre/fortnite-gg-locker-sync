@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0
+
+- Add Sprite synchronization on the installer's own Fortnite.GG Sprites collection page, with selectable previews and trusted confirmation before any write.
+- Read Epic Magpie inventory through EG1 / EOS Connect for C7 S3, C7 S4, C7 Mini Season, and Infinite S1, including returning Sprites stored in older modules.
+- Match backend IDs against the anonymous public FN Api catalog and the complete Fortnite.GG page, rejecting incomplete, duplicate, inconsistent, or ambiguous data.
+- Preview current Epic level, permanent mastery, destination level, and stamp changes. Preserve permanent mastery when current XP has reset; represent unmastered level 5 as level 4 so it cannot falsely grant mastery on Fortnite.GG.
+- Never remove absent Sprites. Never send a stamp field when Epic's stamp value is missing, invalid, or contains unsupported bits.
+- Recheck ownership, selected fields, session expiry, and concurrent edits before saving. Use native one-field POSTs once each; verify afterward using read-only requests, and stop on partial or uncertain failures.
+- Retain the custom compressor and existing locker protections. Bundle Sprite messages in all 13 supported languages and extend synthetic, network-free tests.
+
 ## 1.9.1
 
 - Match the Import button's dimensions and baseline to the adjacent native locker button; position the Epic icon without changing the text line height.
