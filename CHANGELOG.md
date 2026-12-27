@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0
+
+- Show locker items that are on Fortnite.GG but not on your Epic account, and remove the ones you select. They start unselected, and nothing is removed until you confirm.
+- Leave bundles, cars, Jam Tracks, instruments, banners and LEGO items out of that list, because their absence does not prove that you don't own them.
+- Turn removal off when Epic reports items that Fortnite.GG does not recognize, and hide the list when the public item lists are unavailable.
+
 ## 1.13.1
 
 - Show the script in your userscript manager on every Fortnite.GG page. The Import button still appears only on your locker and Sprites pages, and the script does nothing elsewhere.

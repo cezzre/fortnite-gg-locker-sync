@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.13.1-7c3aed" alt="Version 1.13.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.14.0-7c3aed" alt="Version 1.14.0"></a>
   <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="#languages"><img src="https://img.shields.io/badge/languages-13-0ea5e9" alt="13 languages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
@@ -33,7 +33,8 @@ This is a small browser script that adds an **Import** button to your own [locke
 | :--- | :--- |
 | 👀 **See it first** | Every change appears in a preview. Nothing is saved until you confirm. |
 | ✅ **Pick what you want** | Import everything, or only the items you select. |
-| 🛡️ **Keep what you have** | Items and Sprites already on your page are never removed. |
+| 🛡️ **Keep what you have** | Nothing is removed unless you select it and confirm. |
+| 🧹 **Tidy up** | Find locker items you don't own on Epic, and remove the ones you choose. |
 | 👻 **Sprites too** | Levels, mastery and stamps, including Sprites from earlier seasons. |
 | 🎨 **Feels at home** | The previews use Fortnite.GG's own look. |
 | 🌍 **Speaks your language** | 13 languages, chosen automatically. |
@@ -86,6 +87,8 @@ Items without a name start unselected, so you can look at them before adding the
 
 Emotes built into cosmetics you own are included. **Bundles you may own** lists bundles whose items you all have. Epic doesn't report bundles, so they start unselected: add the ones you want.
 
+If your locker has items that aren't on your Epic account, the preview shows **Not owned on Epic**. Click **Show**, select the ones you want to take off your page and click **Remove**. They start unselected, so check first that you signed in to the right Epic account.
+
 ### Your Sprites
 
 The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
@@ -121,7 +124,7 @@ Hover over a Sprite to see its exact Epic level and XP, with the values before a
 
 <br>
 
-No. Locker items and Sprites that Epic doesn't report stay where they are. A Sprite can only go down in level, mastery or stamps if you select it yourself in the **Going down** group.
+Not on its own. Locker items are removed only if you select them under **Not owned on Epic** and click **Remove**. Sprites that Epic doesn't report stay where they are. A Sprite can only go down in level, mastery or stamps if you select it yourself in the **Going down** group.
 
 </details>
 
@@ -134,6 +137,17 @@ Fortnite.GG uses level 5 to mean "mastered", so it can't show the level and the 
 
 - A **mastered** Sprite is saved as level 5, even if its current Epic level is lower.
 - A **level 5 Sprite you haven't mastered** is saved as level 4, so it isn't marked as mastered by mistake.
+
+</details>
+
+<details>
+<summary><strong>Why can't I remove an item I don't own?</strong></summary>
+
+<br>
+
+The list includes only items that Epic would have reported if you owned them. Bundles, cars, Jam Tracks, instruments, banners and LEGO items are left out, so remove those on Fortnite.GG.
+
+If Epic reports an item that Fortnite.GG doesn't recognize yet, you can see the list but **Remove** is turned off, because that item could be one of those listed.
 
 </details>
 
@@ -193,6 +207,8 @@ For the curious, and for anyone who wants to check the code. Everything is in on
 3. After you confirm, it reads the locker again and adds your selection to that latest version, so changes made in the meantime are kept.
 4. It submits one import through a hidden iframe, then checks the result with up to three reads. Only the reads are ever retried.
 
+A removal works the same way: it submits the latest locker without the items you selected, and succeeds only if they are gone when it checks.
+
 If the page's HTML doesn't contain the complete locker, the script reads a hidden rendered copy instead. An edit made after step 3 cannot be accounted for.
 
 The import link contains your profile creation date and the compressed cosmetic IDs, never the Epic access token.
@@ -248,7 +264,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 49 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 53 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 

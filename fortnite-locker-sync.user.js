@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.13.1
+// @version      1.14.0
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -175,6 +175,19 @@ SOFTWARE.
       'Import stopped': 'تم إيقاف الاستيراد',
       'Reload': 'إعادة التحميل',
       'Close': 'إغلاق',
+      'Not owned on Epic: ': 'عناصر غير مملوكة على Epic: ',
+      'Show': 'عرض',
+      'Back': 'رجوع',
+      'Remove (': 'إزالة (',
+      'Removing': 'جارٍ الإزالة',
+      'Items removed: ': 'العناصر المزالة: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'هذه العناصر موجودة في خزانتك على Fortnite.GG، لكنها غير موجودة على Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' الإزالة متوقفة لأنه لم يتم التعرف على بعض عناصر Epic.',
+      'Selected items are no longer in your locker.': 'لم تعد العناصر المحددة موجودة في خزانتك.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'لم يتم تأكيد الإزالة. أعد تحميل خزانتك قبل المحاولة مجددًا.',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -249,6 +262,20 @@ SOFTWARE.
       'Import stopped': 'Import angehalten',
       'Reload': 'Neu laden',
       'Close': 'Schließen',
+      'Not owned on Epic: ': 'Nicht auf Epic im Besitz: ',
+      'Show': 'Anzeigen',
+      'Back': 'Zurück',
+      'Remove (': 'Entfernen (',
+      'Removing': 'Wird entfernt',
+      'Items removed: ': 'Entfernte Gegenstände: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Diese Gegenstände sind in deinem Fortnite.GG-Spind, aber nicht auf Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' Entfernen ist deaktiviert, weil einige Epic-Gegenstände nicht erkannt wurden.',
+      'Selected items are no longer in your locker.':
+        'Die ausgewählten Gegenstände sind nicht mehr in deinem Spind.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Entfernen nicht bestätigt. Lade deinen Spind neu, bevor du es erneut versuchst.',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -324,6 +351,19 @@ SOFTWARE.
       'Import stopped': 'Importación detenida',
       'Reload': 'Recargar',
       'Close': 'Cerrar',
+      'Not owned on Epic: ': 'No los tienes en Epic: ',
+      'Show': 'Mostrar',
+      'Back': 'Atrás',
+      'Remove (': 'Quitar (',
+      'Removing': 'Quitando objetos',
+      'Items removed: ': 'Objetos quitados: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Estos objetos están en tu taquilla de Fortnite.GG, pero no en Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' No se puede quitar nada porque algunos objetos de Epic no se han reconocido.',
+      'Selected items are no longer in your locker.': 'Los objetos seleccionados ya no están en tu taquilla.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'No se ha confirmado el cambio. Recarga tu taquilla antes de volver a intentarlo.',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -398,6 +438,20 @@ SOFTWARE.
       'Import stopped': 'Importación detenida',
       'Reload': 'Recargar',
       'Close': 'Cerrar',
+      'Not owned on Epic: ': 'No los tienes en Epic: ',
+      'Show': 'Mostrar',
+      'Back': 'Atrás',
+      'Remove (': 'Quitar (',
+      'Removing': 'Quitando objetos',
+      'Items removed: ': 'Objetos quitados: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Estos objetos están en tu casillero de Fortnite.GG, pero no en Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' No se puede quitar nada porque no se reconocieron algunos objetos de Epic.',
+      'Selected items are no longer in your locker.':
+        'Los objetos seleccionados ya no están en tu casillero.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'No se confirmó el cambio. Recarga tu casillero antes de volver a intentarlo.',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -472,6 +526,20 @@ SOFTWARE.
       'Import stopped': 'Importation arrêtée',
       'Reload': 'Recharger',
       'Close': 'Fermer',
+      'Not owned on Epic: ': 'Non possédés sur Epic : ',
+      'Show': 'Afficher',
+      'Back': 'Retour',
+      'Remove (': 'Retirer (',
+      'Removing': 'Retrait en cours',
+      'Items removed: ': 'Objets retirés : ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Ces objets sont dans votre casier Fortnite.GG, mais pas sur Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' Le retrait est désactivé, car certains objets Epic n’ont pas été reconnus.',
+      'Selected items are no longer in your locker.':
+        'Les objets sélectionnés ne sont plus dans votre casier.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Retrait non confirmé. Rechargez votre casier avant de réessayer.',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -547,6 +615,19 @@ SOFTWARE.
       'Import stopped': 'インポートを停止しました',
       'Reload': '再読み込み',
       'Close': '閉じる',
+      'Not owned on Epic: ': 'Epicで未所有: ',
+      'Show': '表示',
+      'Back': '戻る',
+      'Remove (': '削除 (',
+      'Removing': '削除中',
+      'Items removed: ': '削除したアイテム数: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'これらのアイテムはFortnite.GGのロッカーにありますが、Epicにはありません。',
+      ' Removal is off because some Epic items were not recognized.':
+        ' 認識できないEpicのアイテムがあるため、削除できません。',
+      'Selected items are no longer in your locker.': '選択したアイテムはすでにロッカーにありません。',
+      'Removal not confirmed. Reload your locker before retrying.':
+        '削除を確認できませんでした。ロッカーを再読み込みしてから、もう一度お試しください。',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -619,6 +700,19 @@ SOFTWARE.
       'Import stopped': '가져오기 중단됨',
       'Reload': '새로고침',
       'Close': '닫기',
+      'Not owned on Epic: ': 'Epic에서 보유하지 않은 아이템: ',
+      'Show': '보기',
+      'Back': '뒤로',
+      'Remove (': '제거 (',
+      'Removing': '제거 중',
+      'Items removed: ': '제거된 아이템 수: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Fortnite.GG 보관함에는 있지만 Epic에는 없는 아이템입니다.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' 인식되지 않은 Epic 아이템이 있어 제거할 수 없습니다.',
+      'Selected items are no longer in your locker.': '선택한 아이템이 더 이상 보관함에 없습니다.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        '제거를 확인할 수 없습니다. 보관함을 새로고침한 후 다시 시도해 주세요.',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -691,6 +785,19 @@ SOFTWARE.
       'Import stopped': 'Import zatrzymany',
       'Reload': 'Odśwież',
       'Close': 'Zamknij',
+      'Not owned on Epic: ': 'Nieposiadane na Epic: ',
+      'Show': 'Pokaż',
+      'Back': 'Wstecz',
+      'Remove (': 'Usuń (',
+      'Removing': 'Usuwanie',
+      'Items removed: ': 'Usunięte przedmioty: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Te przedmioty są w twojej szafce na Fortnite.GG, ale nie na Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' Usuwanie jest wyłączone, ponieważ nie rozpoznano niektórych przedmiotów z Epic.',
+      'Selected items are no longer in your locker.': 'Wybranych przedmiotów nie ma już w twojej szafce.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Nie potwierdzono usunięcia. Odśwież szafkę, zanim spróbujesz ponownie.',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -764,6 +871,20 @@ SOFTWARE.
       'Import stopped': 'Importação interrompida',
       'Reload': 'Recarregar',
       'Close': 'Fechar',
+      'Not owned on Epic: ': 'Você não tem na Epic: ',
+      'Show': 'Mostrar',
+      'Back': 'Voltar',
+      'Remove (': 'Remover (',
+      'Removing': 'Removendo',
+      'Items removed: ': 'Itens removidos: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Estes itens estão no seu vestiário do Fortnite.GG, mas não na Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' A remoção está desativada porque alguns itens da Epic não foram reconhecidos.',
+      'Selected items are no longer in your locker.':
+        'Os itens selecionados não estão mais no seu vestiário.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Remoção não confirmada. Recarregue seu vestiário antes de tentar novamente.',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -837,6 +958,19 @@ SOFTWARE.
       'Import stopped': 'Импорт остановлен',
       'Reload': 'Обновить',
       'Close': 'Закрыть',
+      'Not owned on Epic: ': 'Нет в Epic: ',
+      'Show': 'Показать',
+      'Back': 'Назад',
+      'Remove (': 'Удалить (',
+      'Removing': 'Удаление',
+      'Items removed: ': 'Удалено предметов: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Эти предметы есть в вашем шкафчике на Fortnite.GG, но их нет в Epic.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' Удаление отключено, так как некоторые предметы Epic не распознаны.',
+      'Selected items are no longer in your locker.': 'Выбранных предметов больше нет в вашем шкафчике.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Удаление не подтверждено. Обновите страницу шкафчика, прежде чем повторить попытку.',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -908,6 +1042,19 @@ SOFTWARE.
       'Import stopped': 'İçe aktarma durduruldu',
       'Reload': 'Yenile',
       'Close': 'Kapat',
+      'Not owned on Epic: ': 'Epic’te sahip olunmayan: ',
+      'Show': 'Göster',
+      'Back': 'Geri',
+      'Remove (': 'Kaldır (',
+      'Removing': 'Kaldırılıyor',
+      'Items removed: ': 'Kaldırılan eşyalar: ',
+      'These items are in your Fortnite.GG locker, but not on Epic.':
+        'Bu eşyalar Fortnite.GG dolabında var ama Epic’te yok.',
+      ' Removal is off because some Epic items were not recognized.':
+        ' Bazı Epic eşyaları tanınmadığı için kaldırma kapalı.',
+      'Selected items are no longer in your locker.': 'Seçilen eşyalar artık dolabında değil.',
+      'Removal not confirmed. Reload your locker before retrying.':
+        'Kaldırma doğrulanamadı. Tekrar denemeden önce dolabını yenile.',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -1572,7 +1719,23 @@ SOFTWARE.
       result.add(id);
       details.set(id, detail);
     }
-    return { result, skipped, details };
+    return { result, skipped, details, unowned: unownedItems(map, result, cosmetics, bundles) };
+  }
+
+  // Cosmetics that Epic would have reported by this exact ID if the account had
+  // them. Bundles and kinds outside the main list prove nothing by their absence,
+  // and neither does a missing list or an account without any recognized item.
+  function unownedItems(map, result, cosmetics, bundles) {
+    const unowned = new Map();
+    if (!cosmetics || !bundles || !Object.keys(bundles).length || !result.size) return unowned;
+    const excluded = new Set(Object.keys(bundles).map((key) => map.get(key.toLowerCase())));
+    for (const x of cosmetics) {
+      const key = String(x?.id || '').toLowerCase(),
+        id = map.get(key);
+      if (id && x.name && !result.has(id) && !excluded.has(id))
+        unowned.set(id, { key, prefix: String(x.type?.value || '') });
+    }
+    return unowned;
   }
 
   // Validate complete item lists for both first imports and existing lockers.
@@ -1883,7 +2046,14 @@ SOFTWARE.
     );
   }
 
-  async function confirmImport(ids, lockerId, signal) {
+  // Drops only selected items that Epic lacks; everything else in the latest locker stays.
+  function remaining(existing, unowned, selected) {
+    compare(existing, new Set());
+    const drop = new Set(selected.filter((id) => unowned.has(id)));
+    return existing.filter((id) => !drop.has(id)).sort((a, b) => a - b);
+  }
+
+  async function confirmImport(ids, lockerId, signal, removed = []) {
     let lastError;
     for (const ms of [1500, 2500, 4500]) {
       await pause(ms, signal);
@@ -1891,16 +2061,21 @@ SOFTWARE.
         const actual = await fresh(lockerId, signal);
         assertRunning(signal);
         const seen = new Set(actual);
-        if (ids.every((n) => seen.has(n))) return actual;
+        if (ids.every((n) => seen.has(n)) && !removed.some((n) => seen.has(n))) return actual;
       } catch (error) {
         if (signal.aborted) throw error;
         lastError = error;
       }
     }
-    const message = tr(
-      'Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.',
-      'Importazione non confermata. Il browser potrebbe averla bloccata. Ricarica l’armadietto prima di riprovare.',
-    );
+    const message = removed.length
+      ? tr(
+          'Removal not confirmed. Reload your locker before retrying.',
+          'Rimozione non confermata. Ricarica l’armadietto prima di riprovare.',
+        )
+      : tr(
+          'Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.',
+          'Importazione non confermata. Il browser potrebbe averla bloccata. Ricarica l’armadietto prima di riprovare.',
+        );
     throw new Error(
       message + (lastError ? tr(' Last read error: ', ' Ultimo errore: ') + lastError.message : ''),
     );
@@ -2772,6 +2947,9 @@ p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:a
 .pick{margin:0}
 footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 20px;background:rgba(0,0,0,.18)}
 footer span{flex:1;color:#b9bbbe;font-size:14px}
+footer .removes{background:#ff6b57;color:#111}
+.unowned{display:flex;flex:none;align-items:center;gap:12px;margin:0 20px 16px;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14.5px}
+.unowned span{flex:1}
 footer .button,footer .button-grey{min-width:110px;font-size:17px;line-height:25px}
 footer button:disabled{opacity:.45;cursor:default}
 footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -2795,7 +2973,8 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     toggle = el('button', '', 'sprite-chip'),
     count = el('span'),
     meter = el('div', '', 'sprites-meter-bar'),
-    fill = el('i');
+    fill = el('i'),
+    unownedRow = el('div', '', 'unowned');
   dialog.setAttribute('lang', lang);
   dialog.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
   status.setAttribute('role', 'status');
@@ -2814,19 +2993,22 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     sheet.href = used ? used.href : siteBase + '/css/' + name + '.css';
     root.append(sheet);
   }
-  dialog.append(header, status, meter, grid, footer);
+  dialog.append(header, status, meter, unownedRow, grid, footer);
   root.append(style, dialog);
   document.body.append(host);
   let committed = false,
-    reloadReady = false;
+    reloadReady = false,
+    goBack = null;
   clearList();
 
   function clearList() {
-    toggle.hidden = grid.hidden = ok.hidden = meter.hidden = true;
+    toggle.hidden = grid.hidden = ok.hidden = meter.hidden = unownedRow.hidden = true;
     count.textContent = '';
     grid.replaceChildren();
+    unownedRow.replaceChildren();
     dialog.classList.remove('wide');
-    ok.onclick = toggle.onclick = null;
+    ok.className = 'button';
+    ok.onclick = toggle.onclick = goBack = null;
   }
 
   function dismiss() {
@@ -2837,6 +3019,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   }
   close.onclick = () => {
     if (reloadReady) location.reload();
+    else if (goBack) goBack();
     else dismiss();
   };
   dialog.oncancel = (e) => {
@@ -2844,26 +3027,32 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     dismiss();
   };
 
-  function preview(rows, expires, signal) {
+  // Resolves to the confirmed IDs, or to null when the user switches between the
+  // new items and the unowned ones. `chosen` outlives the switch.
+  function preview(rows, expires, signal, options = {}) {
+    const { removing = false, locked = false, unowned = 0 } = options;
     return new Promise((resolve) => {
       if (signal.aborted) {
         resolve([]);
         return;
       }
-      dialog.classList.add('wide');
-      grid.hidden = ok.hidden = false;
+      if (rows.length) dialog.classList.add('wide');
+      grid.hidden = ok.hidden = !rows.length;
       // One button for everything would sweep Sprite decreases in.
-      toggle.hidden = isSprites;
-      const chosen = new Set(rows.filter((r) => r.known).map((r) => r.id)),
+      toggle.hidden = isSprites || !rows.length;
+      const chosen = options.chosen || new Set(rows.filter((r) => r.known).map((r) => r.id)),
         groups = [];
       function update() {
-        ok.textContent = tr('Import (', 'Importa (') + chosen.size + ')';
-        ok.disabled = !chosen.size;
+        ok.textContent =
+          (removing ? tr('Remove (', 'Rimuovi (') : tr('Import (', 'Importa (')) + chosen.size + ')';
+        ok.disabled = locked || !chosen.size;
         toggle.textContent =
           chosen.size === rows.length
             ? tr('Deselect all', 'Deseleziona tutti')
             : tr('Select all', 'Seleziona tutti');
-        count.textContent = tr('Selected: ', 'Selezionati: ') + chosen.size + ' / ' + rows.length;
+        count.textContent = rows.length
+          ? tr('Selected: ', 'Selezionati: ') + chosen.size + ' / ' + rows.length
+          : '';
         for (const g of groups)
           g.button.textContent = g.items.every(([, id]) => chosen.has(id))
             ? tr('Deselect all', 'Deseleziona tutti')
@@ -2987,7 +3176,19 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         clearTimeout(timer);
         signal.removeEventListener('abort', onAbort);
         clearList();
+        close.textContent = tr('Cancel', 'Annulla');
         resolve(ids);
+      }
+      if (removing) {
+        ok.className = 'button removes';
+        close.textContent = tr('Back', 'Indietro');
+        goBack = () => finish(null);
+      } else if (!rows.length) close.textContent = tr('Close', 'Chiudi');
+      if (unowned) {
+        const show = el('button', tr('Show', 'Mostra'), 'sprite-chip');
+        show.onclick = () => finish(null);
+        unownedRow.append(el('span', tr('Not owned on Epic: ', 'Non posseduti su Epic: ') + unowned), show);
+        unownedRow.hidden = false;
       }
       const onAbort = () => finish([]);
       const timer = setTimeout(() => finish([]), Math.max(1, expires - Date.now()));
@@ -2998,7 +3199,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           chosen.size !== rows.length,
         );
       ok.onclick = (e) => {
-        if (e.isTrusted && active && chosen.size) finish(Date.now() < expires ? [...chosen] : []);
+        if (e.isTrusted && active && !locked && chosen.size) finish(Date.now() < expires ? [...chosen] : []);
       };
       update();
     });
@@ -3025,11 +3226,12 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     } finally {
       endSession(session.access_token);
     }
-    const { result, skipped, details, createdDay, cosmetics, partial } = collected;
+    const { result, skipped, details, createdDay, cosmetics, partial, unowned = new Map() } = collected;
     assertRunning(signal);
     const current = await fresh(lockerId, signal);
     assertRunning(signal);
-    const ids = compare(current, result);
+    const ids = compare(current, result),
+      extra = current.filter((id) => unowned.has(id));
     const note =
       (skipped.size
         ? tr(' Unmatched IDs skipped: ', ' ID non riconosciuti saltati: ') + skipped.size + '.'
@@ -3040,25 +3242,60 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             ' Non è stato possibile controllare bundle o emote integrate.',
           )
         : '');
-    if (!ids.length) {
+    if (!ids.length && !extra.length) {
       status.textContent = tr('No new items found.', 'Nessun nuovo oggetto trovato.') + note;
       return;
     }
     status.textContent = tr('Loading item names and types…', 'Caricamento di nomi e categorie…');
-    const rows = await descriptions(ids, details, signal, cosmetics);
+    const rows = ids.length ? await descriptions(ids, details, signal, cosmetics) : [];
     assertRunning(signal);
-    title.textContent = tr('New items: ', 'Nuovi oggetti: ') + ids.length;
-    const account = session.displayName || session.account_id;
-    status.textContent =
-      tr('Epic account: ', 'Account Epic: ') +
-      account +
-      tr(' · Fortnite.GG locker #', ' · Armadietto Fortnite.GG #') +
-      lockerId +
-      '. ' +
-      tr('Select items to add.', 'Scegli gli oggetti da aggiungere.') +
-      note;
-    const selected = await preview(rows, expires, signal);
+    const extraRows = extra.length ? await descriptions(extra, unowned, signal, cosmetics) : [];
     assertRunning(signal);
+    const account =
+        tr('Epic account: ', 'Account Epic: ') +
+        (session.displayName || session.account_id) +
+        tr(' · Fortnite.GG locker #', ' · Armadietto Fortnite.GG #') +
+        lockerId +
+        '. ',
+      additions = new Set(rows.filter((r) => r.known).map((r) => r.id)),
+      // Removals always start unselected: signing in to the wrong Epic account
+      // would otherwise offer to empty the locker.
+      removals = new Set(),
+      // An unrecognized Epic item could be one of the items that look unowned.
+      locked = skipped.size > 0;
+    let removing = false,
+      selected = null;
+    while (!selected) {
+      if (removing) {
+        title.textContent = tr('Not owned on Epic: ', 'Non posseduti su Epic: ') + extra.length;
+        status.textContent =
+          account +
+          tr(
+            'These items are in your Fortnite.GG locker, but not on Epic.',
+            'Questi oggetti sono nel tuo armadietto su Fortnite.GG, ma non su Epic.',
+          ) +
+          (locked
+            ? tr(
+                ' Removal is off because some Epic items were not recognized.',
+                ' La rimozione è disattivata perché alcuni oggetti Epic non sono stati riconosciuti.',
+              )
+            : '');
+        selected = await preview(extraRows, expires, signal, { removing, locked, chosen: removals });
+      } else {
+        title.textContent = ids.length
+          ? tr('New items: ', 'Nuovi oggetti: ') + ids.length
+          : tr('Import from Epic Games', 'Importa da Epic Games');
+        status.textContent =
+          account +
+          (ids.length
+            ? tr('Select items to add.', 'Scegli gli oggetti da aggiungere.')
+            : tr('No new items found.', 'Nessun nuovo oggetto trovato.')) +
+          note;
+        selected = await preview(rows, expires, signal, { unowned: extra.length, chosen: additions });
+      }
+      assertRunning(signal);
+      if (!selected) removing = !removing;
+    }
     if (!selected.length)
       throw Error(
         tr('Session expired. Start a new import.', 'Sessione scaduta. Avvia una nuova importazione.'),
@@ -3066,16 +3303,21 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     status.textContent = tr('Checking the latest locker…', 'Ricontrollo l’armadietto…');
     const latest = await fresh(lockerId, signal);
     assertRunning(signal);
-    const next = approved(latest, result, selected);
+    const next = removing ? remaining(latest, unowned, selected) : approved(latest, result, selected);
     if (Date.now() >= expires)
       throw Error(
         tr('Session expired. Start a new import.', 'Sessione scaduta. Avvia una nuova importazione.'),
       );
     if (next.length === latest.length) {
-      status.textContent = tr(
-        'Selected items are already in your locker.',
-        'Gli oggetti selezionati sono già nel tuo armadietto.',
-      );
+      status.textContent = removing
+        ? tr(
+            'Selected items are no longer in your locker.',
+            'Gli oggetti selezionati non sono più nel tuo armadietto.',
+          )
+        : tr(
+            'Selected items are already in your locker.',
+            'Gli oggetti selezionati sono già nel tuo armadietto.',
+          );
       return;
     }
     status.textContent = tr('Preparing import link…', 'Preparazione del link di importazione…');
@@ -3087,7 +3329,9 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       );
     committed = true;
     close.disabled = true;
-    title.textContent = tr('Importing', 'Importazione in corso');
+    title.textContent = removing
+      ? tr('Removing', 'Rimozione in corso')
+      : tr('Importing', 'Importazione in corso');
     status.textContent = tr('Waiting for Fortnite.GG to confirm…', 'Attendo la conferma da Fortnite.GG…');
     // Submit exactly once. Only the read-only confirmation may be retried.
     const frame = document.createElement('iframe');
@@ -3100,15 +3344,15 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     try {
       frame.src = url;
       document.body.append(frame);
-      actual = await confirmImport(next, lockerId, signal);
+      actual = await confirmImport(next, lockerId, signal, removing ? selected : []);
     } finally {
       frame.remove();
     }
 
     title.textContent = tr('Locker updated', 'Armadietto aggiornato');
     status.textContent =
-      tr('Items added: ', 'Oggetti aggiunti: ') +
-      (next.length - latest.length) +
+      (removing ? tr('Items removed: ', 'Oggetti rimossi: ') : tr('Items added: ', 'Oggetti aggiunti: ')) +
+      Math.abs(next.length - latest.length) +
       tr('. Total: ', '. Totale: ') +
       actual.length +
       '.';

@@ -37,6 +37,7 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 **Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`, plus built-in emotes from Fortnite-API and complete bundles from `/api/bundles.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
 - The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.
 - Bundles are inferred, not reported by Epic: a detail with `parts` is a bundle, always unselected and in its own group. Both extra lists are optional; if one fails, `partial` adds a note.
+- `unownedItems` lists locker items Epic lacks: only named entries of the main Fortnite-API list, matched by exact ID, never bundles. `once` alternates two `preview` views (null means switch); `remaining` builds the payload without the selected items. Whether the site's import replaces the locker, rather than merging, has not been checked live; `confirmImport` fails if removed items are still there.
 - `fresh` parses fetched HTML and falls back to scrolling a hidden iframe (`renderedLocker`).
   The site emits `LockerItems=ThisItems` with the literal array in `ThisItems`, and leaves `#js-locker-count` blank in fetched HTML (seen live 2026-12-26). `locker()` then accepts the list only if it contains every server-rendered card; a blank counter never counts as an empty locker.
 
@@ -54,7 +55,7 @@ These protect users' collections and credentials. Do not relax them for convenie
 - Nothing is written before the preview is confirmed by a trusted click (`isTrusted`).
 - Re-read the destination immediately before writing. Submit each write once and never retry it, even after a timeout; only confirmation reads may be retried.
 - Set `committed=true` before the first write. It disables cancelling and changes how errors are reported.
-- Fail closed: partial, duplicate or ambiguous data throws. Never remove locker items or Sprites the source lacks, never preselect a Sprite change that loses a level, mastery or stamp, and never send a stamp value Epic did not clearly supply.
+- Fail closed: partial, duplicate or ambiguous data throws. Never remove Sprites the source lacks. Remove locker items only when the user selects them in the unowned view: never preselect them, and keep removal off while any Epic ID is unmatched. Never mix additions and removals in one write. Never preselect a Sprite change that loses a level, mastery or stamp, and never send a stamp value Epic did not clearly supply.
 - Epic tokens go only to Epic hosts and stay in memory. Requests to Fortnite-API and FN Api carry no credentials or account data.
 - After every `await`, call `assertRunning(signal)` before continuing.
 - `endSession` revokes the Epic token right after `collect`/`collectSprites`, on success, failure or cancel. It is sent once, never awaited, and must not use the run's abort signal. The derived EOS token has no known revoke endpoint and just expires.

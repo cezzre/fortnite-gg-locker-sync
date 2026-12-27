@@ -72,7 +72,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
   });
   const exports = `
     globalThis.test = {config, supportedLanguages, normalizeLanguage, lang, translations, tr,
-      valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved,
+      valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved, remaining,
       deflateLocker, importLink, request, fetchData, collect, login, fresh,
       renderedLocker, descriptions, confirmImport, preview, once, pause,
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
@@ -600,6 +600,73 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     const flow = prepareFlow(h, { current: [], latest: [], incoming: new Set(Array.from({ length: 1000 }, (_, i) => i + 1)) });
     await h.api.launcher.onclick({ isTrusted: true }); assert.equal(flow.previews, 1); assert.equal(h.document.frames.length, 1);
     assert.deepEqual(decode(h.document.frames[0].src).ids, [10]);
+  });
+  await check('unowned items need an exact Epic ID and complete lists, and never include bundles', () => {
+    const { mapped, remaining } = harness().api;
+    const names = [0, 5, 6, 7, 8].map(i => ({ id: 'Cosmetic' + i, name: 'Item ' + i, type: { value: 'outfit' } }));
+    const cosmetics = [...names, { id: 'cosmetic9' }, { id: 'missing', name: 'Missing' }, null, { id: 'cosmetic1', name: 'Owned', builtInEmoteIds: ['cosmetic5'] }];
+    const bundles = { cosmetic6: { items: ['cosmetic0', 'cosmetic8'] } };
+    const find = (...args) => [...mapped(...args).unowned.keys()];
+    assert.deepEqual(find(items, catalog, cosmetics, bundles), [8, 9]);
+    assert.deepEqual(find(items, { ...catalog, COSMETIC7: 19999 }, cosmetics, bundles), [9]); // Ambiguous catalog key.
+    for (const args of [[items, catalog, null, bundles], [items, catalog, cosmetics, null], [items, catalog, cosmetics, {}], [[], catalog, cosmetics, bundles]])
+      assert.deepEqual(find(...args), []);
+    const unowned = new Map([[8, {}], [9, {}]]);
+    assert.deepEqual(Array.from(remaining([9, 3, 8, 1], unowned, [8, 3])), [1, 3, 9]);
+    assert.throws(() => remaining([1, 1], unowned, [8]), /Incomplete locker/);
+  });
+  const prepareRemoval = (h, { current = [1, 2, 3, 8, 9], latest = [1, 2, 3, 8, 9, 20], incoming = base, skipped = [], after = [1, 2, 3, 9, 20] } = {}) => {
+    let reads = 0; const preview = h.api.preview;
+    prepareFlow(h);
+    h.replace('preview', preview);
+    h.replace('collect', async () => ({ result: new Set(incoming), skipped: new Set(skipped), details: new Map(), createdDay: '2021-02-03', unowned: new Map([[8, {}], [9, {}], [30, {}]]) }));
+    h.replace('fresh', async () => { reads++; return reads === 1 ? current : reads === 2 ? latest : after; });
+    const last = test => h.document.nodes.filter(test).at(-1);
+    return {
+      show: () => last(node => node.className === 'sprite-chip' && node.textContent === 'Show').onclick(),
+      pick: name => { const box = last(node => node.tag === 'input' && node['aria-label'] === name); box.checked = !box.checked; box.onchange(); }
+    };
+  };
+  await check('removal starts unselected, needs a trusted click, and drops only the selected unowned items', async () => {
+    const h = harness(), { api } = h, ui = prepareRemoval(h);
+    const run = api.launcher.onclick({ isTrusted: true }); await flush();
+    assert.match(api.status.textContent, /No new items found/); assert.equal(api.ok.hidden, true); assert.equal(api.close.textContent, 'Close');
+    ui.show(); await flush();
+    assert.equal(api.title.textContent, 'Not owned on Epic: 2'); assert.match(api.status.textContent, /Example player.*locker #424242/);
+    assert.equal(api.ok.textContent, 'Remove (0)'); assert.equal(api.ok.disabled, true); assert.equal(api.close.textContent, 'Back');
+    ui.pick('8'); assert.equal(api.ok.textContent, 'Remove (1)');
+    api.ok.onclick({ isTrusted: false }); await flush(); assert.equal(h.document.frames.length, 0);
+    api.ok.onclick({ isTrusted: true }); await run;
+    assert.equal(h.document.frames.length, 1); assert.deepEqual(decode(h.document.frames[0].src).ids, [1, 2, 3, 9, 20]);
+    assert.equal(api.status.textContent, 'Items removed: 1. Total: 5.'); assert.equal(api.close.textContent, 'Reload');
+  });
+  await check('switching views keeps both selections and never mixes imports with removals', async () => {
+    const h = harness(), { api } = h, ui = prepareRemoval(h, { incoming: [...base, 10, 11], after: [1, 2, 3, 8, 9, 10, 20] });
+    const run = api.launcher.onclick({ isTrusted: true }); await flush();
+    assert.equal(api.ok.textContent, 'Import (2)'); ui.pick('11'); ui.show(); await flush();
+    ui.pick('9'); api.close.onclick(); await flush();
+    assert.equal(api.dialog.open, true); assert.equal(api.ok.textContent, 'Import (1)'); assert.equal(api.close.textContent, 'Cancel');
+    ui.show(); await flush(); assert.equal(api.ok.textContent, 'Remove (1)'); api.close.onclick(); await flush();
+    api.ok.onclick({ isTrusted: true }); await run;
+    assert.deepEqual(decode(h.document.frames[0].src).ids, [1, 2, 3, 8, 9, 10, 20]);
+    assert.equal(api.status.textContent, 'Items added: 1. Total: 7.');
+  });
+  await check('removal is locked by unrecognized items and reports stale or unconfirmed results', async () => {
+    const locked = harness(), lockedUi = prepareRemoval(locked, { skipped: ['unknown'] });
+    const run = locked.api.launcher.onclick({ isTrusted: true }); await flush(); lockedUi.show(); await flush(); lockedUi.pick('8');
+    assert.match(locked.api.status.textContent, /Removal is off/); assert.equal(locked.api.ok.disabled, true);
+    locked.api.ok.onclick({ isTrusted: true }); await flush(); assert.equal(locked.api.title.textContent, 'Not owned on Epic: 2');
+    locked.api.dialog.oncancel({ preventDefault() {} }); await run; assert.equal(locked.document.frames.length, 0); assert.equal(locked.api.dialog.open, false);
+    for (const [options, frames, message] of [
+      [{ latest: base }, 0, /no longer in your locker/],
+      // A site that merged the list instead of replacing it must not look like a success.
+      [{ after: [1, 2, 3, 8, 9, 20] }, 1, /Removal not confirmed/]
+    ]) {
+      const h = harness(), ui = prepareRemoval(h, options);
+      const pending = h.api.launcher.onclick({ isTrusted: true }); await flush(); ui.show(); await flush(); ui.pick('8');
+      h.api.ok.onclick({ isTrusted: true }); await pending;
+      assert.equal(h.document.frames.length, frames); assert.match(h.api.status.textContent, message);
+    }
   });
   await check('untrusted launch, ownership, cross-tab lock, and commit-phase dismissal safeguards', async () => {
     const untrusted = harness(); prepareFlow(untrusted); await untrusted.api.launcher.onclick({ isTrusted: false }); assert.equal(untrusted.document.frames.length, 0);
