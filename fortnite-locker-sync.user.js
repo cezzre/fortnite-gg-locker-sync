@@ -45,7 +45,7 @@
 // @downloadURL  https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js
 // @license      MIT
 // ==/UserScript==
-/* Locker sync adaptation of https://github.com/ItsReepze/fngg-locker-importer v4.1.1
+/*
 MIT License
 Copyright (c) 2026 ItsReepze
 Permission is hereby granted, free of charge, to any person obtaining a copy

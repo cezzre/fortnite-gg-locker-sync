@@ -1,196 +1,256 @@
 <h1 align="center">🎒 Fortnite.GG Locker & Sprites Sync</h1>
 
 <p align="center">
-  <strong>Your cosmetics and Sprites. Preview every change.</strong><br>
-  A browser userscript for syncing Epic Games collections with your own Fortnite.GG pages.
+  <strong>Your Fortnite collection on Fortnite.GG, without ticking every item by hand.</strong><br>
+  Sign in with Epic Games, look over what's new, and import it in a few clicks.
 </p>
 
 <p align="center">
-  <code>v1.12.3</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
-</p>
-
-<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.12.3-7c3aed" alt="Version 1.12.3"></a>
   <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/languages-13-0ea5e9" alt="13 languages"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="fortnite-locker-sync.user.js"><strong>Open the userscript →</strong></a>
-  &nbsp;&nbsp; <a href="CHANGELOG.md">Release notes</a>
+  <a href="https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js"><img src="https://img.shields.io/badge/Install_the_script-7c3aed?style=for-the-badge" alt="Install the script"></a>
 </p>
 
 <p align="center">
   <a href="#install">Install</a> &nbsp;·&nbsp;
-  <a href="#use">Use</a> &nbsp;·&nbsp;
+  <a href="#how-to-use-it">How to use it</a> &nbsp;·&nbsp;
   <a href="#privacy">Privacy</a> &nbsp;·&nbsp;
-  <a href="#questions">Questions</a> &nbsp;·&nbsp;
-  <a href="#development">Development</a>
+  <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+  <a href="#under-the-hood">Under the hood</a>
 </p>
 
 ---
 
-## Features
+This is a small browser script that adds an **Import** button to your own [locker](https://fortnite.gg/locker) and [Sprites](https://fortnite.gg/sprites) pages on Fortnite.GG. It reads what you own from Epic Games, compares it with your page, and shows you the difference.
 
 | | |
 | :--- | :--- |
-| **Preview before importing** | See new items as cards grouped by category before confirming. |
-| **Choose individual additions** | Import your selection while preserving existing locker items. |
-| **Sprite sync** | Preview levels, permanent mastery, and stamps across four season modules. |
-| **Preserve unknown stamps** | Missing or unsupported Epic stamp values never overwrite Fortnite.GG stamps. |
-| **Automatic account setup** | Detects your own locker and reads the Epic profile date at runtime. No IDs or dates to edit. |
-| **Collections of different sizes** | Supports small collections, verified empty lockers, and larger first imports. |
-| **Native look** | Both previews reuse Fortnite.GG's own fonts, cards, and buttons in a responsive layout. |
-| **13 languages** | Automatic language detection, regional variants, and right-to-left layout for Arabic. |
-
-<details>
-<summary><strong>Supported languages</strong></summary>
-
-English · العربية · Deutsch · Español · Español (Latinoamérica) · Français · Italiano · 日本語 · 한국어 · Polski · Português (Brasil) · Русский · Türkçe
-
-The interface uses the Fortnite.GG page language, then the browser language, with English as the fallback. Translations cover controls, status messages, and errors. Public cosmetic metadata requests use the detected language too.
-
-All UI translations are bundled in the userscript; no translation files are downloaded.
-
-</details>
+| 👀 **See it first** | Every change appears in a preview. Nothing is saved until you confirm. |
+| ✅ **Pick what you want** | Import everything, or only the items you select. |
+| 🛡️ **Keep what you have** | Items and Sprites already on your page are never removed. |
+| 👻 **Sprites too** | Levels, mastery and stamps, including Sprites from earlier seasons. |
+| 🎨 **Feels at home** | The previews use Fortnite.GG's own look. |
+| 🌍 **Speaks your language** | 13 languages, chosen automatically. |
 
 ## Install
 
-1. **Get a userscript manager.** Use [Userscripts for Safari](https://github.com/quoid/userscripts), [Violentmonkey](https://violentmonkey.github.io/), or another manager providing `GM.xmlHttpRequest` or `GM_xmlhttpRequest`, plus `GM.openInTab`.
-2. **Install the script.** Open the [raw userscript](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js) and accept the installation in your manager. In Userscripts, open the Safari extension popup to access its installation prompt. You can also paste the complete file into a new userscript.
-3. **Open your collection.** Sign in to Fortnite.GG and open your own [locker](https://fortnite.gg/locker) or [Sprites collection](https://fortnite.gg/sprites).
+**1. Add a userscript manager to your browser**
 
-> **Updating from v1.9.0 or earlier?** Reinstall once from the raw link: those versions disabled remote updates. Starting with v1.9.1, the script provides GitHub update and download URLs.
+This is the extension that runs the script. [Violentmonkey](https://violentmonkey.github.io/) and [Userscripts for Safari](https://github.com/quoid/userscripts) are good choices.
 
-**Violentmonkey:** enable its script-update checks and automatic updates in the extension settings. **Userscripts:** the extension periodically checks for updates and shows them in its popup; applying an available update can require confirmation, depending on the installed version. See the [Userscripts update documentation](https://github.com/quoid/userscripts#metadata).
+**2. Install the script**
 
-## Use
+Open **[this link](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js)** and accept the installation. In Safari, open the Userscripts extension popup to find the install prompt.
 
-1. Click **Import** / **Importa** in your locker.
-2. Sign in on the Epic Games tab, which is requested in the foreground.
-3. Check the **Epic account** and **destination locker** shown in the preview.
-4. Choose the items to add, then confirm **Import**. Items without a resolved name start unchecked.
-5. Wait for confirmation, then click **Reload** / **Ricarica** to see your updated locker.
+**3. Open your collection**
 
-**Cancel** stops pending requests and waits before submission. Once submission starts, cancellation is disabled while the result is checked. If confirmation fails, reload your locker before trying again.
-
-### Sprites
-
-Open your own **Sprites collection** and click **Import**. The script signs in directly with Epic, reads the supported season modules, and shows only proposed changes. Select the variants you want, check the Epic account and destination, then confirm **Import**. Opening the preview or cancelling it does not save anything.
-
-| In the preview | What it means |
-| :--- | :--- |
-| **New** | Sprites that will be added to your collection. Selected by default. |
-| **Improved** | Sprites that gain a level, permanent mastery, or a stamp. Selected by default. |
-| **Going down** | Sprites that would lose a level, mastery, or a stamp because Epic reports less than Fortnite.GG. **Not selected** unless you choose them. |
-| **Old value → new value** | The destination change you are approving. Fortnite.GG represents mastery as level 5. |
-
-Hover over a row for the exact Epic level, XP, and before/after values. Both previews use Fortnite.GG's own stylesheets.
-
-**Mastery and levels:** a permanently mastered Sprite is imported as level 5 to preserve its Mastered status on Fortnite.GG, while its actual Epic level remains available when hovering over its row. For a level-5 Sprite that has not earned permanent mastery, the destination is capped at level 4 and explained in the preview. Fortnite.GG cannot independently represent both current level and permanent mastery.
-
-**Stamps:** First Edition is bit 1, Victory Royale is bit 2, and both are bit 3. Known values can add or remove stamps, with the before/after shown in the preview. Missing, malformed, or unsupported values are omitted from writes entirely, preserving existing stamps. An absent Sprite is never removed from the collection.
-
-The supported inventory modules are **C7 S3, C7 S4, C7 Mini Season, and Infinite S1 (C8 S1)**. Returning Sprites may still live in an older module, so all four are read. Only mapped, positive inventory entitlements with valid XP and mastery are eligible. Unreleased variants are not modified. The bundled current XP thresholds are 0, 400, 1,000, 2,200, and 4,000; changes to Epic's curve or season modules require a script update.
-
-Before saving, every selected change is checked against a new collection snapshot. Each changed field is rechecked immediately before its native POST. Concurrent changes to a field being written stop the operation and require a new preview; unrelated fields are left alone. There is no atomic multi-Sprite transaction: an interruption can leave a partial import. POSTs are never automatically repeated, including after a timeout; reload and inspect the collection before retrying. Confirmation retries only read the collection.
-
-The Sprite launcher is on the collection page, not individual Sprite detail pages. The site's existing manual controls remain available.
+Sign in to Fortnite.GG and go to your [locker](https://fortnite.gg/locker) or your [Sprites](https://fortnite.gg/sprites). You'll see the new **Import** button.
 
 <details>
-<summary><strong>What happens during an import?</strong></summary>
+<summary><strong>Updates and other userscript managers</strong></summary>
 
-The script reads the Epic `athena` and `common_core` profiles once each, validates them, and maps the cosmetics to Fortnite.GG IDs. It then reads your current locker and shows the new items in the preview.
+<br>
 
-After you approve, it reads the locker again and merges your selected additions into that latest snapshot. One import is submitted through a hidden iframe. The result is checked with up to three read attempts; a temporary confirmation error never causes the import to be resubmitted.
+**Getting updates.** In Violentmonkey, turn on script update checks and automatic updates in the settings. Userscripts checks periodically and shows updates in its popup, where you may need to confirm them ([details](https://github.com/quoid/userscripts#metadata)).
 
-When a complete locker cannot be read from its HTML, a hidden rendered copy is used as a fallback.
+**Coming from v1.9.0 or earlier?** Reinstall once from the link above. Those versions could not update themselves.
+
+**Using another manager?** It must provide `GM.openInTab` and either `GM.xmlHttpRequest` or `GM_xmlhttpRequest`. You can also paste the complete file into a new userscript.
 
 </details>
 
-<details>
-<summary><strong>Validation and limits</strong></summary>
+## How to use it
 
-- The Fortnite.GG page must contain its ownership control. Invalid or ambiguous destination links are rejected.
-- Both Epic responses must contain full profiles with the expected profile IDs and the signed-in account ID. The Athena creation date must be valid.
-- Cosmetic IDs, duplicates, and locker counts are checked. Empty lockers require an explicit empty `LockerItems` snapshot, so a page still loading is rejected.
-- If known cosmetic categories are present but nothing can be mapped, the operation stops.
-- The catalog must contain at least **20,000 valid entries**. The encoded import payload must fit within **31,000 characters**; select fewer items if it is too large.
-- A trusted confirmation click is required. Session-expiry checks include a **30-second safety margin**.
-- A per-locker cross-tab lock is used where the browser supports Web Locks.
-- Request deadlines are enforced independently of the userscript manager, including while reading fetch response bodies.
+### Your locker
 
-The configuration contains general limits and timeouts. Account details and collection sizes are determined at runtime.
+1. Click **Import** on your locker page.
+2. Sign in on the Epic Games tab that opens.
+3. Check that the **Epic account** and the **destination locker** are the right ones.
+4. Choose the items to add and click **Import**.
+5. When it's done, click **Reload** to see your updated locker.
 
-</details>
+Items without a name start unselected, so you can look at them before adding them.
+
+### Your Sprites
+
+The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
+
+| Group | What it means | Selected? |
+| :--- | :--- | :---: |
+| **New** | Sprites that aren't in your collection yet. | Yes |
+| **Improved** | Sprites that gain a level, mastery or a stamp. | Yes |
+| **Going down** | Sprites that would lose a level, mastery or a stamp, because Epic reports less than Fortnite.GG. | No |
+
+Hover over a Sprite to see its exact Epic level and XP, with the values before and after.
+
+> [!TIP]
+> You can cancel at any point before saving starts. After that, let it finish: the script is checking that everything arrived.
 
 ## Privacy
 
-Your Epic password is entered on Epic's website. The script keeps the account access token in memory for the operation and does not write it to browser storage.
+- **Your password stays with Epic.** You type it on Epic's website, never in this script.
+- **Your sign-in isn't stored.** The access token stays in memory during the import and is only ever sent to Epic.
+- **Your data goes where you'd expect.** The script talks only to the services below.
 
-| Service | Purpose | Credentials |
+| Service | What it's for | What it receives |
 | :--- | :--- | :--- |
-| **Epic Games** | Sign-in and the two Fortnite profiles | Epic authorization is sent to Epic Games. |
-| **Epic EOS / Magpie** | Sprite authentication and private inventory | Epic credentials are sent only to Epic endpoints; tokens stay in memory. |
-| **Fortnite.GG** | Cosmetic ID catalog, collection reads, and imports | Collection operations use your Fortnite.GG session; catalog requests omit cookies. |
-| **Fortnite-API** | Optional cosmetic names and categories | Requests omit cookies and Epic authorization. |
-| **FN Api** (`prod.fn-api.cc`) | Public Sprite catalog and backend identifiers | Anonymous GET only; no Epic token, account ID, or private inventory is sent. |
+| **Epic Games** | Sign-in, locker and Sprites | Your Epic sign-in |
+| **Fortnite.GG** | Reading and updating your collection | Your Fortnite.GG session, the items you import and, for the locker, your Epic profile's creation date |
+| **Fortnite-API** | Item names and categories | Nothing about your account |
+| **FN Api** (`prod.fn-api.cc`) | The public list of Sprites | Nothing about your account |
 
-The import URL contains your profile creation date and compressed cosmetic IDs. It does not contain the Epic account access token. Compression uses the local custom raw-DEFLATE implementation, with no compression library downloaded.
+## FAQ
 
 <details>
-<summary><strong>About the OAuth client credential in the source</strong></summary>
+<summary><strong>Will it delete anything from my collection?</strong></summary>
 
-The script retains the static OAuth client credential used by the upstream adaptation. It is separate from the account access token obtained when you sign in. Your account ID, display name, and profile creation date are read at runtime.
+<br>
+
+No. Locker items and Sprites that Epic doesn't report stay where they are. A Sprite can only go down in level, mastery or stamps if you select it yourself in the **Going down** group.
 
 </details>
 
-## Questions
-
 <details>
-<summary><strong>Why does it check my locker three times?</strong></summary>
+<summary><strong>Why does my Sprite show a different level?</strong></summary>
 
-There are three read stages: **before preview → immediately before import → confirmation afterward**. Confirmation may need additional read attempts.
+<br>
 
-The middle read accounts for changes made while you choose items. It reduces the chance of overwriting other edits, but cannot provide an atomic transaction with edits made after that read.
+Fortnite.GG uses level 5 to mean "mastered", so it can't show the level and the mastery separately:
+
+- A **mastered** Sprite is saved as level 5, even if its current Epic level is lower.
+- A **level 5 Sprite you haven't mastered** is saved as level 4, so it isn't marked as mastered by mistake.
 
 </details>
 
 <details>
 <summary><strong>Can I use a different Epic account?</strong></summary>
 
-Fortnite.GG and Epic are separate sign-ins. Choose the Epic account you intend to import, then verify the account and destination shown in the preview before confirming.
+<br>
+
+Yes. Your Epic and Fortnite.GG sign-ins are separate, so choose the Epic account you want and check the names in the preview before confirming.
 
 </details>
 
 <details>
-<summary><strong>What if the import cannot be confirmed?</strong></summary>
+<summary><strong>It says the import could not be confirmed. What now?</strong></summary>
 
-Reload your Fortnite.GG locker and check its contents before starting another import. The script submits once and only retries the confirmation reads.
+<br>
+
+Reload the page and check your collection before trying again: the import may have worked. The script never submits the same change twice on its own.
+
+If a Sprite import is interrupted, some Sprites may already be saved. Start a new import to see what's left.
 
 </details>
 
-## Development
+<details>
+<summary><strong>Where is the Import button for Sprites?</strong></summary>
 
-Run the local checks with Node.js. The test suite uses built-in modules, fake transports, a minimal DOM harness, and synthetic account details. No package installation is required.
+<br>
+
+On your Sprites collection page, not on the pages of individual Sprites. You also need to be signed in and viewing your own collection.
+
+</details>
+
+<details id="languages">
+<summary><strong>Which languages are supported?</strong></summary>
+
+<br>
+
+English · العربية · Deutsch · Español · Español (Latinoamérica) · Français · Italiano · 日本語 · 한국어 · Polski · Português (Brasil) · Русский · Türkçe
+
+The script follows the language of the Fortnite.GG page, then your browser's, and falls back to English.
+
+</details>
+
+Something not working? [Open an issue](https://github.com/cezzre/fortnite-gg-locker-sync/issues) with the message you saw and your browser and userscript manager. Leave out sign-in codes and account details.
+
+## Under the hood
+
+For the curious, and for anyone who wants to check the code. Everything is in one file: [fortnite-locker-sync.user.js](fortnite-locker-sync.user.js).
+
+<details>
+<summary><strong>How a locker import works</strong></summary>
+
+<br>
+
+1. The script reads the Epic `athena` and `common_core` profiles and maps their cosmetics to Fortnite.GG IDs.
+2. It reads your current locker and shows the new items in the preview.
+3. After you confirm, it reads the locker again and adds your selection to that latest version, so changes made in the meantime are kept.
+4. It submits one import through a hidden iframe, then checks the result with up to three reads. Only the reads are ever retried.
+
+If the page's HTML doesn't contain the complete locker, the script reads a hidden rendered copy instead. An edit made after step 3 cannot be accounted for.
+
+The import link contains your profile creation date and the compressed cosmetic IDs, never the Epic access token.
+
+</details>
+
+<details>
+<summary><strong>How a Sprite import works</strong></summary>
+
+<br>
+
+- **Seasons.** It reads the C7 S3, C7 S4, C7 Mini Season and Infinite S1 (C8 S1) modules, since returning Sprites may still live in an older one. A new season needs a script update.
+- **Levels.** They come from the current XP thresholds: 0, 400, 1,000, 2,200 and 4,000.
+- **Stamps.** First Edition and Victory Royale are supported. If Epic's value is missing or not recognized, your existing stamps are left alone.
+- **Saving.** Each changed field is checked again right before it is saved, and sent once. If it changed in the meantime, the import stops and asks for a new preview.
+- **Interruptions.** Sprites are saved one field at a time, so an interrupted import can be partial.
+
+</details>
+
+<details>
+<summary><strong>Safety checks and limits</strong></summary>
+
+<br>
+
+- It runs only on your own collection, and rejects invalid or ambiguous links.
+- Epic's profiles must be complete and belong to the account that signed in.
+- Incomplete, duplicate or inconsistent data stops the import. An empty locker is accepted only when the page explicitly says it is empty.
+- The Fortnite.GG catalog must contain at least 20,000 valid entries.
+- The encoded locker must fit within 31,000 characters. If it is too large, select fewer items.
+- The Epic session must have at least 30 seconds left before saving starts.
+- Where the browser supports Web Locks, two tabs cannot import into the same collection at once.
+
+</details>
+
+<details>
+<summary><strong>About the client credentials in the source</strong></summary>
+
+<br>
+
+The script contains two static OAuth client credentials, which identify Epic's own apps. They are not user secrets, and are separate from the access token created when you sign in.
+
+</details>
+
+<details>
+<summary><strong>Development and tests</strong></summary>
+
+<br>
+
+You only need Node.js. There is nothing to install or build.
 
 ```sh
 node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-**Local validation:** 45 check groups passed, including update-metadata consistency, modern and legacy GM transports, translation coverage for all 13 languages, and 254 compression round trips. Coverage includes the existing locker protections plus Sprite ownership, catalog ambiguity, Gold/Fortune mapping, XP boundaries, permanent mastery after XP resets, unknown stamp preservation, credential separation, all four inventory modules, concurrent edits, selected-only writes, separate native field requests, partial failures, expiry, and read-only confirmation retries.
+The suite has 45 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
-For a release, increment `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). Publish both files to `main`; the tests reject mismatched metadata. Update checks follow the userscript manager's schedule and settings.
+For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 
-The suite uses Node.js built-in modules. It does not sign in or perform a live import; actual browser focus, layout, and userscript-manager behavior require browser testing. No live collection was modified to validate Sprite synchronization.
-
----
+</details>
 
 ## Credits
 
-Adapted from [ItsReepze/fngg-locker-importer v4.1.1](https://github.com/ItsReepze/fngg-locker-importer), following its approach to runtime locker detection and the Epic profile creation date.
+- Locker sync is adapted from [ItsReepze/fngg-locker-importer v4.1.1](https://github.com/ItsReepze/fngg-locker-importer).
+- Item names come from [Fortnite-API](https://fortnite-api.com/), and Sprite definitions from [FN Api](https://fn-api.cc/docs).
+- Epic's services are documented by the community in [FortniteEndpointsDocumentation](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation), including the [current Sprite modules](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation/pull/562).
+- The Epic Games logo comes from [Simple Icons](https://simpleicons.org/).
 
-Cosmetic metadata comes from [Fortnite-API](https://fortnite-api.com/). The Epic Games logo path is attributed to [Simple Icons](https://simpleicons.org/) in the source.
+Released under the [MIT license](LICENSE), with the original copyright notice kept in the script and the license file.
 
-Public Sprite definitions come from [FN Api](https://fn-api.cc/docs). Epic service formats are documented by the community in [FortniteEndpointsDocumentation](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation), including the [current Sprite module update](https://github.com/LeleDerGrasshalmi/FortniteEndpointsDocumentation/pull/562). Private inventory is read directly from Epic.
-
-Released under the [MIT license](LICENSE). The original copyright and license notice are retained in the userscript and license file.
+<sub>This is an unofficial project, not affiliated with or endorsed by Epic Games or Fortnite.GG.</sub>
