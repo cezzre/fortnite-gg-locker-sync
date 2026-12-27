@@ -50,7 +50,18 @@ This is the extension that runs the script. [Violentmonkey](https://violentmonke
 
 **2. Install the script**
 
-Open **[this link](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js)** and accept the installation. In Safari, open the Userscripts extension popup to find the install prompt.
+Use the link: there is no code to copy or paste.
+
+**[Install the script](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js)**
+
+- **Violentmonkey:** an install page opens. Confirm the installation there.
+- **Userscripts for Safari:** the link opens a page of code. That's normal: stay on it, open the Userscripts extension popup and use its install prompt.
+
+**Seeing only code in another browser?** Your userscript manager didn't pick up the link. Check that it is installed and turned on, then reload the page. In Violentmonkey, you can also open the dashboard, click **+**, choose **Install from URL** and paste this address:
+
+```text
+https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js
+```
 
 **3. Open your collection**
 
@@ -65,7 +76,7 @@ Sign in to Fortnite.GG and go to your [locker](https://fortnite.gg/locker) or yo
 
 **Coming from v1.9.0 or earlier?** Reinstall once from the link above. Those versions could not update themselves.
 
-**Using another manager?** It must provide `GM.openInTab` and either `GM.xmlHttpRequest` or `GM_xmlhttpRequest`. You can also paste the complete file into a new userscript.
+**Using another manager?** It must provide `GM.openInTab` and either `GM.xmlHttpRequest` or `GM_xmlhttpRequest`. Install from the same link, or with the manager's own option to install from a URL.
 
 </details>
 
