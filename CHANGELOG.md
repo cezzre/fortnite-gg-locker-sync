@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.2
+
+- Rename the userscript to "Fortnite.GG • Locker & Sprites Sync" and localize its name in all 13 supported languages. If your userscript manager shows two copies after updating, remove the old one.
+
 ## 1.12.1
 
 - Fix Sprite imports stopping with error S06 when the Sprites page is in list view with a season or other filter active. Fortnite.GG removes filtered Sprites from the page in that view, so the first comparison now uses a freshly downloaded copy, like every later one.

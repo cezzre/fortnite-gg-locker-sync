@@ -1,4 +1,4 @@
-<h1 align="center">🎒 Fortnite.GG Locker Sync</h1>
+<h1 align="center">🎒 Fortnite.GG Locker & Sprites Sync</h1>
 
 <p align="center">
   <strong>Your cosmetics and Sprites. Preview every change.</strong><br>
@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.12.1</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.12.2</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">
