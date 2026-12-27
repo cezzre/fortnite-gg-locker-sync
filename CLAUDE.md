@@ -63,7 +63,7 @@ These protect users' collections and credentials. Do not relax them for convenie
 
 ## Conventions
 
-- Dense style: no spaces around operators, short names, comments that explain *why*.
+- Keep the source readable, because Greasy Fork rejects minified code: Prettier style (`--single-quote --quote-props preserve --print-width 110`), a blank line between top-level functions, and comments that explain *why*.
 - Any new cross-origin host needs an `@connect` line, a regenerated meta file and a row in the README privacy table.
 - User-visible text is translated into all 13 languages and never fetched remotely:
   - `tr('English','Italiano')` for general text. Pass both as single-quoted literals, since the tests find them by regex, and add the English string as a key in the 11 other `translations` blocks. Preserve leading and trailing spaces; strings are concatenated.

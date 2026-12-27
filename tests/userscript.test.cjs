@@ -172,7 +172,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   });
   await check('all 13 languages cover every interface message and preserve text boundaries', () => {
     const codes = ['en', 'ar', 'de', 'es', 'es-419', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'ru', 'tr'];
-    const pairs = new Map(Array.from(source.matchAll(/tr\('((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\)/g), match => [match[1], match[2]]));
+    const pairs = new Map(Array.from(source.matchAll(/\btr\(\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)',?\s*\)/g), match => [match[1], match[2]]));
     assert(pairs.size >= 60);
     assert.deepEqual(Array.from(harness().api.supportedLanguages), codes);
     for (const language of codes) {
