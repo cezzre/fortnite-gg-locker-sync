@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/preview-locker.webp" width="600" alt="The locker preview: new emotes, outfits and pickaxes shown as cards, each with a checkbox, and an Import button">
+</p>
+
+<p align="center">
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="#how-to-use-it">How to use it</a> &nbsp;·&nbsp;
   <a href="#privacy">Privacy</a> &nbsp;·&nbsp;
@@ -85,6 +89,10 @@ The steps are the same, starting from your Sprites collection page. The preview 
 | **New** | Sprites that aren't in your collection yet. | Yes |
 | **Improved** | Sprites that gain a level, mastery or a stamp. | Yes |
 | **Going down** | Sprites that would lose a level, mastery or a stamp, because Epic reports less than Fortnite.GG. | No |
+
+<p align="center">
+  <img src="docs/preview-sprites.webp" width="600" alt="The Sprite preview: new and improved Sprites are selected, while one that would go down a level is not">
+</p>
 
 Hover over a Sprite to see its exact Epic level and XP, with the values before and after.
 
@@ -253,4 +261,4 @@ For a release, increase `@version` and copy the complete userscript header into 
 
 Released under the [MIT license](LICENSE), with the original copyright notice kept in the script and the license file.
 
-<sub>This is an unofficial project, not affiliated with or endorsed by Epic Games or Fortnite.GG.</sub>
+<sub>This is an unofficial project, not affiliated with or endorsed by Epic Games or Fortnite.GG. The screenshots use an example account; Fortnite artwork belongs to Epic Games.</sub>
