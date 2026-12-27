@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- Show the script in your userscript manager on every Fortnite.GG page. The Import button still appears only on your locker and Sprites pages, and the script does nothing elsewhere.
+
 ## 1.13.0
 
 - Import emotes that are built into an outfit or other cosmetic you own. Epic does not always list them separately.

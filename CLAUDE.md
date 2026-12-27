@@ -32,7 +32,7 @@ sed '/^\/\/ ==\/UserScript==$/q' fortnite-locker-sync.user.js > fortnite-locker-
 
 ## Architecture
 
-Everything lives in one IIFE. It returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
+Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so managers list the script on every page. The IIFE returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
 
 **Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`, plus built-in emotes from Fortnite-API and complete bundles from `/api/bundles.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
 - The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.

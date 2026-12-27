@@ -254,7 +254,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   });
   await check('startup scope, license, and all numeric safety settings', () => {
     for (const options of [
-      { url: 'https://fortnite.gg/shop?id=2' },
+      { url: 'https://fortnite.gg/shop?id=2' }, { url: 'https://fortnite.gg/' }, { url: 'https://fortnite.gg/cosmetics?id=2' },
       { url: 'https://fortnite.gg/locker?id=424242&custom-sort' },
       { url: 'https://fortnite.gg/locker?id=424242&import=test' },
       { framed: true }
@@ -633,7 +633,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.equal(harness({ url: 'https://fortnite.gg/sprites/1-example' }).api, undefined);
     assert.match(source, /@connect\s+api\.epicgames\.dev/);
     assert.match(source, /@connect\s+gc\.svc\.live\.fngw\.ol\.epicgames\.com/);
-    assert.match(source, /@match\s+https:\/\/fortnite\.gg\/sprites\*/);
+    assert.deepEqual(source.match(/@match\s+\S+/g).map(line => line.split(/\s+/)[1]), ['https://fortnite.gg/*']);
     for (const language of harness().api.supportedLanguages) {
       const { api } = spriteHarness({ language });
       assert.equal(api.spriteMessages[language].length, api.spriteMessageKeys.length);
