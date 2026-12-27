@@ -17,7 +17,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/preview-locker.webp" width="600" alt="The locker preview: new emotes, outfits and pickaxes shown as cards, each with a checkbox, and an Import button">
+  <img src="docs/preview-locker.webp" width="47.5%" alt="The locker preview: new emotes, outfits and pickaxes shown as cards, each with a checkbox, and an Import button">
+  <img src="docs/preview-sprites.webp" width="50.1%" alt="The Sprite preview: new and improved Sprites are selected, while one that would go down a level is not">
 </p>
 
 <p align="center">
@@ -89,10 +90,6 @@ The steps are the same, starting from your Sprites collection page. The preview 
 | **New** | Sprites that aren't in your collection yet. | Yes |
 | **Improved** | Sprites that gain a level, mastery or a stamp. | Yes |
 | **Going down** | Sprites that would lose a level, mastery or a stamp, because Epic reports less than Fortnite.GG. | No |
-
-<p align="center">
-  <img src="docs/preview-sprites.webp" width="600" alt="The Sprite preview: new and improved Sprites are selected, while one that would go down a level is not">
-</p>
 
 Hover over a Sprite to see its exact Epic level and XP, with the values before and after.
 
