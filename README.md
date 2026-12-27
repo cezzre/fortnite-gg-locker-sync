@@ -13,10 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js"><img src="https://img.shields.io/badge/Install_the_script-7c3aed?style=for-the-badge" alt="Install the script"></a>
-</p>
-
-<p align="center">
   <img src="docs/preview-locker.webp" width="47.5%" alt="The locker preview: new emotes, outfits and pickaxes shown as cards, each with a checkbox, and an Import button">
   <img src="docs/preview-sprites.webp" width="50.1%" alt="The Sprite preview: new and improved Sprites are selected, while one that would go down a level is not">
 </p>
@@ -50,18 +46,14 @@ This is the extension that runs the script. [Violentmonkey](https://violentmonke
 
 **2. Install the script**
 
-Use the link: there is no code to copy or paste.
-
-**[Install the script](https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js)**
-
-- **Violentmonkey:** an install page opens. Confirm the installation there.
-- **Userscripts for Safari:** the link opens a page of code. That's normal: stay on it, open the Userscripts extension popup and use its install prompt.
-
-**Seeing only code in another browser?** Your userscript manager didn't pick up the link. Check that it is installed and turned on, then reload the page. In Violentmonkey, you can also open the dashboard, click **+**, choose **Install from URL** and paste this address:
+Copy this link. You don't need to copy any code.
 
 ```text
 https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js
 ```
+
+- **Violentmonkey:** open the dashboard, click **+**, choose **Install from URL**, paste the link and confirm the installation.
+- **Userscripts for Safari:** paste the link into the address bar. A page of code opens, and that's normal: stay on it, open the Userscripts extension popup and use its install prompt.
 
 **3. Open your collection**
 
