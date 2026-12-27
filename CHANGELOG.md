@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0
+
+- Import emotes that are built into an outfit or other cosmetic you own. Epic does not always list them separately.
+- Suggest bundles whose items you all own, in a separate "Bundles you may own" group. They start unselected, because owning every item does not prove that you bought the bundle. Bundles with an unrecognized item are left out.
+- Sign out of Epic Games on Epic's side as soon as your data has been read, even if you cancel or the import fails. Previously the token was only forgotten and stayed valid until it expired.
+- Continue without these suggestions, and say so, if their public lists are unavailable.
+
 ## 1.12.3
 
 - Review every translation. Sprites, the locker, mastery and Victory Royale now use the names Epic uses in game in each language, such as "spiritelli" in Italian and "Geister" in German.

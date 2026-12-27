@@ -403,6 +403,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   await check('derive the creation date and cosmetics from the signed-in account on each operation', async () => {
     const h = harness(), controller = h.start(); let calls = 0;
     h.replace('request', async (url, auth, body) => {
+      if (url.startsWith('https://fortnite-api.com/')) { assert.equal(auth, undefined); assert.equal(body, undefined); return { data: [] }; }
       calls++; assert.equal(auth, 'Bearer test'); assert.equal(body, '{}');
       const profileId = new URL(url).searchParams.get('profileId');
       return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: {
@@ -411,12 +412,63 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       } }] };
     });
     h.replace('fetchData', async (url, options) => {
-      assert.equal(url, '/api/items.json'); assert.equal(options.credentials, 'omit'); return catalog;
+      assert.equal(options.credentials, 'omit'); if (url === '/api/bundles.json') return {};
+      assert.equal(url, '/api/items.json'); return catalog;
     });
     const result = await h.api.collect({ account_id: 'test', access_token: 'test' }, controller.signal);
     assert.equal(result.createdDay, '2022-04-05'); assert.equal(result.result.size, 1); assert.equal(calls, 2);
     assert.equal(h.api.validDay('2024-02-29'), true);
     assert.equal(h.api.validDay('2023-02-29'), false);
+  });
+  await check('built-in emotes and complete bundles are derived only from owned items', () => {
+    const { mapped } = harness().api;
+    const cosmetics = [
+      { id: 'COSMETIC0', builtInEmoteIds: ['Cosmetic50', 'cosmetic1', 'missing'] },
+      { id: 'cosmetic9', builtInEmoteIds: ['cosmetic51'] }, { id: 'cosmetic2' }, null
+    ];
+    const bundles = {
+      Cosmetic100: { items: ['Cosmetic0', 'cosmetic50'] }, // Complete, thanks to a built-in emote.
+      cosmetic101: { items: ['cosmetic0', 'cosmetic9'] }, cosmetic102: { items: ['cosmetic0', false] },
+      cosmetic103: { items: ['cosmetic0', 'missing'] }, cosmetic104: { items: [] }, cosmetic105: {}, cosmetic106: null,
+      cosmetic107: { items: ['cosmetic100'] }, missing: { items: ['cosmetic0'] }
+    };
+    const { result, details } = mapped(items, catalog, cosmetics, bundles);
+    assert.deepEqual([...result], [1, 2, 3, 51, 101]);
+    assert.equal(details.get(51).key, 'cosmetic50'); assert.equal(details.get(2).prefix, 'AthenaCharacter');
+    assert.equal(details.get(101).parts, 2); assert.equal(details.get(51).parts, undefined);
+    assert.equal(mapped([{ ...items[0], quantity: 0 }], catalog, cosmetics, bundles).result.size, 0);
+    assert.deepEqual([...mapped(items, catalog, null, null).result], [1, 2, 3]);
+  });
+  await check('missing bundle or emote lists never stop an import, and cancellation still does', async () => {
+    const run = async (failing, abort) => {
+      const h = harness(), controller = h.start();
+      const fail = () => { if (abort) controller.abort(); throw Error('unavailable'); };
+      h.replace('request', async url => {
+        if (url.startsWith('https://fortnite-api.com/')) return failing === 'emotes' ? fail() : { data: [{ id: 'cosmetic0', builtInEmoteIds: ['cosmetic50'] }] };
+        const profileId = new URL(url).searchParams.get('profileId');
+        return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId, accountId: 'test', created: '2022-04-05', items: profileId === 'athena' ? { a: items[0] } : {} } }] };
+      });
+      h.replace('fetchData', async url => url === '/api/items.json' ? catalog : failing === 'bundles' ? fail() : { cosmetic100: { items: ['cosmetic0'] } });
+      return h.api.collect({ account_id: 'test', access_token: 'test' }, controller.signal);
+    };
+    for (const [failing, ids] of [[null, [1, 51, 101]], ['emotes', [1, 101]], ['bundles', [1, 51]]]) {
+      const { result, partial } = await run(failing);
+      assert.deepEqual([...result], ids); assert.equal(partial, failing !== null);
+    }
+    await assert.rejects(run('emotes', true)); await assert.rejects(run('bundles', true));
+  });
+  await check('possible bundles stay unselected in their own last group and need no name lookup', async () => {
+    const h = harness(), controller = h.start(); let calls = 0;
+    h.replace('request', async () => { calls++; return { data: [] }; });
+    const details = new Map([[1, { key: 'example', prefix: 'AthenaCharacter' }], [2, { key: 'LH_AkimboEnvoyGear_Bundle', prefix: 'Bundle', parts: 4 }]]);
+    const rows = await h.api.descriptions([1, 2], details, controller.signal, [{ id: 'example', name: 'Example', type: { displayValue: 'Outfit' } }]);
+    assert.equal(calls, 0);
+    const bundle = rows.find(row => row.id === 2);
+    assert.equal(bundle.name, 'LH Akimbo Envoy Gear'); assert.equal(bundle.known, false);
+    const pending = h.api.preview([bundle, { id: 3, name: 'raw', type: 'AthenaDance', known: false }, rows.find(row => row.id === 1)], 10000, controller.signal);
+    assert.deepEqual(h.document.nodes.filter(node => node.tag === 'h3').map(node => node.textContent), ['Outfit 1', 'ID only 1', 'Bundles you may own 1']);
+    assert(h.document.nodes.some(node => node.className === 'note' && node.textContent === 'Items owned: 4'));
+    h.api.ok.onclick({ isTrusted: true }); assert.deepEqual(Array.from(await pending), [1]);
   });
   await check('metadata stays unauthenticated, local to each run, and cancellation propagates', async () => {
     const h = harness(), controller = h.start(); let calls = 0;
@@ -762,6 +814,46 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.equal(flow.posts, 1); assert.equal(flow.reads, 5);
     assert.equal(h.api.status.textContent, 'Sprites updated: 1.'); assert.equal(h.api.close.textContent, 'Reload');
     assert.equal(h.document.frames.length, 0); assert.equal(h.api.state().active, false);
+  });
+  await check('the Epic session is ended once after reading, including on failure and cancellation', async () => {
+    const kill = token => 'https://account-public-service-prod.ol.epicgames.com/account/api/oauth/sessions/kill/' + token;
+    const track = (h, reply = details => details.onload({ status: 204, responseText: '' })) => {
+      const calls = [];
+      h.context.GM_xmlhttpRequest = details => { calls.push(details); queueMicrotask(() => reply(details)); return { abort() {} }; };
+      return calls;
+    };
+    const verify = (calls, token = 'test') => {
+      assert.equal(calls.length, 1); assert.equal(calls[0].url, kill(token)); assert.equal(calls[0].method, 'DELETE');
+      assert.equal(calls[0].headers.Authorization, 'Bearer ' + token); assert.equal(calls[0].data, undefined); assert.equal(calls[0].anonymous, true);
+    };
+    // Ended before the preview, and a failed sign-out neither retries nor blocks the import.
+    for (const reply of [undefined, details => details.onload({ status: 500, responseText: '' }), details => details.onerror()]) {
+      const h = harness(); prepareFlow(h); const calls = track(h, reply); let before;
+      h.replace('preview', async () => { before = calls.length; return [10]; });
+      await h.api.launcher.onclick({ isTrusted: true }); await flush();
+      assert.equal(before, 1); verify(calls); assert.equal(h.document.frames.length, 1); assert.equal(h.timers.size, 0);
+      assert.equal(h.api.status.textContent, 'Items added: 1. Total: 5.');
+    }
+    const failed = harness(); prepareFlow(failed); const failedCalls = track(failed);
+    failed.replace('collect', async () => { throw Error('Incomplete profile.'); });
+    await failed.api.launcher.onclick({ isTrusted: true }); verify(failedCalls);
+    assert.equal(failed.api.status.textContent, 'Incomplete profile.');
+    const canceled = harness(); prepareFlow(canceled); const canceledCalls = track(canceled);
+    canceled.replace('collect', async () => { canceled.api.close.onclick(); throw Object.assign(Error('aborted'), { name: 'AbortError' }); });
+    await canceled.api.launcher.onclick({ isTrusted: true }); verify(canceledCalls);
+    const sprites = spriteHarness(); prepareSpriteFlow(sprites); const spriteCalls = track(sprites);
+    await sprites.api.launcher.onclick({ isTrusted: true }); verify(spriteCalls, 'eg1~synthetic');
+    // Canceled while Epic was returning the token: login must end it itself.
+    const h = harness(), controller = h.start(); const requests = []; let count = 0;
+    h.replace('request', async (url, auth, body, signal, method) => {
+      requests.push([url, method, signal.aborted]);
+      if (++count === 1) return { access_token: 'client' };
+      if (count === 2) return { verification_uri_complete: 'https://www.epicgames.com/activate', device_code: 'test', expires_in: 600, interval: 5 };
+      if (count === 3) controller.abort();
+      return { access_token: 'late', account_id: 'test' };
+    });
+    const late = assert.rejects(h.api.login(controller.signal), signalError); await flush(); await h.fireNext(); await late;
+    assert.deepEqual(requests.slice(3), [[kill('late'), 'DELETE', false]]);
   });
   await check('Sprite deselection, expiry, untrusted launch, and concurrent edits prevent all writes', async () => {
     for (const options of [{ selected: [] }, { expires: -1 }, { conflict: true }]) {

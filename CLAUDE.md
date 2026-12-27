@@ -34,8 +34,9 @@ sed '/^\/\/ ==\/UserScript==$/q' fortnite-locker-sync.user.js > fortnite-locker-
 
 Everything lives in one IIFE. It returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
 
-**Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
+**Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`, plus built-in emotes from Fortnite-API and complete bundles from `/api/bundles.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
 - The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.
+- Bundles are inferred, not reported by Epic: a detail with `parts` is a bundle, always unselected and in its own group. Both extra lists are optional; if one fails, `partial` adds a note.
 - `fresh` parses fetched HTML and falls back to scrolling a hidden iframe (`renderedLocker`).
   The site emits `LockerItems=ThisItems` with the literal array in `ThisItems`, and leaves `#js-locker-count` blank in fetched HTML (seen live 2026-12-26). `locker()` then accepts the list only if it contains every server-rendered card; a blank counter never counts as an empty locker.
 
@@ -56,6 +57,7 @@ These protect users' collections and credentials. Do not relax them for convenie
 - Fail closed: partial, duplicate or ambiguous data throws. Never remove locker items or Sprites the source lacks, never preselect a Sprite change that loses a level, mastery or stamp, and never send a stamp value Epic did not clearly supply.
 - Epic tokens go only to Epic hosts and stay in memory. Requests to Fortnite-API and FN Api carry no credentials or account data.
 - After every `await`, call `assertRunning(signal)` before continuing.
+- `endSession` revokes the Epic token right after `collect`/`collectSprites`, on success, failure or cancel. It is sent once, never awaited, and must not use the run's abort signal. The derived EOS token has no known revoke endpoint and just expires.
 - The two embedded OAuth client credentials (`switchToken`, `eosClient`) are intentional static client IDs, not leaked user secrets.
 - Keep the MIT notice in the userscript; the tests compare it with `LICENSE`.
 

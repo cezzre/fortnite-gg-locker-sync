@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.12.3-7c3aed" alt="Version 1.12.3"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.13.0-7c3aed" alt="Version 1.13.0"></a>
   <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="#languages"><img src="https://img.shields.io/badge/languages-13-0ea5e9" alt="13 languages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
@@ -81,6 +81,8 @@ Sign in to Fortnite.GG and go to your [locker](https://fortnite.gg/locker) or yo
 
 Items without a name start unselected, so you can look at them before adding them.
 
+Emotes built into cosmetics you own are included. **Bundles you may own** lists bundles whose items you all have. Epic doesn't report bundles, so they start unselected: add the ones you want.
+
 ### Your Sprites
 
 The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
@@ -99,14 +101,14 @@ Hover over a Sprite to see its exact Epic level and XP, with the values before a
 ## Privacy
 
 - **Your password stays with Epic.** You type it on Epic's website, never in this script.
-- **Your sign-in isn't stored.** The access token stays in memory during the import and is only ever sent to Epic.
+- **Your sign-in isn't stored.** The access token stays in memory and is only ever sent to Epic. As soon as your data has been read, the script asks Epic to end that session. If the request fails, the token expires on its own.
 - **Your data goes where you'd expect.** The script talks only to the services below.
 
 | Service | What it's for | What it receives |
 | :--- | :--- | :--- |
 | **Epic Games** | Sign-in, locker and Sprites | Your Epic sign-in |
 | **Fortnite.GG** | Reading and updating your collection | Your Fortnite.GG session, the items you import and, for the locker, your Epic profile's creation date |
-| **Fortnite-API** | Item names and categories | Nothing about your account |
+| **Fortnite-API** | Item names, categories and built-in emotes | Nothing about your account |
 | **FN Api** (`prod.fn-api.cc`) | The public list of Sprites | Nothing about your account |
 
 ## FAQ
@@ -183,7 +185,7 @@ For the curious, and for anyone who wants to check the code. Everything is in on
 
 <br>
 
-1. The script reads the Epic `athena` and `common_core` profiles and maps their cosmetics to Fortnite.GG IDs.
+1. The script reads the Epic `athena` and `common_core` profiles and maps their cosmetics to Fortnite.GG IDs. Built-in emotes and complete bundles are worked out from the public Fortnite-API and Fortnite.GG lists.
 2. It reads your current locker and shows the new items in the preview.
 3. After you confirm, it reads the locker again and adds your selection to that latest version, so changes made in the meantime are kept.
 4. It submits one import through a hidden iframe, then checks the result with up to three reads. Only the reads are ever retried.
@@ -243,7 +245,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 45 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 49 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 

@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.12.3
+// @version      1.13.0
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -89,6 +89,9 @@ function normalizeLanguage(raw){
 const lang=normalizeLanguage(document.documentElement.lang)||normalizeLanguage(navigator.language)||'en';
 const translations={
   "ar": {
+    "Bundles you may own": "حزم قد تكون لديك",
+    "Items owned: ": "العناصر المملوكة: ",
+    " Bundles or built-in emotes could not be checked.": " تعذر التحقق من الحزم أو الرقصات المدمجة.",
     "Invalid locker link.": "رابط الخزانة غير صالح.",
     "Open your own locker.": "افتح خزانتك الخاصة.",
     "Open your own locker using its Fortnite.GG link.": "افتح خزانتك الخاصة من رابطها على Fortnite.GG.",
@@ -153,6 +156,9 @@ const translations={
     "Close": "إغلاق"
   },
   "de": {
+    "Bundles you may own": "Pakete, die du vielleicht besitzt",
+    "Items owned: ": "Gegenstände im Besitz: ",
+    " Bundles or built-in emotes could not be checked.": " Pakete oder integrierte Emotes konnten nicht geprüft werden.",
     "Invalid locker link.": "Ungültiger Spind-Link.",
     "Open your own locker.": "Öffne deinen eigenen Spind.",
     "Open your own locker using its Fortnite.GG link.": "Öffne deinen eigenen Spind über seinen Fortnite.GG-Link.",
@@ -217,6 +223,9 @@ const translations={
     "Close": "Schließen"
   },
   "es": {
+    "Bundles you may own": "Lotes que quizá tengas",
+    "Items owned: ": "Objetos que tienes: ",
+    " Bundles or built-in emotes could not be checked.": " No se han podido comprobar los lotes o los gestos integrados.",
     "Invalid locker link.": "Enlace de taquilla no válido.",
     "Open your own locker.": "Abre tu propia taquilla.",
     "Open your own locker using its Fortnite.GG link.": "Abre tu propia taquilla desde su enlace de Fortnite.GG.",
@@ -281,6 +290,9 @@ const translations={
     "Close": "Cerrar"
   },
   "es-419": {
+    "Bundles you may own": "Lotes que quizás tengas",
+    "Items owned: ": "Objetos que tienes: ",
+    " Bundles or built-in emotes could not be checked.": " No se pudieron comprobar los lotes o los gestos integrados.",
     "Invalid locker link.": "Enlace de casillero no válido.",
     "Open your own locker.": "Abre tu propio casillero.",
     "Open your own locker using its Fortnite.GG link.": "Abre tu propio casillero desde su enlace de Fortnite.GG.",
@@ -345,6 +357,9 @@ const translations={
     "Close": "Cerrar"
   },
   "fr": {
+    "Bundles you may own": "Packs que vous avez peut-être",
+    "Items owned: ": "Objets possédés : ",
+    " Bundles or built-in emotes could not be checked.": " Impossible de vérifier les packs ou les emotes intégrées.",
     "Invalid locker link.": "Lien de casier invalide.",
     "Open your own locker.": "Ouvrez votre propre casier.",
     "Open your own locker using its Fortnite.GG link.": "Ouvrez votre propre casier depuis son lien Fortnite.GG.",
@@ -409,6 +424,9 @@ const translations={
     "Close": "Fermer"
   },
   "ja": {
+    "Bundles you may own": "所有している可能性のあるバンドル",
+    "Items owned: ": "所有アイテム数: ",
+    " Bundles or built-in emotes could not be checked.": " バンドルまたは内蔵エモートを確認できませんでした。",
     "Invalid locker link.": "ロッカーのリンクが無効です。",
     "Open your own locker.": "自分のロッカーを開いてください。",
     "Open your own locker using its Fortnite.GG link.": "Fortnite.GGのロッカーリンクから自分のロッカーを開いてください。",
@@ -473,6 +491,9 @@ const translations={
     "Close": "閉じる"
   },
   "ko": {
+    "Bundles you may own": "보유 중일 수 있는 번들",
+    "Items owned: ": "보유한 아이템: ",
+    " Bundles or built-in emotes could not be checked.": " 번들 또는 내장 이모트를 확인할 수 없습니다.",
     "Invalid locker link.": "보관함 링크가 올바르지 않습니다.",
     "Open your own locker.": "자신의 보관함을 열어 주세요.",
     "Open your own locker using its Fortnite.GG link.": "Fortnite.GG 보관함 링크로 자신의 보관함을 열어 주세요.",
@@ -537,6 +558,9 @@ const translations={
     "Close": "닫기"
   },
   "pl": {
+    "Bundles you may own": "Pakiety, które możesz mieć",
+    "Items owned: ": "Posiadane przedmioty: ",
+    " Bundles or built-in emotes could not be checked.": " Nie udało się sprawdzić pakietów lub wbudowanych emotek.",
     "Invalid locker link.": "Nieprawidłowy link do szafki.",
     "Open your own locker.": "Otwórz własną szafkę.",
     "Open your own locker using its Fortnite.GG link.": "Otwórz własną szafkę za pomocą jej linku Fortnite.GG.",
@@ -601,6 +625,9 @@ const translations={
     "Close": "Zamknij"
   },
   "pt-BR": {
+    "Bundles you may own": "Pacotões que você talvez tenha",
+    "Items owned: ": "Itens que você tem: ",
+    " Bundles or built-in emotes could not be checked.": " Não foi possível verificar os pacotões ou os gestos integrados.",
     "Invalid locker link.": "Link do vestiário inválido.",
     "Open your own locker.": "Abra seu próprio vestiário.",
     "Open your own locker using its Fortnite.GG link.": "Abra seu próprio vestiário pelo link dele no Fortnite.GG.",
@@ -665,6 +692,9 @@ const translations={
     "Close": "Fechar"
   },
   "ru": {
+    "Bundles you may own": "Наборы, которые могут у вас быть",
+    "Items owned: ": "Предметов в наличии: ",
+    " Bundles or built-in emotes could not be checked.": " Не удалось проверить наборы или встроенные эмоции.",
     "Invalid locker link.": "Неверная ссылка на шкафчик.",
     "Open your own locker.": "Откройте свой шкафчик.",
     "Open your own locker using its Fortnite.GG link.": "Откройте свой шкафчик по его ссылке на Fortnite.GG.",
@@ -729,6 +759,9 @@ const translations={
     "Close": "Закрыть"
   },
   "tr": {
+    "Bundles you may own": "Sahip olabileceğin paketler",
+    "Items owned: ": "Sahip olunan eşyalar: ",
+    " Bundles or built-in emotes could not be checked.": " Paketler veya yerleşik ifadeler kontrol edilemedi.",
     "Invalid locker link.": "Geçersiz dolap bağlantısı.",
     "Open your own locker.": "Kendi dolabını aç.",
     "Open your own locker using its Fortnite.GG link.": "Kendi dolabını Fortnite.GG bağlantısından aç.",
@@ -873,7 +906,7 @@ function pause(ms,signal){
 }
 
 // Epic credentials are only passed to Epic. Public catalog requests carry no account data.
-function request(url, authorization, body, signal) {
+function request(url, authorization, body, signal, method=body?'POST':'GET') {
   return new Promise((resolve,reject)=>{
     if(signal.aborted){reject(canceled());return}
     const hostname=new URL(url).hostname;
@@ -907,11 +940,11 @@ function request(url, authorization, body, signal) {
         if(settled)return;
         let data;
         try{data=JSON.parse(r.responseText)}catch{}
-        if(r.status===200&&data)finish(null,data);
+        if(r.status===200&&data||r.status===204&&method==='DELETE')finish(null,data);
         else finish(Object.assign(new Error(hostname+' • HTTP '+r.status),
           {code:String(data?.errorCode||data?.error||''),transient:r.status===429||r.status>=500}));
       };
-      handle=start({url,method:body?'POST':'GET',headers,data:body,anonymous:true,
+      handle=start({url,method,headers,data:body,anonymous:true,
         timeout:config.requestTimeoutMs,redirect:'error',
         onerror:()=>finish(connectionError()),ontimeout:()=>abort(timeoutError()),
         onabort:()=>finish(signal.aborted?canceled():connectionError()),
@@ -948,6 +981,12 @@ async function fetchData(url,options,type,signal,timeoutMs=config.requestTimeout
   }
 }
 
+// Sign out on Epic's side as soon as its data has been read. This uses its own
+// signal so canceling an import still ends the session. Nothing waits for it:
+// if it fails, the token is already forgotten here and expires by itself.
+function endSession(token){
+  if(token)request(epicBase+'/account/api/oauth/sessions/kill/'+encodeURIComponent(token),'Bearer '+token,undefined,new AbortController().signal,'DELETE').catch(()=>{});
+}
 async function login(signal,sprites=false) {
   assertRunning(signal);
   const oauth=epicBase+'/account/api/oauth/';
@@ -978,6 +1017,7 @@ async function login(signal,sprites=false) {
       if(Date.now()>=end)break;
       try {
         const session=await token('grant_type=device_code&device_code='+encodeURIComponent(device.device_code)+(sprites?'&token_type=eg1':''));
+        if(signal.aborted||!active||!session.account_id)endSession(session.access_token);
         assertRunning(signal);
         if(!session.access_token || !session.account_id) throw Error(tr('Invalid session','Sessione non valida'));
         return {account_id:session.account_id,access_token:session.access_token,expires_in:session.expires_in,displayName:session.displayName||''};
@@ -1032,8 +1072,8 @@ function locker(doc=document){
     throw Error(tr('Incomplete locker. Clear filters and reload.','Armadietto incompleto. Rimuovi i filtri e ricarica la pagina.'));
   return ids;
 }
-function mapped(items,catalog){
-  const map=new Map(), result=new Set(), details=new Map(), skipped=new Set();
+function mapped(items,catalog,cosmetics,bundles){
+  const map=new Map(), result=new Set(), details=new Map(), skipped=new Set(), owned=new Set();
   for(const [key,val] of Object.entries(catalog)){
     const k=key.toLowerCase(), n=Number(val);
     if(!Number.isSafeInteger(n)||n<=0) continue;
@@ -1045,10 +1085,27 @@ function mapped(items,catalog){
     const [prefix,key]=String(item.templateId||'').toLowerCase().split(':');
     if(!key) continue;
     const id=map.get(key);
-    if(id){result.add(id);details.set(id,{key,prefix:String(item.templateId).split(':')[0]})}
+    if(id){owned.add(key);result.add(id);details.set(id,{key,prefix:String(item.templateId).split(':')[0]})}
     else if(map.has(key)||/^(athena(character|backpack|pickaxe|dance|glider|itemwrap|skydivecontrail|musicpack|loadingscreen|petcarrier|shoes)|homebasebannericon|sparkssong|vehiclecosmetics_)/.test(prefix)) skipped.add(key);
   }
   if(!result.size&&skipped.size)throw Error(tr('No cosmetics could be mapped. Try again after the catalog updates.','Nessun cosmetico riconosciuto. Riprova dopo l’aggiornamento del catalogo.'));
+  // Epic may not list an emote that is built into an owned cosmetic.
+  for(const x of cosmetics||[]){
+    if(!Array.isArray(x?.builtInEmoteIds)||!owned.has(String(x.id||'').toLowerCase()))continue;
+    for(const emote of x.builtInEmoteIds){
+      const key=String(emote).toLowerCase(),id=map.get(key);
+      if(id&&!result.has(id)){result.add(id);details.set(id,{key,prefix:'AthenaDance'})}
+    }
+  }
+  // Epic never lists bundles. Owning every part suggests one but does not prove
+  // it, so the preview leaves them unselected. An unknown part rules it out.
+  const complete=[];
+  for(const [key,bundle] of Object.entries(bundles||{})){
+    const id=map.get(key.toLowerCase()),parts=bundle?.items;
+    if(!id||result.has(id)||!Array.isArray(parts)||!parts.length)continue;
+    if(parts.every(part=>typeof part==='string'&&result.has(map.get(part.toLowerCase()))))complete.push([id,{key,prefix:'Bundle',parts:parts.length}]);
+  }
+  for(const [id,detail] of complete){result.add(id);details.set(id,detail)}
   return {result,skipped,details};
 }
 // Validate complete item lists for both first imports and existing lockers.
@@ -1134,7 +1191,17 @@ async function collect(session,signal){
   }
   const catalog=await fetchData('/api/items.json',{cache:'no-store',credentials:'omit'},'json',signal);
   assertRunning(signal);
-  return {...mapped(items,catalog),createdDay};
+  // Both lists only add suggestions, so the import goes on without them.
+  async function optional(load){
+    try{return await load()}catch(error){if(signal.aborted)throw error;return null}
+  }
+  const [response,bundles]=await Promise.all([
+    optional(()=>request(cosmeticsURL('v2/cosmetics/br'),undefined,undefined,signal)),
+    optional(()=>fetchData('/api/bundles.json',{cache:'no-store',credentials:'omit'},'json',signal))
+  ]);
+  assertRunning(signal);
+  const cosmetics=Array.isArray(response?.data)?response.data:null,listed=object(bundles)?bundles:null;
+  return {...mapped(items,catalog,cosmetics,listed),createdDay,cosmetics,partial:!cosmetics||!listed};
 }
 
 // Same-origin HTML snapshot, no background tab or shared GM storage.
@@ -1186,13 +1253,16 @@ async function renderedLocker(lockerId,signal){
     throw Error(reason+tr('Items read: ','Oggetti caricati: ')+progress+' / '+(expected||'?'));
   }finally{frame.remove()}
 }
-async function descriptions(ids,details,signal){
-  const wanted=new Set(ids.map(id=>details.get(id).key)),metadata=new Map();
+function cosmeticsURL(path){return 'https://fortnite-api.com/'+path+'?language='+lang}
+// `cosmetics` is the main list when collect already downloaded it.
+async function descriptions(ids,details,signal,cosmetics){
+  // No public list names the bundles; skip them or every list would be fetched.
+  const wanted=new Set(ids.map(id=>details.get(id)).filter(x=>!x.parts).map(x=>x.key)),metadata=new Map();
   for(const path of ['v2/cosmetics/br','v2/cosmetics/cars','v2/cosmetics/tracks','v2/cosmetics/instruments','v2/cosmetics/lego/kits','v1/banners']){
     assertRunning(signal);
     if(!wanted.size)break;
     try{
-      const response=await request('https://fortnite-api.com/'+path+'?language='+lang,undefined,undefined,signal);
+      const response=cosmetics&&path==='v2/cosmetics/br'?{data:cosmetics}:await request(cosmeticsURL(path),undefined,undefined,signal);
       assertRunning(signal);
       if(!Array.isArray(response.data))continue;
       for(const x of response.data){
@@ -1208,7 +1278,8 @@ async function descriptions(ids,details,signal){
     }catch(error){if(signal.aborted)throw error}
   }
   return ids.map(id=>{
-    const {key,prefix}=details.get(id),meta=metadata.get(key);
+    const {key,prefix,parts}=details.get(id),meta=metadata.get(key);
+    if(parts)return {id,name:key.replace(/_?Bundle$/i,'').replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2')||key,type:tr('Bundles you may own','Bundle che potresti avere'),known:false,parts};
     return {id,name:meta?.name||key,type:meta?.type||prefix,known:!!meta};
   }).sort((a,b)=>a.type.localeCompare(b.type)||a.name.localeCompare(b.name));
 }
@@ -1454,9 +1525,10 @@ async function onceSprites(id,signal){
   assertRunning(signal);
   status.textContent=tr('Connecting to Epic Games…','Connessione a Epic Games…');
   const session=await login(signal,true);
-  assertRunning(signal);
   status.textContent=st('reading');
-  const {incoming,skipped,incomplete,expires}=await collectSprites(session,initial,signal);
+  let collected;
+  try{assertRunning(signal);collected=await collectSprites(session,initial,signal)}finally{endSession(session.access_token)}
+  const {incoming,skipped,incomplete,expires}=collected;
   const current=await freshSprites(id,signal);
   // Validate catalog structure again before showing a preview.
   if(initial.items.size!==current.items.size||[...initial.items].some(([n,v])=>current.items.get(n)?.key!==v.key))throw spriteError('S17');
@@ -1682,8 +1754,8 @@ function preview(rows,expires,signal){
       return node;
     }
     function itemCard(r){
-      const g=r.known?group('type:'+r.type,r.type,'group','items'):group('unknown',tr('ID only','Solo ID'),'group','items');
-      card(g,r,'/img/items/'+r.id+'/icon.jpg','/cosmetics?id='+r.id,r.known?'':r.type+' · #'+r.id,'','').title=r.name+' · '+r.type+' · #'+r.id;
+      const g=r.parts?group('bundle',r.type,'group','items'):r.known?group('type:'+r.type,r.type,'group','items'):group('unknown',tr('ID only','Solo ID'),'group','items');
+      card(g,r,'/img/items/'+r.id+'/icon.jpg','/cosmetics?id='+r.id,r.parts?tr('Items owned: ','Oggetti posseduti: ')+r.parts:r.known?'':r.type+' · #'+r.id,'','').title=r.name+' · '+r.type+' · #'+r.id;
     }
     function spriteCard(r){
       const down=r.group===2,g=group(r.group,sp(r.group),down?'group down':'group','list-view'),result=el('div','','result');
@@ -1701,9 +1773,9 @@ function preview(rows,expires,signal){
       // Exact Epic level, XP and before/after values stay one hover away.
       card(g,r,r.img,r.href,r.notes.join(' · '),down?' down-row':'',r.theme||'',result).title=r.type;
     }
-    // Items without a name come last, in a group of their own.
+    // Items without a name, then possible bundles, come last in their own groups.
     if(isSprites)rows.forEach(spriteCard);
-    else for(const known of [true,false])rows.filter(r=>r.known===known).forEach(itemCard);
+    else for(const rank of [0,1,2])rows.filter(r=>(r.parts?2:r.known?0:1)===rank).forEach(itemCard);
     let settled=false;
     function finish(ids){
       if(settled)return;
@@ -1725,18 +1797,20 @@ async function once(lockerId,signal){
   assertRunning(signal);
   status.textContent=tr('Connecting to Epic Games…','Connessione a Epic Games…');
   const session=await login(signal);
-  assertRunning(signal);
   const expires=Date.now()+1000*(Number(session.expires_in)||config.sessionFallbackSeconds)-config.sessionSafetyMarginMs;
   status.textContent=tr('Comparing items with Fortnite.GG…','Confronto gli oggetti con Fortnite.GG…');
-  const {result,skipped,details,createdDay}=await collect(session,signal);
+  let collected;
+  try{assertRunning(signal);collected=await collect(session,signal)}finally{endSession(session.access_token)}
+  const {result,skipped,details,createdDay,cosmetics,partial}=collected;
   assertRunning(signal);
   const current=await fresh(lockerId,signal);
   assertRunning(signal);
   const ids=compare(current,result);
-  const note=skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti saltati: ')+skipped.size+'.':'';
+  const note=(skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti saltati: ')+skipped.size+'.':'')
+    +(partial?tr(' Bundles or built-in emotes could not be checked.',' Non è stato possibile controllare bundle o emote integrate.'):'');
   if(!ids.length){status.textContent=tr('No new items found.','Nessun nuovo oggetto trovato.')+note;return}
   status.textContent=tr('Loading item names and types…','Caricamento di nomi e categorie…');
-  const rows=await descriptions(ids,details,signal);
+  const rows=await descriptions(ids,details,signal,cosmetics);
   assertRunning(signal);
   title.textContent=tr('New items: ','Nuovi oggetti: ')+ids.length;
   const account=session.displayName||session.account_id;
