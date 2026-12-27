@@ -46,7 +46,7 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
 - Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
 
-**Transports**: `request` uses the GM API for cross-origin JSON; `fetchData` uses `fetch` for Fortnite.GG. Both enforce their own deadline because some userscript managers ignore `timeout`.
+**Transports**: `request` uses the GM API for cross-origin JSON; `fetchData` uses `fetch` for Fortnite.GG. Both enforce their own deadline because some userscript managers ignore `timeout`. `reach` repeats a `request` that could not connect, because Safari fails the first request to a host while it asks for permission. Use it only for requests that change nothing; sign-in polling has its own loop, and `endSession` stays single.
 
 ## Invariants
 

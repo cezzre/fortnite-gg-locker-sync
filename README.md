@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.14.0-7c3aed" alt="Version 1.14.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.15.0-7c3aed" alt="Version 1.15.0"></a>
   <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="#languages"><img src="https://img.shields.io/badge/languages-13-0ea5e9" alt="13 languages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
@@ -152,6 +152,15 @@ If Epic reports an item that Fortnite.GG doesn't recognize yet, you can see the 
 </details>
 
 <details>
+<summary><strong>Why does Safari keep asking for permission?</strong></summary>
+
+<br>
+
+Safari asks once for each site the script contacts. Choose the option that always allows it, and the import continues on its own. To avoid the questions, allow Userscripts on all websites in Safari's extension settings. This gives the extension access to every site you visit.
+
+</details>
+
+<details>
 <summary><strong>Can I use a different Epic account?</strong></summary>
 
 <br>
@@ -264,7 +273,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 53 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 54 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 

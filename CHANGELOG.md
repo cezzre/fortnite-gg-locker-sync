@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.0
+
+- Continue on its own after you allow access to a site. Safari can ask for permission the first time each site is contacted, which used to stop the import. The script now says which site it is waiting for and keeps trying for up to two minutes, or 30 seconds for the optional item list.
+
 ## 1.14.0
 
 - Show locker items that are on Fortnite.GG but not on your Epic account, and remove the ones you select. They start unselected, and nothing is removed until you confirm.

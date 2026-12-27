@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.14.0
+// @version      1.15.0
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -69,6 +69,8 @@ SOFTWARE.
     minCatalogEntries: 20000,
     maxEncodedLength: 31000,
     requestTimeoutMs: 60000,
+    permissionWaitMs: 120000,
+    optionalWaitMs: 30000,
     snapshotTimeoutMs: 9000,
     renderIdleTimeoutMs: 7000,
     sessionFallbackSeconds: 7200,
@@ -188,6 +190,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'لم تعد العناصر المحددة موجودة في خزانتك.',
       'Removal not confirmed. Reload your locker before retrying.':
         'لم يتم تأكيد الإزالة. أعد تحميل خزانتك قبل المحاولة مجددًا.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. إذا طلب المتصفح إذنًا، فاسمح به: سيستمر الاستيراد تلقائيًا.',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -276,6 +280,8 @@ SOFTWARE.
         'Die ausgewählten Gegenstände sind nicht mehr in deinem Spind.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Entfernen nicht bestätigt. Lade deinen Spind neu, bevor du es erneut versuchst.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Falls dein Browser um Erlaubnis bittet, stimme zu: Der Import läuft dann von selbst weiter.',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -364,6 +370,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Los objetos seleccionados ya no están en tu taquilla.',
       'Removal not confirmed. Reload your locker before retrying.':
         'No se ha confirmado el cambio. Recarga tu taquilla antes de volver a intentarlo.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -452,6 +460,8 @@ SOFTWARE.
         'Los objetos seleccionados ya no están en tu casillero.',
       'Removal not confirmed. Reload your locker before retrying.':
         'No se confirmó el cambio. Recarga tu casillero antes de volver a intentarlo.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -540,6 +550,8 @@ SOFTWARE.
         'Les objets sélectionnés ne sont plus dans votre casier.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Retrait non confirmé. Rechargez votre casier avant de réessayer.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Si votre navigateur demande une autorisation, acceptez-la : l’importation continuera toute seule.',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -628,6 +640,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': '選択したアイテムはすでにロッカーにありません。',
       'Removal not confirmed. Reload your locker before retrying.':
         '削除を確認できませんでした。ロッカーを再読み込みしてから、もう一度お試しください。',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '。ブラウザーに許可を求められたら、許可してください。インポートは自動的に続行されます。',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -713,6 +727,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': '선택한 아이템이 더 이상 보관함에 없습니다.',
       'Removal not confirmed. Reload your locker before retrying.':
         '제거를 확인할 수 없습니다. 보관함을 새로고침한 후 다시 시도해 주세요.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. 브라우저에서 권한을 요청하면 허용해 주세요. 가져오기가 자동으로 계속됩니다.',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -798,6 +814,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Wybranych przedmiotów nie ma już w twojej szafce.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Nie potwierdzono usunięcia. Odśwież szafkę, zanim spróbujesz ponownie.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Jeśli przeglądarka poprosi o zgodę, zezwól: import będzie kontynuowany automatycznie.',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -885,6 +903,8 @@ SOFTWARE.
         'Os itens selecionados não estão mais no seu vestiário.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Remoção não confirmada. Recarregue seu vestiário antes de tentar novamente.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Se o navegador pedir permissão, permita: a importação continuará sozinha.',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -971,6 +991,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Выбранных предметов больше нет в вашем шкафчике.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Удаление не подтверждено. Обновите страницу шкафчика, прежде чем повторить попытку.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Если браузер запросит разрешение, предоставьте его: импорт продолжится автоматически.',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -1055,6 +1077,8 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Seçilen eşyalar artık dolabında değil.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Kaldırma doğrulanamadı. Tekrar denemeden önce dolabını yenile.',
+      '. If your browser asks for permission, allow it: the import continues on its own.':
+        '. Tarayıcın izin isterse izin ver: içe aktarma kendiliğinden devam eder.',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -1424,10 +1448,12 @@ SOFTWARE.
       const connectionError = () =>
         Object.assign(new Error(tr('Could not connect to ', 'Connessione non riuscita a ') + hostname), {
           transient: true,
+          unreachable: true,
         });
       const timeoutError = () =>
         Object.assign(new Error(tr('Request timed out: ', 'Tempo scaduto per la richiesta a ') + hostname), {
           transient: true,
+          unreachable: true,
         });
       // Keep an independent deadline: some managers ignore timeout in fetch mode.
       const timer = setTimeout(() => abort(timeoutError()), config.requestTimeoutMs);
@@ -1478,6 +1504,33 @@ SOFTWARE.
     });
   }
 
+  // Safari asks for each host the first time it is contacted and fails that request.
+  // Repeat it until the user has answered. Only for requests that change nothing.
+  async function reach(url, authorization, body, signal, waitMs = config.permissionWaitMs) {
+    const end = Date.now() + waitMs,
+      before = status.textContent;
+    let shown = null;
+    try {
+      while (true) {
+        try {
+          return await request(url, authorization, body, signal);
+        } catch (error) {
+          assertRunning(signal);
+          if (!error.unreachable || Date.now() >= end) throw error;
+          status.textContent = shown =
+            error.message +
+            tr(
+              '. If your browser asks for permission, allow it: the import continues on its own.',
+              '. Se il browser chiede un permesso, consentilo: l’importazione continua da sola.',
+            );
+        }
+        await pause(2000, signal);
+      }
+    } finally {
+      if (shown !== null && status.textContent === shown) status.textContent = before;
+    }
+  }
+
   // The deadline covers the response body as well as the initial connection.
   async function fetchData(url, options, type, signal, timeoutMs = config.requestTimeoutMs) {
     assertRunning(signal);
@@ -1525,10 +1578,14 @@ SOFTWARE.
   async function login(signal, sprites = false) {
     assertRunning(signal);
     const oauth = epicBase + '/account/api/oauth/';
-    const token = (body) => request(oauth + 'token', 'Basic ' + switchToken, body, signal);
-    const client = await token('grant_type=client_credentials');
+    const client = await reach(
+      oauth + 'token',
+      'Basic ' + switchToken,
+      'grant_type=client_credentials',
+      signal,
+    );
     assertRunning(signal);
-    const device = await request(
+    const device = await reach(
       oauth + 'deviceAuthorization',
       'Bearer ' + client.access_token,
       'prompt=login',
@@ -1560,10 +1617,13 @@ SOFTWARE.
         assertRunning(signal);
         if (Date.now() >= end) break;
         try {
-          const session = await token(
+          const session = await request(
+            oauth + 'token',
+            'Basic ' + switchToken,
             'grant_type=device_code&device_code=' +
               encodeURIComponent(device.device_code) +
               (sprites ? '&token_type=eg1' : ''),
+            signal,
           );
           if (signal.aborted || !active || !session.account_id) endSession(session.access_token);
           assertRunning(signal);
@@ -1839,7 +1899,7 @@ SOFTWARE.
         '/client/QueryProfile?profileId=' +
         id +
         '&rvn=-1';
-      const response = await request(url, 'Bearer ' + session.access_token, '{}', signal);
+      const response = await reach(url, 'Bearer ' + session.access_token, '{}', signal);
       assertRunning(signal);
       const data = response.profileChanges?.find((x) => x.changeType === 'fullProfileUpdate')?.profile;
       if (!data || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
@@ -1877,7 +1937,9 @@ SOFTWARE.
       }
     }
     const [response, bundles] = await Promise.all([
-      optional(() => request(cosmeticsURL('v2/cosmetics/br'), undefined, undefined, signal)),
+      optional(() =>
+        reach(cosmeticsURL('v2/cosmetics/br'), undefined, undefined, signal, config.optionalWaitMs),
+      ),
       optional(() =>
         fetchData('/api/bundles.json', { cache: 'no-store', credentials: 'omit' }, 'json', signal),
       ),
@@ -2313,10 +2375,10 @@ SOFTWARE.
     if (!/^[a-f0-9]{32}$/i.test(session.account_id) || !session.access_token?.startsWith('eg1~'))
       throw spriteError('S14');
     // Public metadata is anonymous and never receives Epic credentials or IDs.
-    const data = await request('https://prod.fn-api.cc/v1/sprites', undefined, undefined, signal);
+    const data = await reach('https://prod.fn-api.cc/v1/sprites', undefined, undefined, signal);
     assertRunning(signal);
     const catalog = spriteCatalog(data, snapshot);
-    const auth = await request(
+    const auth = await reach(
       'https://api.epicgames.dev/auth/v1/oauth/token',
       'Basic ' + eosClient,
       new URLSearchParams({
@@ -2361,7 +2423,7 @@ SOFTWARE.
       encodeURIComponent(session.account_id) +
       '/workspace/default/linkMode/live/inventory?' +
       query;
-    const inventory = await request(url, 'Bearer ' + auth.access_token, undefined, signal);
+    const inventory = await reach(url, 'Bearer ' + auth.access_token, undefined, signal);
     assertRunning(signal);
     return { ...spriteInventory(inventory, session.account_id, catalog), expires };
   }

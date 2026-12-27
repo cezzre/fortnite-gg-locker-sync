@@ -73,7 +73,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
   const exports = `
     globalThis.test = {config, supportedLanguages, normalizeLanguage, lang, translations, tr,
       valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved, remaining,
-      deflateLocker, importLink, request, fetchData, collect, login, fresh,
+      deflateLocker, importLink, request, reach, fetchData, collect, login, fresh,
       renderedLocker, descriptions, confirmImport, preview, once, pause,
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
@@ -509,6 +509,28 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.deepEqual(await run(['offline', { status: 503 }, { status: 429 }, { status: 400, errorCode: 'authorization_pending' }, session]), { value: 'test', polls: 5 });
     const denied = await run([{ status: 400, errorCode: 'access_denied' }]);
     assert.equal(denied.value.code, 'access_denied'); assert.equal(denied.polls, 1);
+  });
+  await check('requests blocked by a permission prompt resume, stay bounded, and never repeat real rejections', async () => {
+    const start = (replies, wait) => {
+      const h = harness(), controller = h.start(); const calls = [];
+      h.api.status.textContent = 'Before';
+      h.context.GM_xmlhttpRequest = details => {
+        calls.push(details.url); const reply = replies[Math.min(calls.length, replies.length) - 1];
+        queueMicrotask(() => reply ? details.onload({ status: reply, responseText: '{"ok":true}' }) : details.onerror());
+        return { abort() {} };
+      };
+      const result = h.api.reach('https://example.invalid/test', undefined, undefined, controller.signal, wait).then(data => data.ok, error => error);
+      return { h, controller, calls, result };
+    };
+    const ok = start([0, 0, 200]); await flush();
+    assert.match(ok.h.api.status.textContent, /example\.invalid\. If your browser asks for permission/);
+    await ok.h.fireNext(); await ok.h.fireNext();
+    assert.equal(await ok.result, true); assert.equal(ok.calls.length, 3); assert.equal(ok.h.api.status.textContent, 'Before'); assert.equal(ok.h.timers.size, 0);
+    const rejected = start([403]); assert.match((await rejected.result).message, /HTTP 403/); assert.equal(rejected.calls.length, 1);
+    const blocked = start([0], 4000); await flush(); await blocked.h.fireNext(); await blocked.h.fireNext();
+    assert.match((await blocked.result).message, /Could not connect/); assert.equal(blocked.calls.length, 3); assert.equal(blocked.h.timers.size, 0);
+    const canceled = start([0]); await flush(); canceled.controller.abort();
+    assert(signalError(await canceled.result)); assert.equal(canceled.calls.length, 1); assert.equal(canceled.h.timers.size, 0);
   });
   await check('login uses a foreground Epic tab, handles polling, and cleans listeners on cancel', async () => {
     const h = harness(), controller = h.start(); const calls = []; let tab;
