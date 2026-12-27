@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+</p>
+
+<p align="center">
   <a href="fortnite-locker-sync.user.js"><strong>Open the userscript →</strong></a>
   &nbsp;&nbsp; <a href="CHANGELOG.md">Release notes</a>
 </p>
