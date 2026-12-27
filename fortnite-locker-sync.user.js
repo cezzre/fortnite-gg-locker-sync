@@ -1,21 +1,32 @@
 // ==UserScript==
 // @name         Fortnite.GG • Locker & Sprites Sync
-// @name:ar      Fortnite.GG • مزامنة الخزانة والسبرايت
-// @name:de      Fortnite.GG • Spind & Sprites synchronisieren
-// @name:es      Fortnite.GG • Sincronizar taquilla y sprites
-// @name:es-419  Fortnite.GG • Sincronizar casillero y sprites
-// @name:fr      Fortnite.GG • Synchroniser casier et sprites
-// @name:it      Fortnite.GG • Sincronizza locker e Sprite
-// @name:ja      Fortnite.GG • ロッカーとスプライトを同期
-// @name:ko      Fortnite.GG • 보관함 및 스프라이트 동기화
+// @name:ar      Fortnite.GG • مزامنة الخزانة والأرواح
+// @name:de      Fortnite.GG • Spind & Geister synchronisieren
+// @name:es      Fortnite.GG • Sincronizar taquilla y espíritus
+// @name:es-419  Fortnite.GG • Sincronizar casillero y espíritus
+// @name:fr      Fortnite.GG • Synchroniser casier et esprits
+// @name:it      Fortnite.GG • Sincronizza armadietto e spiritelli
+// @name:ja      Fortnite.GG • ロッカーと精霊を同期
+// @name:ko      Fortnite.GG • 보관함 및 정령 동기화
 // @name:pl      Fortnite.GG • Synchronizuj szafkę i duszki
-// @name:pt-BR   Fortnite.GG • Sincronizar vestiário e Sprites
-// @name:ru      Fortnite.GG • Синхронизация шкафчика и спрайтов
-// @name:tr      Fortnite.GG • Dolap ve Sprite eşitle
+// @name:pt-BR   Fortnite.GG • Sincronizar vestiário e Elementais
+// @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
+// @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.12.2
+// @version      1.12.3
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
-// @description:it Sincronizza cosmetici e Sprite con anteprima e conferma delle modifiche selezionate.
+// @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
+// @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
+// @description:es Sincroniza tus cosméticos y espíritus de Epic Games con tus colecciones de Fortnite.GG, con vista previa y selección de cambios.
+// @description:es-419 Sincroniza tus cosméticos y espíritus de Epic Games con tus colecciones de Fortnite.GG, con vista previa y selección de cambios.
+// @description:fr Synchronisez vos cosmétiques et esprits Epic Games avec vos collections Fortnite.GG, avec aperçu et choix des changements.
+// @description:it Sincronizza cosmetici e spiritelli di Epic Games con le tue collezioni su Fortnite.GG, con anteprima e scelta delle modifiche.
+// @description:ja Epic Gamesのコスメティックと精霊を、変更を確認・選択しながらFortnite.GGのコレクションに同期します。
+// @description:ko Epic Games의 꾸미기 아이템과 정령을 미리 보고 선택하여 Fortnite.GG 컬렉션에 동기화합니다.
+// @description:pl Synchronizuj przedmioty kosmetyczne i duszki z Epic Games ze swoimi kolekcjami Fortnite.GG – z podglądem i wyborem zmian.
+// @description:pt-BR Sincronize seus cosméticos e Elementais da Epic Games com suas coleções do Fortnite.GG, com prévia e escolha das mudanças.
+// @description:ru Синхронизация косметических предметов и духов из Epic Games с вашими коллекциями Fortnite.GG с предпросмотром и выбором изменений.
+// @description:tr Epic Games kozmetiklerini ve büyücüklerini, değişiklikleri önizleyip seçerek Fortnite.GG koleksiyonlarınla eşitle.
 // @match        https://fortnite.gg/locker*
 // @match        https://fortnite.gg/sprites*
 // @inject-into  content
@@ -92,21 +103,21 @@ const translations={
     "Locker items unavailable.": "عناصر الخزانة غير متاحة.",
     "Incomplete locker. Clear filters and reload.": "الخزانة غير مكتملة. أزل عوامل التصفية وأعد تحميل الصفحة.",
     "Incomplete catalog.": "الكتالوج غير مكتمل.",
-    "No cosmetics could be mapped. Try again after the catalog updates.": "تعذرت مطابقة عناصر الزينة. حاول مجددًا بعد تحديث الكتالوج.",
+    "No cosmetics could be mapped. Try again after the catalog updates.": "لم يتم التعرف على أي عنصر تجميلي. حاول مجددًا بعد تحديث الكتالوج.",
     "Incomplete locker data.": "بيانات الخزانة غير مكتملة.",
     "Invalid item list.": "قائمة العناصر غير صالحة.",
     "Invalid Epic profile creation date.": "تاريخ إنشاء ملف Epic غير صالح.",
     "Import link too long.": "رابط الاستيراد طويل جدًا.",
     "Incomplete profile.": "الملف غير مكتمل.",
     "Epic profile does not match the signed-in account.": "ملف Epic لا يطابق الحساب الذي سجلت الدخول إليه.",
-    "Reading locker… ": "جارٍ قراءة الخزانة… ",
+    "Reading locker… ": "جارٍ تحميل الخزانة… ",
     "Invalid or duplicate IDs. ": "معرّفات غير صالحة أو مكررة. ",
     "Incomplete locker. ": "الخزانة غير مكتملة. ",
-    "Items read: ": "العناصر المقروءة: ",
+    "Items read: ": "العناصر المحمّلة: ",
     "Jam Track": "مقطوعة موسيقية",
     "Banner": "راية",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "لم يتم تأكيد الاستيراد. قد يكون إطار iframe محظورًا. أعد تحميل خزانتك قبل المحاولة مجددًا.",
-    " Last read error: ": " آخر خطأ في القراءة: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "لم يتم تأكيد الاستيراد. ربما حظره المتصفح. أعد تحميل خزانتك قبل المحاولة مجددًا.",
+    " Last read error: ": " آخر خطأ: ",
     "Import": "استيراد",
     "Import from Epic Games": "الاستيراد من Epic Games",
     "Cancel": "إلغاء",
@@ -127,7 +138,7 @@ const translations={
     " · Fortnite.GG locker #": " · خزانة Fortnite.GG رقم ",
     "Select items to add.": "حدد العناصر التي تريد إضافتها.",
     "Session expired. Start a new import.": "انتهت صلاحية الجلسة. ابدأ عملية استيراد جديدة.",
-    "Checking the latest locker…": "جارٍ التحقق من أحدث نسخة للخزانة…",
+    "Checking the latest locker…": "جارٍ التحقق من الخزانة مرة أخرى…",
     "Selected items are already in your locker.": "العناصر المحددة موجودة بالفعل في خزانتك.",
     "Preparing import link…": "جارٍ تجهيز رابط الاستيراد…",
     "Importing": "جارٍ الاستيراد",
@@ -156,21 +167,21 @@ const translations={
     "Locker items unavailable.": "Spind-Gegenstände nicht verfügbar.",
     "Incomplete locker. Clear filters and reload.": "Spind unvollständig. Entferne die Filter und lade die Seite neu.",
     "Incomplete catalog.": "Unvollständiger Katalog.",
-    "No cosmetics could be mapped. Try again after the catalog updates.": "Keine kosmetischen Gegenstände konnten zugeordnet werden. Versuche es nach einer Katalogaktualisierung erneut.",
+    "No cosmetics could be mapped. Try again after the catalog updates.": "Es wurden keine kosmetischen Gegenstände erkannt. Versuche es nach einer Katalogaktualisierung erneut.",
     "Incomplete locker data.": "Unvollständige Spind-Daten.",
     "Invalid item list.": "Ungültige Gegenstandsliste.",
     "Invalid Epic profile creation date.": "Ungültiges Erstellungsdatum des Epic-Profils.",
     "Import link too long.": "Import-Link zu lang.",
     "Incomplete profile.": "Unvollständiges Profil.",
     "Epic profile does not match the signed-in account.": "Das Epic-Profil gehört nicht zum angemeldeten Konto.",
-    "Reading locker… ": "Spind wird gelesen… ",
+    "Reading locker… ": "Spind wird geladen… ",
     "Invalid or duplicate IDs. ": "Ungültige oder doppelte IDs. ",
     "Incomplete locker. ": "Unvollständiger Spind. ",
-    "Items read: ": "Gelesene Gegenstände: ",
-    "Jam Track": "Jam-Track",
+    "Items read: ": "Geladene Gegenstände: ",
+    "Jam Track": "Jam-Song",
     "Banner": "Banner",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Import nicht bestätigt. Der iframe ist möglicherweise blockiert. Lade deinen Spind neu, bevor du es erneut versuchst.",
-    " Last read error: ": " Letzter Lesefehler: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Import nicht bestätigt. Möglicherweise hat dein Browser ihn blockiert. Lade deinen Spind neu, bevor du es erneut versuchst.",
+    " Last read error: ": " Letzter Fehler: ",
     "Import": "Importieren",
     "Import from Epic Games": "Von Epic Games importieren",
     "Cancel": "Abbrechen",
@@ -178,12 +189,12 @@ const translations={
     "Deselect all": "Auswahl aufheben",
     "Select all": "Alle auswählen",
     "Selected: ": "Ausgewählt: ",
-    "ID only": "nur ID",
+    "ID only": "Nur ID",
     "Checking locker…": "Spind wird überprüft…",
     "Locker changed. Reload and try again.": "Spind geändert. Lade die Seite neu und versuche es erneut.",
     "Connecting to Epic Games…": "Verbindung zu Epic Games wird hergestellt…",
     "Comparing items with Fortnite.GG…": "Gegenstände werden mit Fortnite.GG verglichen…",
-    " Unmatched IDs skipped: ": " Übersprungene, nicht zugeordnete IDs: ",
+    " Unmatched IDs skipped: ": " Übersprungene unbekannte IDs: ",
     "No new items found.": "Keine neuen Gegenstände gefunden.",
     "Loading item names and types…": "Namen und Kategorien werden geladen…",
     "New items: ": "Neue Gegenstände: ",
@@ -191,7 +202,7 @@ const translations={
     " · Fortnite.GG locker #": " · Fortnite.GG-Spind #",
     "Select items to add.": "Wähle die hinzuzufügenden Gegenstände aus.",
     "Session expired. Start a new import.": "Sitzung abgelaufen. Starte einen neuen Import.",
-    "Checking the latest locker…": "Aktueller Spind wird überprüft…",
+    "Checking the latest locker…": "Spind wird erneut überprüft…",
     "Selected items are already in your locker.": "Die ausgewählten Gegenstände sind bereits in deinem Spind.",
     "Preparing import link…": "Import-Link wird vorbereitet…",
     "Importing": "Import läuft",
@@ -227,14 +238,14 @@ const translations={
     "Import link too long.": "El enlace de importación es demasiado largo.",
     "Incomplete profile.": "Perfil incompleto.",
     "Epic profile does not match the signed-in account.": "El perfil de Epic no corresponde a la cuenta conectada.",
-    "Reading locker… ": "Leyendo la taquilla… ",
+    "Reading locker… ": "Cargando la taquilla… ",
     "Invalid or duplicate IDs. ": "ID no válidos o duplicados. ",
     "Incomplete locker. ": "Taquilla incompleta. ",
-    "Items read: ": "Objetos leídos: ",
-    "Jam Track": "Tema de improvisación",
+    "Items read: ": "Objetos cargados: ",
+    "Jam Track": "Pista de improvisación",
     "Banner": "Estandarte",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Importación sin confirmar. Es posible que el iframe esté bloqueado. Recarga la taquilla antes de volver a intentarlo.",
-    " Last read error: ": " Último error de lectura: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Importación sin confirmar. Es posible que el navegador la haya bloqueado. Recarga la taquilla antes de volver a intentarlo.",
+    " Last read error: ": " Último error: ",
     "Import": "Importar",
     "Import from Epic Games": "Importar desde Epic Games",
     "Cancel": "Cancelar",
@@ -242,7 +253,7 @@ const translations={
     "Deselect all": "Deseleccionar todo",
     "Select all": "Seleccionar todo",
     "Selected: ": "Seleccionados: ",
-    "ID only": "solo ID",
+    "ID only": "Solo ID",
     "Checking locker…": "Comprobando la taquilla…",
     "Locker changed. Reload and try again.": "La taquilla ha cambiado. Recarga la página e inténtalo de nuevo.",
     "Connecting to Epic Games…": "Conectando con Epic Games…",
@@ -255,7 +266,7 @@ const translations={
     " · Fortnite.GG locker #": " · Taquilla de Fortnite.GG #",
     "Select items to add.": "Selecciona los objetos que quieras añadir.",
     "Session expired. Start a new import.": "La sesión ha caducado. Inicia una nueva importación.",
-    "Checking the latest locker…": "Comprobando la taquilla actualizada…",
+    "Checking the latest locker…": "Comprobando la taquilla de nuevo…",
     "Selected items are already in your locker.": "Los objetos seleccionados ya están en tu taquilla.",
     "Preparing import link…": "Preparando el enlace de importación…",
     "Importing": "Importando",
@@ -291,14 +302,14 @@ const translations={
     "Import link too long.": "El enlace de importación es demasiado largo.",
     "Incomplete profile.": "Perfil incompleto.",
     "Epic profile does not match the signed-in account.": "El perfil de Epic no corresponde a la cuenta conectada.",
-    "Reading locker… ": "Leyendo el casillero… ",
+    "Reading locker… ": "Cargando el casillero… ",
     "Invalid or duplicate IDs. ": "ID no válidos o duplicados. ",
     "Incomplete locker. ": "Casillero incompleto. ",
-    "Items read: ": "Objetos leídos: ",
+    "Items read: ": "Objetos cargados: ",
     "Jam Track": "Pista de improvisación",
     "Banner": "Estandarte",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Importación sin confirmar. Es posible que el iframe esté bloqueado. Recarga el casillero antes de volver a intentarlo.",
-    " Last read error: ": " Último error de lectura: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Importación sin confirmar. Es posible que el navegador la haya bloqueado. Recarga el casillero antes de volver a intentarlo.",
+    " Last read error: ": " Último error: ",
     "Import": "Importar",
     "Import from Epic Games": "Importar desde Epic Games",
     "Cancel": "Cancelar",
@@ -306,7 +317,7 @@ const translations={
     "Deselect all": "Deseleccionar todo",
     "Select all": "Seleccionar todo",
     "Selected: ": "Seleccionados: ",
-    "ID only": "solo ID",
+    "ID only": "Solo ID",
     "Checking locker…": "Comprobando el casillero…",
     "Locker changed. Reload and try again.": "El casillero cambió. Recarga la página e inténtalo de nuevo.",
     "Connecting to Epic Games…": "Conectando con Epic Games…",
@@ -319,7 +330,7 @@ const translations={
     " · Fortnite.GG locker #": " · Casillero de Fortnite.GG #",
     "Select items to add.": "Selecciona los objetos que quieras agregar.",
     "Session expired. Start a new import.": "La sesión venció. Inicia una nueva importación.",
-    "Checking the latest locker…": "Comprobando el casillero actualizado…",
+    "Checking the latest locker…": "Comprobando el casillero de nuevo…",
     "Selected items are already in your locker.": "Los objetos seleccionados ya están en tu casillero.",
     "Preparing import link…": "Preparando el enlace de importación…",
     "Importing": "Importando",
@@ -355,14 +366,14 @@ const translations={
     "Import link too long.": "Lien d’importation trop long.",
     "Incomplete profile.": "Profil incomplet.",
     "Epic profile does not match the signed-in account.": "Le profil Epic ne correspond pas au compte connecté.",
-    "Reading locker… ": "Lecture du casier… ",
+    "Reading locker… ": "Chargement du casier… ",
     "Invalid or duplicate IDs. ": "Identifiants invalides ou en double. ",
     "Incomplete locker. ": "Casier incomplet. ",
-    "Items read: ": "Objets lus : ",
+    "Items read: ": "Objets chargés : ",
     "Jam Track": "Piste musicale",
     "Banner": "Bannière",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Importation non confirmée. L’iframe est peut-être bloquée. Rechargez votre casier avant de réessayer.",
-    " Last read error: ": " Dernière erreur de lecture : ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Importation non confirmée. Votre navigateur l’a peut-être bloquée. Rechargez votre casier avant de réessayer.",
+    " Last read error: ": " Dernière erreur : ",
     "Import": "Importer",
     "Import from Epic Games": "Importer depuis Epic Games",
     "Cancel": "Annuler",
@@ -383,10 +394,10 @@ const translations={
     " · Fortnite.GG locker #": " · Casier Fortnite.GG n°",
     "Select items to add.": "Sélectionnez les objets à ajouter.",
     "Session expired. Start a new import.": "La session a expiré. Lancez une nouvelle importation.",
-    "Checking the latest locker…": "Vérification du casier actualisé…",
+    "Checking the latest locker…": "Nouvelle vérification du casier…",
     "Selected items are already in your locker.": "Les objets sélectionnés sont déjà dans votre casier.",
     "Preparing import link…": "Préparation du lien d’importation…",
-    "Importing": "Importation",
+    "Importing": "Importation en cours",
     "Waiting for Fortnite.GG to confirm…": "En attente de la confirmation de Fortnite.GG…",
     "Locker updated": "Casier mis à jour",
     "Items added: ": "Objets ajoutés : ",
@@ -425,8 +436,8 @@ const translations={
     "Items read: ": "読み込んだアイテム数: ",
     "Jam Track": "ジャムトラック",
     "Banner": "バナー",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "インポートを確認できませんでした。iframeがブロックされている可能性があります。再試行する前にロッカーを再読み込みしてください。",
-    " Last read error: ": " 最後の読み込みエラー: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "インポートを確認できませんでした。ブラウザにブロックされた可能性があります。再試行する前にロッカーを再読み込みしてください。",
+    " Last read error: ": " 最後のエラー: ",
     "Import": "インポート",
     "Import from Epic Games": "Epic Gamesからインポート",
     "Cancel": "キャンセル",
@@ -447,7 +458,7 @@ const translations={
     " · Fortnite.GG locker #": " · Fortnite.GGロッカー #",
     "Select items to add.": "追加するアイテムを選択してください。",
     "Session expired. Start a new import.": "セッションの有効期限が切れました。新しくインポートを開始してください。",
-    "Checking the latest locker…": "最新のロッカーを確認しています…",
+    "Checking the latest locker…": "ロッカーを再確認しています…",
     "Selected items are already in your locker.": "選択したアイテムはすでにロッカーにあります。",
     "Preparing import link…": "インポートリンクを準備しています…",
     "Importing": "インポート中",
@@ -483,14 +494,14 @@ const translations={
     "Import link too long.": "가져오기 링크가 너무 깁니다.",
     "Incomplete profile.": "프로필이 불완전합니다.",
     "Epic profile does not match the signed-in account.": "Epic 프로필이 로그인한 계정과 일치하지 않습니다.",
-    "Reading locker… ": "보관함 읽는 중… ",
+    "Reading locker… ": "보관함 불러오는 중… ",
     "Invalid or duplicate IDs. ": "올바르지 않거나 중복된 ID입니다. ",
     "Incomplete locker. ": "보관함이 불완전합니다. ",
-    "Items read: ": "읽은 아이템 수: ",
+    "Items read: ": "불러온 아이템 수: ",
     "Jam Track": "잼 트랙",
     "Banner": "배너",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "가져오기를 확인하지 못했습니다. iframe이 차단되었을 수 있습니다. 다시 시도하기 전에 보관함을 새로고침해 주세요.",
-    " Last read error: ": " 마지막 읽기 오류: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "가져오기를 확인하지 못했습니다. 브라우저에서 차단했을 수 있습니다. 다시 시도하기 전에 보관함을 새로고침해 주세요.",
+    " Last read error: ": " 마지막 오류: ",
     "Import": "가져오기",
     "Import from Epic Games": "Epic Games에서 가져오기",
     "Cancel": "취소",
@@ -498,12 +509,12 @@ const translations={
     "Deselect all": "모두 선택 해제",
     "Select all": "모두 선택",
     "Selected: ": "선택됨: ",
-    "ID only": "ID만 표시",
+    "ID only": "ID만 있음",
     "Checking locker…": "보관함 확인 중…",
     "Locker changed. Reload and try again.": "보관함이 변경되었습니다. 새로고침한 후 다시 시도해 주세요.",
     "Connecting to Epic Games…": "Epic Games에 연결 중…",
     "Comparing items with Fortnite.GG…": "Fortnite.GG와 아이템 비교 중…",
-    " Unmatched IDs skipped: ": " 건너뛴 미인식 ID 수: ",
+    " Unmatched IDs skipped: ": " 건너뛴 알 수 없는 ID 수: ",
     "No new items found.": "새 아이템을 찾지 못했습니다.",
     "Loading item names and types…": "이름과 카테고리를 불러오는 중…",
     "New items: ": "새 아이템: ",
@@ -511,7 +522,7 @@ const translations={
     " · Fortnite.GG locker #": " · Fortnite.GG 보관함 #",
     "Select items to add.": "추가할 아이템을 선택해 주세요.",
     "Session expired. Start a new import.": "세션이 만료되었습니다. 새 가져오기를 시작해 주세요.",
-    "Checking the latest locker…": "최신 보관함 확인 중…",
+    "Checking the latest locker…": "보관함 다시 확인 중…",
     "Selected items are already in your locker.": "선택한 아이템이 이미 보관함에 있습니다.",
     "Preparing import link…": "가져오기 링크 준비 중…",
     "Importing": "가져오는 중",
@@ -540,21 +551,21 @@ const translations={
     "Locker items unavailable.": "Przedmioty z szafki są niedostępne.",
     "Incomplete locker. Clear filters and reload.": "Niekompletna szafka. Usuń filtry i odśwież stronę.",
     "Incomplete catalog.": "Niekompletny katalog.",
-    "No cosmetics could be mapped. Try again after the catalog updates.": "Nie udało się dopasować żadnych przedmiotów kosmetycznych. Spróbuj ponownie po aktualizacji katalogu.",
+    "No cosmetics could be mapped. Try again after the catalog updates.": "Nie rozpoznano żadnych przedmiotów kosmetycznych. Spróbuj ponownie po aktualizacji katalogu.",
     "Incomplete locker data.": "Niekompletne dane szafki.",
     "Invalid item list.": "Nieprawidłowa lista przedmiotów.",
     "Invalid Epic profile creation date.": "Nieprawidłowa data utworzenia profilu Epic.",
     "Import link too long.": "Link importu jest zbyt długi.",
     "Incomplete profile.": "Niekompletny profil.",
     "Epic profile does not match the signed-in account.": "Profil Epic nie należy do zalogowanego konta.",
-    "Reading locker… ": "Odczytywanie szafki… ",
-    "Invalid or duplicate IDs. ": "Nieprawidłowe lub powtórzone identyfikatory. ",
+    "Reading locker… ": "Wczytywanie szafki… ",
+    "Invalid or duplicate IDs. ": "Nieprawidłowe lub powtórzone ID. ",
     "Incomplete locker. ": "Niekompletna szafka. ",
-    "Items read: ": "Odczytane przedmioty: ",
+    "Items read: ": "Wczytane przedmioty: ",
     "Jam Track": "Utwór jamowy",
     "Banner": "Sztandar",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Import nie został potwierdzony. Ramka iframe może być zablokowana. Odśwież szafkę przed ponowną próbą.",
-    " Last read error: ": " Ostatni błąd odczytu: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Import nie został potwierdzony. Przeglądarka mogła go zablokować. Odśwież szafkę przed ponowną próbą.",
+    " Last read error: ": " Ostatni błąd: ",
     "Import": "Importuj",
     "Import from Epic Games": "Importuj z Epic Games",
     "Cancel": "Anuluj",
@@ -562,12 +573,12 @@ const translations={
     "Deselect all": "Odznacz wszystko",
     "Select all": "Zaznacz wszystko",
     "Selected: ": "Wybrano: ",
-    "ID only": "tylko ID",
+    "ID only": "Tylko ID",
     "Checking locker…": "Sprawdzanie szafki…",
     "Locker changed. Reload and try again.": "Szafka się zmieniła. Odśwież stronę i spróbuj ponownie.",
     "Connecting to Epic Games…": "Łączenie z Epic Games…",
     "Comparing items with Fortnite.GG…": "Porównywanie przedmiotów z Fortnite.GG…",
-    " Unmatched IDs skipped: ": " Pominięte nierozpoznane identyfikatory: ",
+    " Unmatched IDs skipped: ": " Pominięte nierozpoznane ID: ",
     "No new items found.": "Nie znaleziono nowych przedmiotów.",
     "Loading item names and types…": "Wczytywanie nazw i kategorii…",
     "New items: ": "Nowe przedmioty: ",
@@ -575,10 +586,10 @@ const translations={
     " · Fortnite.GG locker #": " · Szafka Fortnite.GG nr ",
     "Select items to add.": "Wybierz przedmioty do dodania.",
     "Session expired. Start a new import.": "Sesja wygasła. Rozpocznij nowy import.",
-    "Checking the latest locker…": "Sprawdzanie aktualnej szafki…",
+    "Checking the latest locker…": "Ponowne sprawdzanie szafki…",
     "Selected items are already in your locker.": "Wybrane przedmioty są już w twojej szafce.",
     "Preparing import link…": "Przygotowywanie linku importu…",
-    "Importing": "Importowanie",
+    "Importing": "Trwa import",
     "Waiting for Fortnite.GG to confirm…": "Oczekiwanie na potwierdzenie z Fortnite.GG…",
     "Locker updated": "Szafka zaktualizowana",
     "Items added: ": "Dodane przedmioty: ",
@@ -611,14 +622,14 @@ const translations={
     "Import link too long.": "Link de importação muito longo.",
     "Incomplete profile.": "Perfil incompleto.",
     "Epic profile does not match the signed-in account.": "O perfil Epic não corresponde à conta conectada.",
-    "Reading locker… ": "Lendo o vestiário… ",
+    "Reading locker… ": "Carregando o vestiário… ",
     "Invalid or duplicate IDs. ": "IDs inválidos ou duplicados. ",
     "Incomplete locker. ": "Vestiário incompleto. ",
-    "Items read: ": "Itens lidos: ",
+    "Items read: ": "Itens carregados: ",
     "Jam Track": "Música de Jam",
     "Banner": "Estandarte",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Importação não confirmada. O iframe pode estar bloqueado. Recarregue o vestiário antes de tentar novamente.",
-    " Last read error: ": " Último erro de leitura: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Importação não confirmada. O navegador pode ter bloqueado. Recarregue o vestiário antes de tentar novamente.",
+    " Last read error: ": " Último erro: ",
     "Import": "Importar",
     "Import from Epic Games": "Importar da Epic Games",
     "Cancel": "Cancelar",
@@ -626,7 +637,7 @@ const translations={
     "Deselect all": "Desmarcar tudo",
     "Select all": "Selecionar tudo",
     "Selected: ": "Selecionados: ",
-    "ID only": "somente ID",
+    "ID only": "Somente ID",
     "Checking locker…": "Verificando o vestiário…",
     "Locker changed. Reload and try again.": "O vestiário mudou. Recarregue a página e tente novamente.",
     "Connecting to Epic Games…": "Conectando à Epic Games…",
@@ -639,7 +650,7 @@ const translations={
     " · Fortnite.GG locker #": " · Vestiário Fortnite.GG #",
     "Select items to add.": "Selecione os itens para adicionar.",
     "Session expired. Start a new import.": "A sessão expirou. Inicie uma nova importação.",
-    "Checking the latest locker…": "Verificando o vestiário atualizado…",
+    "Checking the latest locker…": "Verificando o vestiário novamente…",
     "Selected items are already in your locker.": "Os itens selecionados já estão no seu vestiário.",
     "Preparing import link…": "Preparando o link de importação…",
     "Importing": "Importando",
@@ -654,13 +665,13 @@ const translations={
     "Close": "Fechar"
   },
   "ru": {
-    "Invalid locker link.": "Недействительная ссылка на шкафчик.",
+    "Invalid locker link.": "Неверная ссылка на шкафчик.",
     "Open your own locker.": "Откройте свой шкафчик.",
     "Open your own locker using its Fortnite.GG link.": "Откройте свой шкафчик по его ссылке на Fortnite.GG.",
     "Canceled": "Отменено",
     "Could not connect to ": "Не удалось подключиться к ",
     "Request timed out: ": "Истекло время ожидания запроса к ",
-    "Invalid Epic Games link": "Недействительная ссылка Epic Games",
+    "Invalid Epic Games link": "Неверная ссылка Epic Games",
     "Waiting for Epic Games to confirm sign-in…": "Ожидание подтверждения входа от Epic Games…",
     "Checking Epic Games sign-in…": "Проверка входа в Epic Games…",
     "Invalid session": "Недействительный сеанс",
@@ -668,21 +679,21 @@ const translations={
     "Locker items unavailable.": "Предметы шкафчика недоступны.",
     "Incomplete locker. Clear filters and reload.": "Шкафчик загружен не полностью. Сбросьте фильтры и обновите страницу.",
     "Incomplete catalog.": "Неполный каталог.",
-    "No cosmetics could be mapped. Try again after the catalog updates.": "Не удалось сопоставить косметические предметы. Попробуйте снова после обновления каталога.",
+    "No cosmetics could be mapped. Try again after the catalog updates.": "Не удалось распознать косметические предметы. Попробуйте снова после обновления каталога.",
     "Incomplete locker data.": "Неполные данные шкафчика.",
-    "Invalid item list.": "Недействительный список предметов.",
-    "Invalid Epic profile creation date.": "Недействительная дата создания профиля Epic.",
+    "Invalid item list.": "Неверный список предметов.",
+    "Invalid Epic profile creation date.": "Неверная дата создания профиля Epic.",
     "Import link too long.": "Ссылка для импорта слишком длинная.",
     "Incomplete profile.": "Неполный профиль.",
     "Epic profile does not match the signed-in account.": "Профиль Epic не соответствует учётной записи, в которую выполнен вход.",
-    "Reading locker… ": "Чтение шкафчика… ",
-    "Invalid or duplicate IDs. ": "Недействительные или повторяющиеся ID. ",
+    "Reading locker… ": "Загрузка шкафчика… ",
+    "Invalid or duplicate IDs. ": "Неверные или повторяющиеся ID. ",
     "Incomplete locker. ": "Неполный шкафчик. ",
-    "Items read: ": "Прочитано предметов: ",
+    "Items read: ": "Загружено предметов: ",
     "Jam Track": "Джем-композиция",
     "Banner": "Эмблема",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "Импорт не подтверждён. Возможно, iframe заблокирован. Обновите шкафчик перед повторной попыткой.",
-    " Last read error: ": " Последняя ошибка чтения: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "Импорт не подтверждён. Возможно, его заблокировал браузер. Обновите шкафчик перед повторной попыткой.",
+    " Last read error: ": " Последняя ошибка: ",
     "Import": "Импорт",
     "Import from Epic Games": "Импорт из Epic Games",
     "Cancel": "Отмена",
@@ -690,7 +701,7 @@ const translations={
     "Deselect all": "Снять выделение",
     "Select all": "Выбрать всё",
     "Selected: ": "Выбрано: ",
-    "ID only": "только ID",
+    "ID only": "Только ID",
     "Checking locker…": "Проверка шкафчика…",
     "Locker changed. Reload and try again.": "Шкафчик изменился. Обновите страницу и попробуйте снова.",
     "Connecting to Epic Games…": "Подключение к Epic Games…",
@@ -703,10 +714,10 @@ const translations={
     " · Fortnite.GG locker #": " · Шкафчик Fortnite.GG №",
     "Select items to add.": "Выберите предметы для добавления.",
     "Session expired. Start a new import.": "Сеанс истёк. Начните новый импорт.",
-    "Checking the latest locker…": "Проверка актуального шкафчика…",
+    "Checking the latest locker…": "Повторная проверка шкафчика…",
     "Selected items are already in your locker.": "Выбранные предметы уже есть в вашем шкафчике.",
     "Preparing import link…": "Подготовка ссылки для импорта…",
-    "Importing": "Импортирование",
+    "Importing": "Идёт импорт",
     "Waiting for Fortnite.GG to confirm…": "Ожидание подтверждения от Fortnite.GG…",
     "Locker updated": "Шкафчик обновлён",
     "Items added: ": "Добавлено предметов: ",
@@ -739,14 +750,14 @@ const translations={
     "Import link too long.": "İçe aktarma bağlantısı çok uzun.",
     "Incomplete profile.": "Eksik profil.",
     "Epic profile does not match the signed-in account.": "Epic profili, giriş yapılan hesapla eşleşmiyor.",
-    "Reading locker… ": "Dolap okunuyor… ",
-    "Invalid or duplicate IDs. ": "Geçersiz veya yinelenen kimlikler. ",
+    "Reading locker… ": "Dolap yükleniyor… ",
+    "Invalid or duplicate IDs. ": "Geçersiz veya yinelenen ID’ler. ",
     "Incomplete locker. ": "Eksik dolap. ",
-    "Items read: ": "Okunan eşyalar: ",
+    "Items read: ": "Yüklenen eşyalar: ",
     "Jam Track": "Jam Parçası",
     "Banner": "Sancak",
-    "Import not confirmed. The iframe may be blocked. Reload your locker before retrying.": "İçe aktarma doğrulanamadı. iframe engellenmiş olabilir. Tekrar denemeden önce dolabını yenile.",
-    " Last read error: ": " Son okuma hatası: ",
+    "Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.": "İçe aktarma doğrulanamadı. Tarayıcın engellemiş olabilir. Tekrar denemeden önce dolabını yenile.",
+    " Last read error: ": " Son hata: ",
     "Import": "İçe aktar",
     "Import from Epic Games": "Epic Games'ten içe aktar",
     "Cancel": "İptal",
@@ -754,12 +765,12 @@ const translations={
     "Deselect all": "Tüm seçimleri kaldır",
     "Select all": "Tümünü seç",
     "Selected: ": "Seçilen: ",
-    "ID only": "yalnızca kimlik",
+    "ID only": "Yalnızca ID",
     "Checking locker…": "Dolap kontrol ediliyor…",
     "Locker changed. Reload and try again.": "Dolap değişti. Sayfayı yenileyip tekrar dene.",
     "Connecting to Epic Games…": "Epic Games'e bağlanılıyor…",
     "Comparing items with Fortnite.GG…": "Eşyalar Fortnite.GG ile karşılaştırılıyor…",
-    " Unmatched IDs skipped: ": " Atlanan eşleşmeyen kimlikler: ",
+    " Unmatched IDs skipped: ": " Atlanan tanınmayan ID’ler: ",
     "No new items found.": "Yeni eşya bulunamadı.",
     "Loading item names and types…": "Adlar ve kategoriler yükleniyor…",
     "New items: ": "Yeni eşyalar: ",
@@ -767,7 +778,7 @@ const translations={
     " · Fortnite.GG locker #": " · Fortnite.GG dolabı #",
     "Select items to add.": "Eklenecek eşyaları seç.",
     "Session expired. Start a new import.": "Oturumun süresi doldu. Yeni bir içe aktarma başlat.",
-    "Checking the latest locker…": "Güncel dolap kontrol ediliyor…",
+    "Checking the latest locker…": "Dolap tekrar kontrol ediliyor…",
     "Selected items are already in your locker.": "Seçilen eşyalar zaten dolabında.",
     "Preparing import link…": "İçe aktarma bağlantısı hazırlanıyor…",
     "Importing": "İçe aktarılıyor",
@@ -784,21 +795,22 @@ const translations={
 };
 const tr=(en,it)=>(lang==='it'?it:translations[lang]?.[en])??en;
 // Sprite messages use the same bundled languages. No remote locale requests.
+// Terms follow the names Epic uses in game: Sprites are "spiritelli", "Geister"…
 const spriteMessageKeys=['title','own','invalid','policy','conflict','failure','success','level','mastery','stamps','unknown','reading','none','saving','capped'];
 const spriteMessages={
  en:['Sprite Sync','Open your own Sprite collection.','Incomplete or ambiguous Sprite data.','No Sprites are removed. Values that go down start unselected.','Collection changed. Review a new preview.','Import not confirmed. Check your collection before retrying.','Sprites updated: ','Epic level','Permanent mastery','Stamps','Unknown: preserved','Reading Sprites…','No Sprite changes.','Updating Sprites… ','Level 5 without mastery is represented as level 4 on Fortnite.GG.'],
- it:['Sincronizza Sprite','Apri la tua collezione di Sprite.','Dati Sprite incompleti o ambigui.','Nessuno Sprite viene rimosso. I valori che scendono non sono selezionati.','La collezione è cambiata. Controlla una nuova anteprima.','Importazione non confermata. Controlla la collezione prima di riprovare.','Sprite aggiornati: ','Livello Epic','Maestria permanente','Timbri','Sconosciuti: conservati','Lettura degli Sprite…','Nessuna modifica agli Sprite.','Aggiornamento degli Sprite… ','Il livello 5 senza maestria viene rappresentato come livello 4 su Fortnite.GG.'],
- ar:['مزامنة السبرايت','افتح مجموعة السبرايت الخاصة بك.','بيانات السبرايت غير مكتملة أو ملتبسة.','لا تُحذف أي سبرايت. القيم التي تنخفض غير محددة مسبقًا.','تغيّرت المجموعة. راجع معاينة جديدة.','لم يتم تأكيد الاستيراد. تحقق من مجموعتك قبل المحاولة مجددًا.','السبرايت المحدّثة: ','مستوى Epic','الإتقان الدائم','الأختام','غير معروفة: محفوظة','جارٍ قراءة السبرايت…','لا تغييرات على السبرايت.','جارٍ تحديث السبرايت… ','يُمثّل المستوى 5 دون إتقان بالمستوى 4 على Fortnite.GG.'],
- de:['Sprites synchronisieren','Öffne deine eigene Sprite-Sammlung.','Unvollständige oder mehrdeutige Sprite-Daten.','Keine Sprites werden entfernt. Sinkende Werte sind nicht ausgewählt.','Sammlung geändert. Prüfe eine neue Vorschau.','Import nicht bestätigt. Prüfe deine Sammlung vor einem neuen Versuch.','Aktualisierte Sprites: ','Epic-Level','Dauerhafte Meisterschaft','Stempel','Unbekannt: beibehalten','Sprites werden gelesen…','Keine Sprite-Änderungen.','Sprites werden aktualisiert… ','Level 5 ohne Meisterschaft wird auf Fortnite.GG als Level 4 dargestellt.'],
- es:['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','No se elimina ningún sprite. Los valores que bajan no están seleccionados.','La colección ha cambiado. Revisa una nueva vista previa.','Importación no confirmada. Comprueba tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
- 'es-419':['Sincronizar sprites','Abre tu propia colección de sprites.','Datos de sprites incompletos o ambiguos.','No se elimina ningún sprite. Los valores que bajan no están seleccionados.','La colección cambió. Revisa una nueva vista previa.','Importación no confirmada. Revisa tu colección antes de reintentar.','Sprites actualizados: ','Nivel de Epic','Maestría permanente','Sellos','Desconocidos: conservados','Leyendo sprites…','No hay cambios en los sprites.','Actualizando sprites… ','El nivel 5 sin maestría se representa como nivel 4 en Fortnite.GG.'],
- fr:['Synchroniser les sprites','Ouvre ta propre collection de sprites.','Données de sprites incomplètes ou ambiguës.','Aucun sprite ne sera supprimé. Les valeurs en baisse ne sont pas sélectionnées.','La collection a changé. Vérifie un nouvel aperçu.','Importation non confirmée. Vérifie ta collection avant de réessayer.','Sprites mis à jour : ','Niveau Epic','Maîtrise permanente','Tampons','Inconnus : conservés','Lecture des sprites…','Aucune modification des sprites.','Mise à jour des sprites… ','Le niveau 5 sans maîtrise est représenté par le niveau 4 sur Fortnite.GG.'],
- ja:['スプライトを同期','自分のスプライトコレクションを開いてください。','スプライトデータが不完全または不明確です。','スプライトは削除されません。値が下がる変更は選択されていません。','コレクションが変更されました。新しいプレビューを確認してください。','インポートを確認できませんでした。再試行前にコレクションを確認してください。','更新したスプライト: ','Epicのレベル','永続的なマスター状態','スタンプ','不明: 保持','スプライトを読み込み中…','スプライトの変更はありません。','スプライトを更新中… ','マスター未達成のレベル5はFortnite.GGでレベル4として表示します。'],
- ko:['스프라이트 동기화','자신의 스프라이트 컬렉션을 여세요.','스프라이트 데이터가 불완전하거나 모호합니다.','스프라이트를 삭제하지 않습니다. 값이 내려가는 항목은 선택되어 있지 않습니다.','컬렉션이 변경되었습니다. 새 미리보기를 확인하세요.','가져오기를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인하세요.','업데이트한 스프라이트: ','Epic 레벨','영구 마스터 상태','스탬프','알 수 없음: 유지','스프라이트 읽는 중…','스프라이트 변경 사항이 없습니다.','스프라이트 업데이트 중… ','마스터하지 않은 레벨 5는 Fortnite.GG에서 레벨 4로 표시됩니다.'],
- pl:['Synchronizuj duszki','Otwórz własną kolekcję duszków.','Niepełne lub niejednoznaczne dane duszków.','Żadne duszki nie są usuwane. Malejące wartości nie są zaznaczone.','Kolekcja się zmieniła. Sprawdź nowy podgląd.','Import niepotwierdzony. Sprawdź kolekcję przed ponowną próbą.','Zaktualizowane duszki: ','Poziom Epic','Trwałe mistrzostwo','Pieczątki','Nieznane: zachowane','Odczytywanie duszków…','Brak zmian duszków.','Aktualizowanie duszków… ','Poziom 5 bez mistrzostwa jest przedstawiany jako poziom 4 w Fortnite.GG.'],
- 'pt-BR':['Sincronizar Sprites','Abra sua própria coleção de Sprites.','Dados de Sprites incompletos ou ambíguos.','Nenhum Sprite é removido. Valores que diminuem não vêm selecionados.','A coleção mudou. Confira uma nova prévia.','Importação não confirmada. Confira sua coleção antes de tentar novamente.','Sprites atualizados: ','Nível da Epic','Maestria permanente','Selos','Desconhecidos: preservados','Lendo Sprites…','Nenhuma alteração nos Sprites.','Atualizando Sprites… ','O nível 5 sem maestria é representado como nível 4 no Fortnite.GG.'],
- ru:['Синхронизация спрайтов','Откройте свою коллекцию спрайтов.','Неполные или неоднозначные данные спрайтов.','Спрайты не удаляются. Понижающиеся значения не выбраны.','Коллекция изменилась. Проверьте новый предпросмотр.','Импорт не подтверждён. Проверьте коллекцию перед повторной попыткой.','Обновлено спрайтов: ','Уровень Epic','Постоянное мастерство','Штампы','Неизвестны: сохранены','Чтение спрайтов…','Нет изменений спрайтов.','Обновление спрайтов… ','Уровень 5 без мастерства отображается как уровень 4 на Fortnite.GG.'],
- tr:['Sprite eşitle','Kendi Sprite koleksiyonunu aç.','Eksik veya belirsiz Sprite verileri.','Hiçbir Sprite kaldırılmaz. Düşen değerler seçili değildir.','Koleksiyon değişti. Yeni önizlemeyi incele.','İçe aktarma doğrulanamadı. Yeniden denemeden önce koleksiyonunu kontrol et.','Güncellenen Sprite: ','Epic seviyesi','Kalıcı ustalık','Damgalar','Bilinmiyor: korundu','Sprite verileri okunuyor…','Sprite değişikliği yok.','Sprite verileri güncelleniyor… ','Ustalık olmadan 5. seviye Fortnite.GG üzerinde 4. seviye olarak gösterilir.']
+ it:['Sincronizza spiritelli','Apri la tua collezione di spiritelli.','Dati degli spiritelli incompleti o ambigui.','Nessuno spiritello viene rimosso. Le modifiche che abbassano un valore non sono preselezionate.','La collezione è cambiata. Controlla la nuova anteprima.','Importazione non confermata. Controlla la collezione prima di riprovare.','Spiritelli aggiornati: ','Livello su Epic','Maestria permanente','Timbri','Sconosciuti: lasciati invariati','Caricamento degli spiritelli…','Nessuna modifica agli spiritelli.','Aggiornamento degli spiritelli… ','Uno spiritello di livello 5 senza maestria risulta di livello 4 su Fortnite.GG.'],
+ ar:['مزامنة الأرواح','افتح مجموعة الأرواح الخاصة بك.','بيانات الأرواح غير مكتملة أو غير واضحة.','لن تُحذف أي روح. التغييرات التي تخفّض القيم غير محددة مسبقًا.','تغيّرت المجموعة. راجع المعاينة الجديدة.','لم يتم تأكيد الاستيراد. تحقق من مجموعتك قبل المحاولة مجددًا.','الأرواح المحدّثة: ','المستوى على Epic','الإتقان الدائم','الأختام','غير معروفة: بقيت دون تغيير','جارٍ تحميل الأرواح…','لا تغييرات على الأرواح.','جارٍ تحديث الأرواح… ','الروح من المستوى 5 دون إتقان تظهر بالمستوى 4 على Fortnite.GG.'],
+ de:['Geister synchronisieren','Öffne deine eigene Geister-Sammlung.','Unvollständige oder uneindeutige Geister-Daten.','Es werden keine Geister entfernt. Änderungen, die Werte senken, sind nicht vorausgewählt.','Sammlung geändert. Prüfe die neue Vorschau.','Import nicht bestätigt. Prüfe deine Sammlung, bevor du es erneut versuchst.','Aktualisierte Geister: ','Level bei Epic','Dauerhafte Beherrschung','Stempel','Unbekannt: unverändert','Geister werden geladen…','Keine Änderungen bei den Geistern.','Geister werden aktualisiert… ','Ein nicht gemeisterter Geist auf Level 5 wird auf Fortnite.GG als Level 4 angezeigt.'],
+ es:['Sincronizar espíritus','Abre tu propia colección de espíritus.','Datos de espíritus incompletos o ambiguos.','No se elimina ningún espíritu. Los cambios que bajan un valor no vienen seleccionados.','La colección ha cambiado. Revisa la nueva vista previa.','Importación sin confirmar. Comprueba tu colección antes de volver a intentarlo.','Espíritus actualizados: ','Nivel en Epic','Maestría permanente','Sellos','Desconocidos: sin cambios','Cargando espíritus…','No hay cambios en los espíritus.','Actualizando espíritus… ','Un espíritu de nivel 5 sin maestría aparece como nivel 4 en Fortnite.GG.'],
+ 'es-419':['Sincronizar espíritus','Abre tu propia colección de espíritus.','Datos de espíritus incompletos o ambiguos.','No se elimina ningún espíritu. Los cambios que bajan un valor no vienen seleccionados.','La colección cambió. Revisa la nueva vista previa.','Importación sin confirmar. Revisa tu colección antes de volver a intentarlo.','Espíritus actualizados: ','Nivel en Epic','Maestría permanente','Sellos','Desconocidos: sin cambios','Cargando espíritus…','No hay cambios en los espíritus.','Actualizando espíritus… ','Un espíritu de nivel 5 sin maestría aparece como nivel 4 en Fortnite.GG.'],
+ fr:['Synchroniser les esprits','Ouvrez votre propre collection d’esprits.','Données des esprits incomplètes ou ambiguës.','Aucun esprit ne sera supprimé. Les changements à la baisse ne sont pas présélectionnés.','La collection a changé. Vérifiez le nouvel aperçu.','Importation non confirmée. Vérifiez votre collection avant de réessayer.','Esprits mis à jour : ','Niveau sur Epic','Maîtrise permanente','Tampons','Inconnus : inchangés','Chargement des esprits…','Aucun changement pour les esprits.','Mise à jour des esprits… ','Un esprit de niveau 5 non maîtrisé apparaît au niveau 4 sur Fortnite.GG.'],
+ ja:['精霊を同期','自分の精霊コレクションを開いてください。','精霊のデータが不完全、または判別できません。','精霊は削除されません。値が下がる変更は最初は選択されていません。','コレクションが変更されました。新しいプレビューを確認してください。','インポートを確認できませんでした。再試行する前にコレクションを確認してください。','更新した精霊: ','Epicでのレベル','マスタリー（永続）','スタンプ','不明: 変更なし','精霊を読み込んでいます…','精霊の変更はありません。','精霊を更新しています… ','マスターしていないレベル5の精霊は、Fortnite.GGではレベル4と表示されます。'],
+ ko:['정령 동기화','자신의 정령 컬렉션을 열어 주세요.','정령 데이터가 불완전하거나 명확하지 않습니다.','정령은 삭제되지 않습니다. 값이 내려가는 변경 사항은 기본으로 선택되지 않습니다.','컬렉션이 변경되었습니다. 새 미리보기를 확인해 주세요.','가져오기를 확인하지 못했습니다. 다시 시도하기 전에 컬렉션을 확인해 주세요.','업데이트한 정령: ','Epic 레벨','영구 마스터','스탬프','알 수 없음: 변경 안 함','정령 불러오는 중…','정령 변경 사항이 없습니다.','정령 업데이트 중… ','마스터하지 않은 레벨 5 정령은 Fortnite.GG에서 레벨 4로 표시됩니다.'],
+ pl:['Synchronizuj duszki','Otwórz własną kolekcję duszków.','Niepełne lub niejednoznaczne dane duszków.','Żadne duszki nie zostaną usunięte. Zmiany obniżające wartości nie są domyślnie zaznaczone.','Kolekcja się zmieniła. Sprawdź nowy podgląd.','Import nie został potwierdzony. Sprawdź kolekcję przed ponowną próbą.','Zaktualizowane duszki: ','Poziom w Epic','Trwałe okiełznanie','Pieczątki','Nieznane: bez zmian','Wczytywanie duszków…','Brak zmian w duszkach.','Aktualizowanie duszków… ','Nieokiełznany duszek na poziomie 5 ma na Fortnite.GG poziom 4.'],
+ 'pt-BR':['Sincronizar Elementais','Abra sua própria coleção de Elementais.','Dados dos Elementais incompletos ou ambíguos.','Nenhum Elemental será removido. Mudanças que reduzem um valor não vêm selecionadas.','A coleção mudou. Confira a nova prévia.','Importação não confirmada. Confira sua coleção antes de tentar novamente.','Elementais atualizados: ','Nível na Epic','Dominação permanente','Selos','Desconhecidos: sem alteração','Carregando Elementais…','Nenhuma mudança nos Elementais.','Atualizando Elementais… ','Um Elemental de nível 5 não dominado aparece como nível 4 no Fortnite.GG.'],
+ ru:['Синхронизация духов','Откройте свою коллекцию духов.','Неполные или неоднозначные данные о духах.','Духи не удаляются. Изменения, которые понижают значения, изначально не выбраны.','Коллекция изменилась. Проверьте новый предпросмотр.','Импорт не подтверждён. Проверьте коллекцию перед повторной попыткой.','Обновлено духов: ','Уровень в Epic','Постоянное мастерство','Штампы','Неизвестно: без изменений','Загрузка духов…','Изменений среди духов нет.','Обновление духов… ','Неосвоенный дух 5-го уровня отображается на Fortnite.GG с уровнем 4.'],
+ tr:['Büyücükleri eşitle','Kendi büyücük koleksiyonunu aç.','Büyücük verileri eksik veya belirsiz.','Hiçbir büyücük kaldırılmaz. Değer düşüren değişiklikler başlangıçta seçili değildir.','Koleksiyon değişti. Yeni önizlemeyi kontrol et.','İçe aktarma doğrulanamadı. Tekrar denemeden önce koleksiyonunu kontrol et.','Güncellenen büyücükler: ','Epic’teki seviye','Kalıcı ustalık','Damgalar','Bilinmiyor: değiştirilmedi','Büyücükler yükleniyor…','Büyücüklerde değişiklik yok.','Büyücükler güncelleniyor… ','Ustalaşılmamış 5. seviye büyücük, Fortnite.GG’de 4. seviye görünür.']
 };
 const st=key=>(spriteMessages[lang]||spriteMessages.en)[spriteMessageKeys.indexOf(key)];
 const siteBase='https://fortnite.gg';
@@ -813,14 +825,14 @@ const epicBase = 'https://account-public-service-prod.ol.epicgames.com';
 const fnBase = 'https://fortnite-public-service-prod11.ol.epicgames.com';
 
 function lockerURL(id){
-  if(!/^[1-9]\d*$/.test(String(id)))throw Error(tr('Invalid locker link.','Link del locker non valido.'));
+  if(!/^[1-9]\d*$/.test(String(id)))throw Error(tr('Invalid locker link.','Link dell’armadietto non valido.'));
   return siteBase+'/locker?id='+id;
 }
 function readLockerId(doc=document){
-  if(!doc.querySelector('#change-privacy'))throw Error(tr('Open your own locker.','Apri il tuo locker.'));
+  if(!doc.querySelector('#change-privacy'))throw Error(tr('Open your own locker.','Apri il tuo armadietto.'));
   const current=new URL(location.href),ids=current.searchParams.getAll('id');
   if(ids.length){
-    if(ids.length!==1)throw Error(tr('Invalid locker link.','Link del locker non valido.'));
+    if(ids.length!==1)throw Error(tr('Invalid locker link.','Link dell’armadietto non valido.'));
     lockerURL(ids[0]);
     return ids[0];
   }
@@ -834,7 +846,7 @@ function readLockerId(doc=document){
       }
     }catch{}
   }
-  if(linked.size!==1)throw Error(tr('Open your own locker using its Fortnite.GG link.','Apri il tuo locker dal suo link su Fortnite.GG.'));
+  if(linked.size!==1)throw Error(tr('Open your own locker using its Fortnite.GG link.','Apri il tuo armadietto dal suo link su Fortnite.GG.'));
   return [...linked][0];
 }
 function validDay(day){
@@ -843,7 +855,7 @@ function validDay(day){
   return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===day;
 }
 function canceled(){
-  return Object.assign(new Error(tr('Canceled','Interrotto')),{name:'AbortError'});
+  return Object.assign(new Error(tr('Canceled','Annullato')),{name:'AbortError'});
 }
 function assertRunning(signal){
   if(signal.aborted||!active)throw canceled();
@@ -945,8 +957,8 @@ async function login(signal,sprites=false) {
   const device=await request(oauth+'deviceAuthorization','Bearer '+client.access_token,'prompt=login',signal);
   assertRunning(signal);
   const link=new URL(device.verification_uri_complete);
-  if(link.protocol!=='https:' || !/(^|\.)epicgames\.com$/i.test(link.hostname)) throw Error(tr('Invalid Epic Games link','Link Epic non valido'));
-  status.textContent=tr('Waiting for Epic Games to confirm sign-in…','In attesa della conferma di Epic Games…');
+  if(link.protocol!=='https:' || !/(^|\.)epicgames\.com$/i.test(link.hostname)) throw Error(tr('Invalid Epic Games link','Link di Epic Games non valido'));
+  status.textContent=tr('Waiting for Epic Games to confirm sign-in…','In attesa che Epic Games confermi l’accesso…');
   const onReturn=()=>{
     if(active && !document.hidden)
       status.textContent=tr('Checking Epic Games sign-in…','Verifica dell’accesso a Epic Games…');
@@ -1012,12 +1024,12 @@ function locker(doc=document){
     }
   }
   if(!fromScript)raw=cards;
-  if(!Array.isArray(raw)) throw Error(tr('Locker items unavailable.','Elenco LockerItems non disponibile.'));
+  if(!Array.isArray(raw)) throw Error(tr('Locker items unavailable.','Oggetti dell’armadietto non disponibili.'));
   const ids=Array.from(raw,Number);
   // An explicit empty LockerItems array is required to distinguish an empty
   // locker from a page that has not finished rendering its contents.
   if(!doc.querySelector('#change-privacy')||!counter||!valid(ids,true)||count!==ids.length||(!count&&!fromScript))
-    throw Error(tr('Incomplete locker. Clear filters and reload.','Armadio incompleto. Rimuovi i filtri e ricarica la pagina.'));
+    throw Error(tr('Incomplete locker. Clear filters and reload.','Armadietto incompleto. Rimuovi i filtri e ricarica la pagina.'));
   return ids;
 }
 function mapped(items,catalog){
@@ -1041,7 +1053,7 @@ function mapped(items,catalog){
 }
 // Validate complete item lists for both first imports and existing lockers.
 function compare(existing,incoming){
-  if(!valid(existing,true)||!valid([...incoming],true))throw Error(tr('Incomplete locker data.','Lettura parziale.'));
+  if(!valid(existing,true)||!valid([...incoming],true))throw Error(tr('Incomplete locker data.','Dati dell’armadietto incompleti.'));
   const before=new Set(existing);
   return [...incoming].filter(id=>!before.has(id)).sort((a,b)=>a-b);
 }
@@ -1092,7 +1104,7 @@ function deflateLocker(raw){
   return output;
 }
 function importLink(ids,createdDay,lockerId){
-  if(!valid(ids)) throw Error(tr('Invalid item list.','Elenco non valido.'));
+  if(!valid(ids)) throw Error(tr('Invalid item list.','Elenco degli oggetti non valido.'));
   if(!validDay(createdDay))throw Error(tr('Invalid Epic profile creation date.','Data di creazione del profilo Epic non valida.'));
   const home=lockerURL(lockerId);
   const raw=createdDay+','+ids.map((n,i)=>n-(ids[i-1]||0)).join(',');
@@ -1100,7 +1112,7 @@ function importLink(ids,createdDay,lockerId){
   let binary='';
   for(let i=0;i<bytes.length;i+=4096)binary+=String.fromCharCode(...bytes.slice(i,i+4096));
   const encoded=btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  if(encoded.length>config.maxEncodedLength) throw Error(tr('Import link too long.','Link troppo lungo.'));
+  if(encoded.length>config.maxEncodedLength) throw Error(tr('Import link too long.','Link di importazione troppo lungo.'));
   return home+'&import='+encoded;
 }
 async function collect(session,signal){
@@ -1164,14 +1176,14 @@ async function renderedLocker(lockerId,signal){
       }
       if(nodes.length>progress){
         progress=nodes.length;last=Date.now();
-        status.textContent=tr('Reading locker… ','Lettura locker… ')+progress+' / '+(total||'?');
+        status.textContent=tr('Reading locker… ','Caricamento armadietto… ')+progress+' / '+(total||'?');
       }
       frame.contentWindow.scrollTo(0,doc.documentElement.scrollHeight);
     }
     const reason=expected && progress===expected
       ? tr('Invalid or duplicate IDs. ','ID non validi o duplicati. ')
-      : tr('Incomplete locker. ','Locker incompleto. ');
-    throw Error(reason+tr('Items read: ','Oggetti letti: ')+progress+' / '+(expected||'?'));
+      : tr('Incomplete locker. ','Armadietto incompleto. ');
+    throw Error(reason+tr('Items read: ','Oggetti caricati: ')+progress+' / '+(expected||'?'));
   }finally{frame.remove()}
 }
 async function descriptions(ids,details,signal){
@@ -1189,7 +1201,7 @@ async function descriptions(ids,details,signal){
         // Banner names are generic ("Banner Icon"); devName tells them apart.
         const name=(path==='v1/banners'&&x.devName)||x.name||x.title;
         if(name){
-          metadata.set(k,{name,type:x.type?.displayValue||x.type?.value||({'v2/cosmetics/tracks':tr('Jam Track','Brano jam'),'v1/banners':tr('Banner','Stendardo')})[path]});
+          metadata.set(k,{name,type:x.type?.displayValue||x.type?.value||({'v2/cosmetics/tracks':tr('Jam Track','Traccia Jam'),'v1/banners':tr('Banner','Stendardo')})[path]});
           wanted.delete(k);
         }
       }
@@ -1219,8 +1231,8 @@ async function confirmImport(ids,lockerId,signal){
       lastError=error;
     }
   }
-  const message=tr('Import not confirmed. The iframe may be blocked. Reload your locker before retrying.','Importazione non confermata. L’iframe potrebbe essere bloccato. Ricarica il locker prima di riprovare.');
-  throw new Error(message+(lastError?tr(' Last read error: ',' Ultimo errore di lettura: ')+lastError.message:''));
+  const message=tr('Import not confirmed. Your browser may have blocked it. Reload your locker before retrying.','Importazione non confermata. Il browser potrebbe averla bloccata. Ricarica l’armadietto prima di riprovare.');
+  throw new Error(message+(lastError?tr(' Last read error: ',' Ultimo errore: ')+lastError.message:''));
 }
 
 // Epic's module IDs are public service identifiers, not installer account data.
@@ -1358,23 +1370,23 @@ async function collectSprites(session,snapshot,signal){
 }
 function stampLabel(value){
   return value===undefined?st('unknown'):value===0?'—':[
-    value&1?'First Edition':'',value&2?'Victory Royale':''
+    value&1?sp(13):'',value&2?sp(14):''
   ].filter(Boolean).join(' + ');
 }
 const spritePreviewLabels={
- en:['New','Improved','Going down','Level','Mastered','Added to your collection','Level goes up','Becomes mastered','New stamp','Level goes down','Not mastered on Epic','Stamp removed',' Skipped, incomplete Epic data: '],
- it:['Nuovi','Migliorati','In calo','Livello','Masterizzato','Si aggiunge alla collezione','Il livello sale','Diventa masterizzato','Nuovo timbro','Il livello scende','Non masterizzato su Epic','Timbro rimosso',' Saltati, dati Epic incompleti: '],
- ar:['جديد','تحسّن','انخفاض','المستوى','متقن','يُضاف إلى مجموعتك','يرتفع المستوى','يصبح متقنًا','ختم جديد','ينخفض المستوى','غير متقن على Epic','يُزال الختم',' تم التخطي لنقص بيانات Epic: '],
- de:['Neu','Verbessert','Sinkend','Level','Gemeistert','Wird deiner Sammlung hinzugefügt','Level steigt','Wird gemeistert','Neuer Stempel','Level sinkt','Bei Epic nicht gemeistert','Stempel entfernt',' Übersprungen, unvollständige Epic-Daten: '],
- es:['Nuevos','Mejorados','A la baja','Nivel','Dominado','Se añade a tu colección','Sube de nivel','Pasa a dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: '],
- 'es-419':['Nuevos','Mejorados','A la baja','Nivel','Dominado','Se agrega a tu colección','Sube de nivel','Pasa a dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: '],
- fr:['Nouveaux','Améliorés','En baisse','Niveau','Maîtrisé','Ajouté à ta collection','Le niveau augmente','Devient maîtrisé','Nouveau tampon','Le niveau baisse','Non maîtrisé sur Epic','Tampon retiré',' Ignorés, données Epic incomplètes : '],
- ja:['新規','アップ','ダウン','レベル','マスター済み','コレクションに追加','レベルが上がります','マスター済みになります','新しいスタンプ','レベルが下がります','Epicでは未マスター','スタンプを削除',' Epicのデータ不足でスキップ: '],
- ko:['신규','향상','하락','레벨','마스터함','컬렉션에 추가','레벨 상승','마스터 상태로 변경','새 스탬프','레벨 하락','Epic에서 마스터하지 않음','스탬프 제거',' Epic 데이터가 불완전하여 건너뜀: '],
- pl:['Nowe','Ulepszone','Spadek','Poziom','Mistrzostwo','Dodanie do kolekcji','Poziom rośnie','Zyskuje mistrzostwo','Nowa pieczątka','Poziom spada','Bez mistrzostwa w Epic','Pieczątka usunięta',' Pominięto, niepełne dane Epic: '],
- 'pt-BR':['Novos','Melhorados','Em queda','Nível','Dominado','Adicionado à sua coleção','O nível sobe','Passa a dominado','Novo selo','O nível desce','Não dominado na Epic','Selo removido',' Ignorados, dados da Epic incompletos: '],
- ru:['Новые','Улучшены','Понижение','Уровень','Освоен','Добавляется в коллекцию','Уровень повышается','Становится освоенным','Новый штамп','Уровень понижается','Не освоен в Epic','Штамп удаляется',' Пропущено, неполные данные Epic: '],
- tr:['Yeni','Gelişen','Düşen','Seviye','Ustalaşıldı','Koleksiyonuna eklenir','Seviye yükselir','Ustalaşılmış olur','Yeni damga','Seviye düşer','Epic üzerinde ustalaşılmadı','Damga kaldırılır',' Atlandı, eksik Epic verisi: ']
+ en:['New','Improved','Going down','Level','Mastered','Added to your collection','Level goes up','Becomes mastered','New stamp','Level goes down','Not mastered on Epic','Stamp removed',' Skipped, incomplete Epic data: ','First Edition','Victory Royale'],
+ it:['Nuovi','Migliorati','Peggiorati','Livello','Maestria','Si aggiunge alla collezione','Sale di livello','Ottiene la maestria','Nuovo timbro','Scende di livello','Senza maestria su Epic','Timbro rimosso',' Saltati, dati Epic incompleti: ','Prima edizione','Vittoria reale'],
+ ar:['جديدة','تحسّنت','تراجعت','المستوى','متقنة','تُضاف إلى مجموعتك','يرتفع المستوى','تصبح متقنة','ختم جديد','ينخفض المستوى','غير متقنة على Epic','يُزال الختم',' تم التخطي لنقص بيانات Epic: ','الإصدار الأول','انتصار ملكي'],
+ de:['Neu','Verbessert','Verschlechtert','Level','Gemeistert','Kommt in deine Sammlung','Level steigt','Wird gemeistert','Neuer Stempel','Level sinkt','Bei Epic nicht gemeistert','Stempel entfernt',' Übersprungen, unvollständige Epic-Daten: ','Erstausgabe','Epischer Sieg'],
+ es:['Nuevos','Mejorados','Empeorados','Nivel','Dominado','Se añade a tu colección','Sube de nivel','Pasa a estar dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: ','Primera edición','Victoria magistral'],
+ 'es-419':['Nuevos','Mejorados','Empeorados','Nivel','Dominado','Se agrega a tu colección','Sube de nivel','Pasa a estar dominado','Sello nuevo','Baja de nivel','No dominado en Epic','Sello eliminado',' Omitidos, datos de Epic incompletos: ','Primera edición','Victoria campal'],
+ fr:['Nouveaux','Améliorés','En baisse','Niveau','Maîtrisé','S’ajoute à votre collection','Monte de niveau','Devient maîtrisé','Nouveau tampon','Baisse de niveau','Non maîtrisé sur Epic','Tampon retiré',' Ignorés, données Epic incomplètes : ','Première édition','Victoire royale'],
+ ja:['新規','アップ','ダウン','レベル','マスター済み','コレクションに追加','レベルアップ','マスター済みになります','新しいスタンプ','レベルダウン','Epicでは未マスター','スタンプを削除',' Epicのデータ不足でスキップ: ','初版','Victory Royale'],
+ ko:['신규','상승','하락','레벨','마스터 완료','컬렉션에 추가','레벨 상승','마스터 완료로 변경','새 스탬프','레벨 하락','Epic에서 마스터하지 않음','스탬프 제거',' Epic 데이터가 불완전하여 건너뜀: ','초판','빅토리 로얄'],
+ pl:['Nowe','Ulepszone','Pogorszone','Poziom','Okiełznany','Trafi do kolekcji','Poziom rośnie','Zostanie okiełznany','Nowa pieczątka','Poziom spada','Nieokiełznany w Epic','Pieczątka usunięta',' Pominięto, niepełne dane Epic: ','Pierwsza edycja','Królewskie Zwycięstwo'],
+ 'pt-BR':['Novos','Melhorados','Piorados','Nível','Dominado','Entra na sua coleção','Sobe de nível','Passa a dominado','Novo selo','Desce de nível','Não dominado na Epic','Selo removido',' Ignorados, dados da Epic incompletos: ','Primeira edição','Vitória Royale'],
+ ru:['Новые','Улучшены','Ухудшены','Уровень','Освоен','Добавится в коллекцию','Уровень повысится','Станет освоенным','Новый штамп','Уровень понизится','Не освоен в Epic','Штамп удалён',' Пропущено, неполные данные Epic: ','Первое издание','Королевская победа'],
+ tr:['Yeni','Gelişen','Düşen','Seviye','Ustalaşıldı','Koleksiyonuna eklenir','Seviye atlar','Ustalaşılmış olur','Yeni damga','Seviyesi düşer','Epic’te ustalaşılmadı','Damga kaldırıldı',' Atlandı, eksik Epic verileri: ','İlk baskı','Azmin Zaferi']
 };
 const sp=index=>(spritePreviewLabels[lang]||spritePreviewLabels.en)[index];
 function spritePlan(snapshot,incoming){
@@ -1440,7 +1452,7 @@ async function onceSprites(id,signal){
   // active filters, so its cards can be incomplete. Downloaded HTML has them all.
   const initial=await freshSprites(id,signal);
   assertRunning(signal);
-  status.textContent=tr('Connecting to Epic Games…','Connessione a Epic…');
+  status.textContent=tr('Connecting to Epic Games…','Connessione a Epic Games…');
   const session=await login(signal,true);
   assertRunning(signal);
   status.textContent=st('reading');
@@ -1453,11 +1465,11 @@ async function onceSprites(id,signal){
   title.textContent=st('title');
   status.textContent=tr('Epic account: ','Account Epic: ')+(session.displayName||session.account_id)+
     ' · Fortnite.GG Sprites #'+id+'. '+st('policy')+
-    (skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti esclusi dal confronto: ')+skipped.size+'.':'')+
+    (skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti saltati: ')+skipped.size+'.':'')+
     (incomplete.size?sp(12)+incomplete.size+'.':'');
   const selected=new Set(await preview(rows,expires,signal));
   assertRunning(signal);
-  if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
+  if(Date.now()>=expires)throw new Error(tr('Session expired. Start a new import.','Sessione scaduta. Avvia una nuova importazione.'));
   const approved=rows.filter(row=>selected.has(row.id));
   if(!approved.length)return;
   // Preflight every selected field before the first write, then reread per row.
@@ -1708,10 +1720,10 @@ function preview(rows,expires,signal){
   });
 }
 async function once(lockerId,signal){
-  status.textContent=tr('Checking locker…','Verifico il locker…');
-  if(readLockerId()!==lockerId)throw Error(tr('Locker changed. Reload and try again.','Locker cambiato. Ricarica e riprova.'));
+  status.textContent=tr('Checking locker…','Controllo l’armadietto…');
+  if(readLockerId()!==lockerId)throw Error(tr('Locker changed. Reload and try again.','L’armadietto è cambiato. Ricarica e riprova.'));
   assertRunning(signal);
-  status.textContent=tr('Connecting to Epic Games…','Connessione a Epic…');
+  status.textContent=tr('Connecting to Epic Games…','Connessione a Epic Games…');
   const session=await login(signal);
   assertRunning(signal);
   const expires=Date.now()+1000*(Number(session.expires_in)||config.sessionFallbackSeconds)-config.sessionSafetyMarginMs;
@@ -1721,29 +1733,29 @@ async function once(lockerId,signal){
   const current=await fresh(lockerId,signal);
   assertRunning(signal);
   const ids=compare(current,result);
-  const note=skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti esclusi dal confronto: ')+skipped.size+'.':'';
-  if(!ids.length){status.textContent=tr('No new items found.','Nessuna novità tra gli oggetti riconosciuti.')+note;return}
-  status.textContent=tr('Loading item names and types…','Recupero nomi e categorie…');
+  const note=skipped.size?tr(' Unmatched IDs skipped: ',' ID non riconosciuti saltati: ')+skipped.size+'.':'';
+  if(!ids.length){status.textContent=tr('No new items found.','Nessun nuovo oggetto trovato.')+note;return}
+  status.textContent=tr('Loading item names and types…','Caricamento di nomi e categorie…');
   const rows=await descriptions(ids,details,signal);
   assertRunning(signal);
   title.textContent=tr('New items: ','Nuovi oggetti: ')+ids.length;
   const account=session.displayName||session.account_id;
-  status.textContent=tr('Epic account: ','Account Epic: ')+account+tr(' · Fortnite.GG locker #',' · Locker Fortnite.GG #')+lockerId+'. '+tr('Select items to add.','Scegli gli oggetti da aggiungere.')+note;
+  status.textContent=tr('Epic account: ','Account Epic: ')+account+tr(' · Fortnite.GG locker #',' · Armadietto Fortnite.GG #')+lockerId+'. '+tr('Select items to add.','Scegli gli oggetti da aggiungere.')+note;
   const selected=await preview(rows,expires,signal);
   assertRunning(signal);
-  if(!selected.length)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
-  status.textContent=tr('Checking the latest locker…','Verifico il locker aggiornato…');
+  if(!selected.length)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Avvia una nuova importazione.'));
+  status.textContent=tr('Checking the latest locker…','Ricontrollo l’armadietto…');
   const latest=await fresh(lockerId,signal);
   assertRunning(signal);
   const next=approved(latest,result,selected);
-  if(Date.now()>=expires)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
-  if(next.length===latest.length){status.textContent=tr('Selected items are already in your locker.','Gli oggetti scelti sono già presenti.');return}
+  if(Date.now()>=expires)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Avvia una nuova importazione.'));
+  if(next.length===latest.length){status.textContent=tr('Selected items are already in your locker.','Gli oggetti selezionati sono già nel tuo armadietto.');return}
   status.textContent=tr('Preparing import link…','Preparazione del link di importazione…');
   const url=importLink(next,createdDay,lockerId);
   assertRunning(signal);
-  if(Date.now()>=expires)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Ripeti il controllo.'));
+  if(Date.now()>=expires)throw Error(tr('Session expired. Start a new import.','Sessione scaduta. Avvia una nuova importazione.'));
   committed=true;close.disabled=true;
-  title.textContent=tr('Importing','Importazione');
+  title.textContent=tr('Importing','Importazione in corso');
   status.textContent=tr('Waiting for Fortnite.GG to confirm…','Attendo la conferma da Fortnite.GG…');
   // Submit exactly once. Only the read-only confirmation may be retried.
   const frame=document.createElement('iframe');
@@ -1758,7 +1770,7 @@ async function once(lockerId,signal){
     actual=await confirmImport(next,lockerId,signal);
   }finally{frame.remove()}
 
-  title.textContent=tr('Locker updated','Locker aggiornato');
+  title.textContent=tr('Locker updated','Armadietto aggiornato');
   status.textContent=tr('Items added: ','Oggetti aggiunti: ')+(next.length-latest.length)+tr('. Total: ','. Totale: ')+actual.length+'.';
   reloadReady=true;
 }
@@ -1774,14 +1786,14 @@ launcher.onclick=async e=>{
     const lockerId=isSprites?readSpriteId():readLockerId();
     const run=()=>isSprites?onceSprites(lockerId,signal):once(lockerId,signal);
     if(navigator.locks)await navigator.locks.request((isSprites?'sprites-sync-':'locker-sync-')+lockerId,{ifAvailable:true},async lock=>{
-      if(!lock)throw Error(tr('Another tab is already checking your locker.','Controllo già avviato in un’altra scheda.'));
+      if(!lock)throw Error(tr('Another tab is already checking your locker.','Un’altra scheda sta già controllando il tuo armadietto.'));
       assertRunning(signal);
       await run();
     });
     else await run();
   }catch(err){
     if(!signal.aborted){
-      title.textContent=isSprites?st('title'):committed?tr('Check your locker','Verifica necessaria'):tr('Import stopped','Controllo interrotto');
+      title.textContent=isSprites?st('title'):committed?tr('Check your locker','Controlla il tuo armadietto'):tr('Import stopped','Importazione interrotta');
       status.textContent=err.message;
     }
   }finally{

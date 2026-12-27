@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.3
+
+- Review every translation. Sprites, the locker, mastery and Victory Royale now use the names Epic uses in game in each language, such as "spiritelli" in Italian and "Geister" in German.
+- Translate the stamp names and the userscript description, which were still in English in most languages.
+- Replace literal or technical wording, such as "reading" the locker and "iframe", with plain text.
+
 ## 1.12.2
 
 - Rename the userscript to "Fortnite.GG • Locker & Sprites Sync" and localize its name in all 13 supported languages. If your userscript manager shows two copies after updating, remove the old one.

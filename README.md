@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <code>v1.12.2</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
+  <code>v1.12.3</code> &nbsp;·&nbsp; 13 languages &nbsp;·&nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 <p align="center">

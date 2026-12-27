@@ -835,7 +835,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     api.ok.onclick({ isTrusted: true });
     assert.deepEqual(Array.from(await pending).sort(), [3, 5]);
     for (const language of api.supportedLanguages) {
-      assert.equal(spriteHarness({ language }).api.spritePreviewLabels[language].length, 13);
+      assert.equal(spriteHarness({ language }).api.spritePreviewLabels[language].length, 15);
     }
   });
   await check('Sprite saving finishes after the Epic session expires, and pre-write conflicts are reported plainly', async () => {
