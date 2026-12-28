@@ -58,6 +58,7 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Counters look like `br_<metric>_<input>_m0_playlist_<name>`; `placetop1` is wins. Epic has no match history. K/D is computed as kills / (matches - wins).
 - A signed-in owner can read them while private (checked live 2026-12-28). A period whose totals equal the all-time ones is dropped, because Epic then ignored it; whether periods work has not been checked live.
 - Ranked progress comes from the Habanero service and is optional: `rankedModes` keeps the latest rank and the best across seasons. Divisions 0-14 are Bronze to Diamond in threes, then Elite, Champion and Unreal.
+- `seasonHistory` merges a past pass into its season only when `passSeason` can read the season number (`AthenaSeason:athenaseason<N>`, a format seen in documentation, not on a live account). Other passes stay in their own section.
 - `seasonXp` and `xp` appear to be progress within the level, not season totals. `s<N>_social_bp_level` is assumed to be the pass level in hundredths. Neither has been checked against the game.
 - The `common_core` profile also holds purchases, receipts and gift recipients. Never show them.
 
