@@ -813,10 +813,10 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       api.close.onclick(); await run; assert.equal(h.timers.size, 0);
     }
   });
-  await check('the menu entry follows Notifications in both menus, falls back without it, and opens statistics', async () => {
+  await check('the menu entry precedes Notifications in both menus, falls back without it, and opens statistics', async () => {
     // Mirrors the live menus: matched by address, because the site translates the text.
     const menuLink = (href, textContent = 'x', raw = href) => {
-      const link = { href, textContent, copies: [], getAttribute: () => raw, after(copy) { this.copies.push(copy); } };
+      const link = { href, textContent, copies: [], getAttribute: () => raw, before(copy) { this.copies.push(copy); } };
       link.cloneNode = deep => { assert.equal(deep, false); return Object.assign(harness().document.createElement('a'), { isConnected: true, dropped: [], removeAttribute(name) { this.dropped.push(name); }, addEventListener(name, fn) { this[name] = fn; } }); };
       return link;
     };
@@ -832,7 +832,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     h.api.close.onclick(); await flush(); await flush(); assert.equal(h.api.dialog.open, false);
     entry.click(event(true)); await flush(); assert.equal(h.document.body.children.length, 1); h.api.close.onclick(); await flush();
     assert.equal(harness({ menu: [menuLink(site + 'shop')] }).api.statsLauncher.removed, true); assert(!harness().api.statsLauncher.removed);
-    // Signed out, the entry follows the locker. If Notifications appears later, it moves there, once.
+    // Signed out, the entry precedes the locker. If Notifications appears later, it moves there, once.
     const lone = menuLink(site + 'locker'), late = menuLink(site + 'notifications'), menu = [lone], later = harness({ url: site, menu });
     assert.equal(lone.copies.length, 1); menu.push(late);
     later.pageEvents.click(); await later.fireNext(); await later.fireNext(); later.pageEvents.load();
