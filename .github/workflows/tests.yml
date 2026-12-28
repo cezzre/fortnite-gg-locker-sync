@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 26
       - name: Check syntax
-        run: node --check fortnite-locker-sync.user.js
+        run: |
+          node --check fortnite-locker-sync.user.js
+          node --check fortnite-stats.user.js
       - name: Run tests
-        run: node tests/userscript.test.cjs
+        run: |
+          node tests/userscript.test.cjs
+          node tests/stats.test.cjs
