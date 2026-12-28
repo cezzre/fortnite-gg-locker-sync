@@ -2,7 +2,8 @@
 
 ## 1.16.0 (in testing)
 
-- Add **Statistics** to the Fortnite.GG menu, on every page. It shows your own wins, K/D, eliminations, time played, modes and ranks, for one season or for all time, with your current outfit, your most used items, your level in each season and your recent activity. Averages, team size, device, XP, passes and the cosmetics you own are under "More data". It also works when your statistics are private, and nothing is stored.
+- Add **Statistics** to the Fortnite.GG menu, on every page. It shows your own wins, K/D, eliminations, time played, modes and ranks, with one page per season and one for all time. The current season adds the items you used and what you played recently, and with whom; all time adds your best seasons, most used items and most frequent teammates. It also works when your statistics are private, and nothing is stored.
+- Compare Epic's figures for each season with the wins in your profile, and leave out the ones that don't match.
 
 ## 1.15.0
 

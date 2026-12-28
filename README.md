@@ -91,7 +91,17 @@ If your locker has items that aren't on your Epic account, the preview shows **N
 
 ### Your statistics
 
-Choose **Statistics** in the Fortnite.GG menu, on any page, and sign in to see your wins, K/D, eliminations, time played, modes and ranks, for one season or for all time. You also get your current outfit, your most used items with links to their Fortnite.GG pages, your level in each season and what you played recently. Epic may lack detailed figures for older seasons. It works even if your statistics are private, because you are signed in as yourself.
+Choose **Statistics** in the Fortnite.GG menu, on any page, and sign in. It works even if your statistics are private, because you are signed in as yourself.
+
+It opens on the current season. Pick another season from the bars, whose height is your level, or **All time**:
+
+| Page | What it shows |
+| :--- | :--- |
+| **Any season** | Wins, K/D, eliminations, time played, level, Battle Pass, modes, ranks and the items you got |
+| **Current season** | Also the items you used, what you played and who you played with recently |
+| **All time** | Your totals, best seasons, most used items, best ranks and most frequent teammates |
+
+Items link to their Fortnite.GG pages. For some seasons Epic's figures don't match the wins in your profile: if the difference is small the script calls them approximate, otherwise it shows only your level and wins.
 
 Only you see this entry: the script adds it to your browser. If the script doesn't recognize the menu, look for the button on your locker page.
 
@@ -120,7 +130,7 @@ Hover over a Sprite to see its exact Epic level and XP, with the values before a
 
 | Service | What it's for | What it receives |
 | :--- | :--- | :--- |
-| **Epic Games** | Sign-in, locker, Sprites and statistics | Your Epic sign-in |
+| **Epic Games** | Sign-in, locker, Sprites and statistics | Your Epic sign-in and, for statistics, the account IDs of the teammates it shows, to get their names |
 | **Fortnite.GG** | Reading and updating your collection | Your Fortnite.GG session, the items you import and, for the locker, your Epic profile's creation date |
 | **Fortnite-API** | Item and mode names, categories and built-in emotes | Nothing about your account |
 | **FN Api** (`prod.fn-api.cc`) | The public list of Sprites | Nothing about your account |
@@ -281,7 +291,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 61 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 63 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 

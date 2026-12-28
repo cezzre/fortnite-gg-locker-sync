@@ -30,6 +30,7 @@ class Element {
   }
   prepend(...nodes) { this.children.unshift(...nodes); }
   after() {}
+  getBoundingClientRect() { return { left: 0, width: 0 }; }
   setAttribute(name, value) { this[name] = value; }
   attachShadow() { return new Element('shadow', this.document); }
   replaceChildren(...nodes) { this.children = nodes; }
@@ -37,8 +38,8 @@ class Element {
   close() { this.open = false; }
   remove() { this.removed = true; }
 }
-function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [], menu = [], language = 'en', browserLanguage = 'en' } = {}) {
-  let time = 0, nextTimer = 0;
+function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [], menu = [], language = 'en', browserLanguage = 'en', now = 0 } = {}) {
+  let time = now, nextTimer = 0;
   const timers = new Map();
   const listeners = new Map();
   const document = {
@@ -78,7 +79,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      statRows, statTotal, statGroups, modeNames, teamSize, rankedModes, rankName, seasonHistory, seasonStarts, seasonRanks, windowRows, lockerUse, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, deviceName, obtainedItems, questsDone, teammates, rankedModes, rankName, seasonHistory, seasonStarts, seasonRanks, windowRows, lockerUse, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -723,8 +724,9 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     inventory: [{ moduleId: api.spriteModules.C8S1, counts, entitlementMetadata: metadata }]
   });
 
-  const statsHarness = ({ stats, past, usage, ranked, tracks, failure, created = '1960-01-01T00:00:00.000Z' }) => {
-    const h = harness(), calls = [];
+  const statsHarness = ({ stats, past, direct, usage, ranked, tracks, team, extras, items, failure, now, wins = [2, 5, 4], created = '1960-01-01T00:00:00.000Z' }) => {
+    const h = harness({ now }), calls = [];
+    const profile = (profileId, items, attributes) => ({ profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId, accountId: 'test', created, items, stats: { attributes } } }] });
     h.replace('login', async () => ({ account_id: 'test', access_token: 'eg1~test', displayName: 'Example player' }));
     h.replace('fetchData', async url => { assert.equal(url, '/api/items.json'); return { ...catalog, cid_1: 501, cid_2: 502, bid_1: 601 }; });
     h.replace('request', async (url, auth, body, signal, method) => {
@@ -738,7 +740,17 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       }
       if (url.includes('v2/cosmetics/br')) { assert.equal(auth, undefined); return { data: [{ id: 'CID_1', name: 'Example Outfit' }] }; }
       if (url.endsWith('/tracks/query')) { if (!tracks) throw Error('unavailable'); return tracks; }
-      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, xp: 4500, creative_dynamic_xp: { currentWeekXp: 120 }, season_num: 5, book_purchased: true, past_season_passes: [{ seasonTemplateId: 'AthenaSeason:athenaseason31', level: 100, purchased: true }, { seasonTemplateId: 'Sparks:MusicPass12', level: 88, purchased: true }, null], season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
+      if (url.startsWith('https://interactions-service-prod.ol.epicgames.com/')) {
+        assert.equal(url, 'https://interactions-service-prod.ol.epicgames.com/api/v2/interactions/aggregated/Fortnite/test?limit=200'); assert.equal(auth, 'Bearer eg1~test');
+        if (!team) throw Object.assign(Error('refused'), { status: 403 });
+        return { aggregatedInteractions: team };
+      }
+      if (url.includes('/account/api/public/account?')) { assert.equal(auth, 'Bearer eg1~test'); return new URL(url).searchParams.getAll('accountId').filter(id => id !== 'nameless').map(id => ({ id, displayName: 'Mate ' + id })); }
+      if (/profileId=(campaign|collections)&/.test(url)) {
+        if (!extras) throw Object.assign(Error('refused'), { status: 403 });
+        return url.includes('=campaign&') ? profile('campaign', {}, { level: 38, matches_played: 210 }) : profile('collections', { a: { templateId: 'CollectableCharacter:x', attributes: { collected: [{ count: 1 }] } }, b: { templateId: 'CollectableCharacter:y', attributes: { collected: [] } } }, { current_season: extras });
+      }
+      if (url.includes('QueryProfile')) return profile('athena', { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77, total_victory_crowns_bestowed_count: 88 } } }, ...items }, { accountLevel: 321, level: 45, season_num: 5, lifetime_wins: 11, book_purchased: true, past_season_passes: [{ seasonTemplateId: 'AthenaSeason:athenaseason31', level: 100, purchased: true }, { seasonTemplateId: 'Sparks:MusicPass12', level: 88, purchased: true }, null], season: { numWins: wins[0] }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: wins[2], purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: wins[1] }] });
       if (url.startsWith('https://fortnite-api.com/')) return { data: [{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo', subName: 'Solo' }] };
       if (url === 'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/trackprogress/test') {
         if (!ranked) throw Object.assign(Error('refused'), { status: 403 });
@@ -747,12 +759,22 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       assert.equal(new URL(url).hostname, 'statsproxy-public-service-live.ol.epicgames.com');
       if (failure) throw Object.assign(Error('failed'), failure);
       const query = new URL(url).searchParams, end = Number(query.get('endTime'));
-      assert.equal(query.get('startTime'), end > 1e11 ? '0' : '1508889600');
-      const found = end > 1e11 ? stats : past?.(end);
+      const start = Number(query.get('startTime')), whole = start === 1508889600;
+      assert(whole || (end > 1e11 ? start === 0 : start === day('2018-02-22') || start === day('2018-05-01')));
+      const found = end > 1e11 ? stats : whole ? past?.(end) : direct?.(start);
       if (!found) throw Error('unavailable');
       return { accountId: 'test', stats: found };
     });
     return { h, calls };
+  };
+  // Seasons start at 08:00 UTC unless Epic's ranked list says otherwise.
+  const day = date => Date.parse(date + 'T08:00:00Z') / 1000;
+  const played = (matches, wins, kills) => ({ br_matchesplayed_keyboardmouse_m0_playlist_defaultsolo: matches, br_placetop1_keyboardmouse_m0_playlist_defaultsolo: wins, br_kills_keyboardmouse_m0_playlist_defaultsolo: kills });
+  const openStats = async (options) => {
+    const { h, calls } = statsHarness(options), { api } = h;
+    const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 25; i++) await flush();
+    const [hero, , strip, body] = api.grid.children, [skin, sum] = hero.children, [title, when, tiles, warning, facts] = sum.children, [always, bars] = strip.children;
+    return { h, api, calls, hero, skin, title, when, tiles, warning, facts, strip, always, bars: bars.children, body, values: () => tiles.children.map(node => node.children[0].textContent), finish: async () => { api.close.onclick(); await run; assert.equal(h.timers.size, 0); } };
   };
   const equipped = accountId => ({ activeLoadoutGroup: { accountId, loadouts: { 'CosmeticLoadout:LoadoutSchema_Character': { loadoutSlots: [{ slotTemplate: 'CosmeticLoadoutSlotTemplate:LoadoutSlot_Backpack', equippedItemId: 'AthenaBackpack:bid_1' }, { slotTemplate: 'CosmeticLoadoutSlotTemplate:LoadoutSlot_Character', equippedItemId: 'AthenaCharacter:CID_2' }] } } } });
   const exampleStats = {
@@ -763,61 +785,95 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     br_arena_something: 9, s11_social_bp_level: 100, mash_bestscore: 1
   };
   await check('statistics add up counters once and ignore unrelated or invalid ones', () => {
-    const { statRows, statTotal, statGroups, modeNames, teamSize } = harness().api;
+    const { statRows, statTotal, statGroups, modeNames, deviceName } = harness().api;
     const rows = statRows(exampleStats); assert.equal(rows.length, 3);
     const total = statTotal(rows);
     assert.deepEqual([total.kills, total.matches, total.wins, total.minutes], [36, 25, 5, 240]);
     assert.equal(JSON.stringify([...total.places]), '[[10,9]]');
     const modes = statGroups(rows, modeNames([{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo' }, null, { id: 'x' }]));
     assert.deepEqual(Array.from(modes, x => [x.name, x.matches]), [['Solo', 24], ['unknown mode duo', 1]]);
-    assert.deepEqual(Array.from(statGroups(rows, teamSize), x => x.name), ['Solo', 'Duos']);
+    assert.deepEqual(Array.from(statGroups(rows, deviceName), x => x.name), ['Keyboard and mouse', 'Controller', 'Touch']);
     for (const bad of [null, [], { br_kills_gamepad_m0_playlist_x: '3' }, { br_kills_gamepad_m0_playlist_x: 1.5 }]) assert.equal(statRows(bad).length, 0);
   });
-  await check('statistics open on the current season, subtract totals, and end the session first', async () => {
+  await check('statistics open on the current season, keep each page to itself, and end the session first', async () => {
     // Season 5 begins with 15 of the 25 matches, 3 of the 5 wins and 30 of the 36 eliminations.
-    const before = { br_matchesplayed_keyboardmouse_m0_playlist_defaultsolo: 15, br_placetop1_keyboardmouse_m0_playlist_defaultsolo: 3, br_kills_keyboardmouse_m0_playlist_defaultsolo: 30 };
-    const usage = { 'AthenaCharacter:cid_1': { usageCounter: 20 }, 'AthenaCharacter:CID_2': { usageCounter: 1032 }, 'AthenaCharacter:unlisted': { usageCounter: 50 }, 'AthenaDance:emoji_1': { usageCounter: 9 }, 'AthenaBackpack:bid_1': { usageCounter: 7 }, 'AthenaPickaxe:cosmetic1': { usageCounter: 0 } };
-    const { h, calls } = statsHarness({ stats: exampleStats, usage, past: end => (end === Date.parse('2018-07-12') / 1000 ? before : {}) }), { api } = h;
-    h.replace('fresh', async () => { throw Error('Unexpected locker read'); });
-    await api.statsLauncher.onclick({ isTrusted: false }); assert.equal(calls.length, 0);
-    const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
+    const now = Date.parse('2018-08-10T12:00:00Z'), use = (usageCounter, lastUsedTimestamp) => ({ usageCounter, lastUsedTimestamp });
+    const usage = { 'AthenaCharacter:cid_1': use(20, '2018-08-09T12:00:00Z'), 'AthenaCharacter:CID_2': use(1032, '2018-07-01T12:00:00Z'), 'AthenaCharacter:unlisted': use(50, '2018-08-09T12:00:00Z'), 'AthenaDance:emoji_1': use(9), 'AthenaBackpack:bid_1': use(7), 'AthenaPickaxe:cosmetic1': use(0) };
+    const stats = { ...exampleStats, br_lastmodified_keyboardmouse_m0_playlist_defaultsolo: now / 1000 - 3600, br_lastmodified_gamepad_m0_playlist_other_solo: day('2018-07-01') };
+    const mate = (toAccountId, interactionCount, happenedAt, interactionType = 'GamePlayed') => ({ toAccountId, interactionCount, latestInteraction: { interactionType, happenedAt } });
+    const team = [mate('a', 5, Date.parse('2018-08-10T10:00:00Z')), mate('b', 90, Date.parse('2018-06-01T10:00:00Z')), mate('nameless', 50, now)];
+    const items = { n1: { templateId: 'AthenaCharacter:CID_2', attributes: { creation_time: '2018-07-20T10:00:00Z' } }, n2: { templateId: 'AthenaBackpack:bid_1', attributes: { creation_time: '2018-05-20T10:00:00Z' } }, q: { templateId: 'Quest:x', attributes: { quest_state: 'Claimed', challenge_bundle_id: 'y', last_state_change_time: '2018-08-01T10:00:00Z' } } };
+    const page = await openStats({ stats, usage, team, items, now, extras: 'Season5', past: end => (end === day('2018-07-12') ? played(15, 3, 30) : {}) });
+    const { api, calls, skin, title, when, tiles, warning, facts, always, bars, body, values } = page;
     assert.equal(api.title.textContent, 'Statistics'); assert.equal(api.close.textContent, 'Close');
     assert.equal(api.launcher.disabled, true); assert.equal(api.ok.hidden, true); assert.equal(api.status.hidden, true);
-    const [hero, body] = api.grid.children, [skin, sum] = hero.children, [picker, tiles, warning] = sum.children, [older, select, newer, always] = picker.children;
     assert.equal(skin.children[0].src, '/img/items/502/icon.jpg'); assert.match(skin.textContent, /Example player.*Account level: 321Playing since: 1960/);
-    const values = () => tiles.children.map(node => node.children[0].textContent);
-    assert.deepEqual(values(), ['2', '0.75', '6', '4 hr']); assert.match(tiles.textContent, /20% · Matches: 10/); assert.equal(warning.hidden, true);
-    assert.doesNotMatch(tiles.textContent, /Crowned/); assert.equal(newer.disabled, true);
-    const links = body.children[0].children[2].children;
-    assert.deepEqual(links.map(link => [link.href, link.target, link.rel, link.textContent]), [['/cosmetics?id=502', '_blank', 'noopener', '1cid_21,032×'], ['/cosmetics?id=501', '_blank', 'noopener', '2Example Outfit20×']]);
-    // Season 4 ran between two known totals, but the profile lists other wins.
-    assert.deepEqual(select.children.map(option => option.textContent), ['Season 5', 'Season 31', 'Season 11', 'Season 4', 'Season 3']);
-    older.onclick(); assert.equal(select.value, '1'); assert.equal(newer.disabled, false);
-    select.value = '4'; select.onchange(); assert.equal(older.disabled, true); select.value = '3'; select.onchange(); assert.deepEqual(values().slice(0, 1), ['3']); assert.match(warning.textContent, /Wins in your Epic profile: 5/); assert.equal(warning.hidden, false);
-    always.onclick(); assert.deepEqual(values(), ['5', '1.80', '36', '4 hr']); assert.match(tiles.textContent, /Crowned Victories: 77/);
-    for (const text of [/2Seasons played/, /5Matches per win/, /1Outfits1Emotes/]) assert.match(api.grid.textContent, text);
+    assert.equal(title.textContent, 'Season 5Current'); assert.equal(when.textContent, 'July 12, 2018 – today');
+    assert.deepEqual(values(), ['2', '0.75', '6', '4h']); assert.match(tiles.textContent, /20% · Matches: 10.*Your average: 1\.80.*Per match: 0\.6/); assert.equal(warning.hidden, true);
+    assert.equal(facts.textContent, 'Level 45Battle Pass ✓Quests completed 1Items obtained 1Characters met 1');
+    const links = () => body.children[0].children.at(-1).children.map(link => [link.href, link.target, link.rel, link.textContent]);
+    assert.deepEqual(links(), [['/cosmetics?id=501', '_blank', 'noopener', 'Example Outfityesterday']]);
+    for (const part of [/Used this season/, /ModesSolo/, /New in your lockercid_2/, /Recent activitySolotoday/, /Recent teammatesMMate atoday/]) assert.match(body.textContent, part);
+    for (const total of [/Crown/, /Save the World/, /×/, /Mate b/, /best seasons/]) assert.doesNotMatch(api.grid.textContent, total);
+    // Choosing a bar replaces the whole page.
+    assert.deepEqual(bars.map(bar => bar.title), ['Season 3 · Level 70', 'Season 4 · Level 80', 'Season 11 · Level 1', 'Season 31 · Level 100', 'Season 5 · Level 45']);
+    assert.equal(bars[4]['aria-pressed'], 'true'); bars[1].onclick(); assert.equal(bars[1]['aria-pressed'], 'true'); assert.equal(bars[4]['aria-pressed'], 'false');
+    assert.equal(title.textContent, 'Season 4'); assert.equal(when.textContent, 'May 1, 2018 – July 12, 2018'); assert.match(body.textContent, /New in your lockerbid_1/); assert.doesNotMatch(api.grid.textContent, /Used this season|teammates|activity|Quests|Characters/);
+    always.onclick(); assert.equal(always['aria-pressed'], 'true'); assert.equal(title.textContent, 'All time');
+    assert.deepEqual(values(), ['11', '1.80', '36', '4h']); assert.match(tiles.textContent, /Crowned Victories: 77/);
+    assert.equal(facts.textContent, 'Seasons played 5Battle Pass 3Cosmetics owned 4Crowns received 88Save the World Level 38 · Matches: 210');
+    assert.deepEqual(body.children[1].children[1].children.map(link => link.textContent), ['cid_21,032×', 'Example Outfit20×']);
+    assert.match(body.textContent, /Most played withMMate b.*90×MMate atoday5×/); assert.doesNotMatch(body.textContent, /nameless|New in your locker/);
+    const record = body.children[0].children[1].children.find(card => /Highest level100Season 31/.test(card.textContent)); record.onclick(); assert.equal(title.textContent, 'Season 31');
     const kill = calls.findIndex(call => call.method === 'DELETE'), names = calls.filter(call => call.url.startsWith('https://fortnite-api.com/'));
     assert(kill > 0 && names.length === 2); for (const call of names) { assert(calls.indexOf(call) > kill); assert.equal(call.auth, undefined); assert.doesNotMatch(call.url, /cid_/i); }
-    api.close.onclick(); await run;
-    assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.status.hidden, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
+    await page.finish(); assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.status.hidden, false); assert.equal(page.h.document.frames.length, 0);
+  });
+  await check('season figures are checked against the wins in the profile', async () => {
+    // Totals at the start of seasons 3, 4 and 5.
+    const past = end => ({ [day('2018-02-22')]: {}, [day('2018-05-01')]: played(5, 4, 9), [day('2018-07-12')]: played(15, 5, 30) })[end] || {};
+    const direct = start => (start === day('2018-05-01') ? played(12, 5, 24) : undefined);
+    const stats = played(40, 9, 60), unreliable = 'Epic has no reliable statistics for this season beyond level and wins.';
+    const read = async (options, expected) => {
+      const page = await openStats({ stats, past, ...options });
+      for (const [index, first, note] of expected) { page.bars[index].onclick(); assert.deepEqual(page.values().slice(0, 3), first); assert.equal(page.warning.textContent, note); assert.equal(page.warning.hidden, !note); }
+      const asked = page.calls.map(call => new URL(call.url)).filter(url => url.hostname.startsWith('statsproxy') && !['0', '1508889600'].includes(url.searchParams.get('startTime')));
+      await page.finish(); return asked.length;
+    };
+    // Season 3 adds up. Season 4 is off by four wins, and asking for it directly is right.
+    assert.equal(await read({ wins: [4, 5, 4], direct }, [[0, ['4', '9.00', '9'], ''], [1, ['5', '3.43', '24'], ''], [3, ['4', '1.43', '30'], '']]), 1);
+    // Nothing matches: only what the profile knows is shown. One win of difference is approximate.
+    await read({ wins: [4, 9, 5], direct }, [[1, ['9', '—', '—'], unreliable], [0, ['5', '9.00', '9'], 'Approximate figures.']]);
+    // The season in progress may lag behind by a few wins, but not by many.
+    await read({ wins: [6, 5, 4] }, [[3, ['6', '1.43', '30'], '']]); await read({ wins: [20, 5, 4] }, [[3, ['20', '—', '—'], unreliable]]);
   });
   await check('season figures are left out when Epic ignores the dates or refuses them', async () => {
     for (const past of [() => exampleStats, undefined]) {
-      const { h, calls } = statsHarness({ stats: exampleStats, past }), { api } = h;
-      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
-      const sum = api.grid.children[0].children[1];
-      assert.deepEqual(sum.children[1].children.map(node => node.children[0].textContent), ['2', '—', '—', '—']);
-      assert.equal(sum.children[2].textContent, 'Epic has no detailed statistics for this season.');
-      assert.match(api.grid.textContent, /Most used items unavailable\. \(locker refused\)/);
-      assert(calls.filter(call => call.url.includes('statsproxy')).length <= 9);
-      api.close.onclick(); await run; assert.equal(h.timers.size, 0);
+      const page = await openStats({ stats: exampleStats, past });
+      assert.deepEqual(page.values(), ['2', '—', '—', '—']);
+      assert.equal(page.warning.textContent, 'Epic has no reliable statistics for this season beyond level and wins.');
+      assert.match(page.api.grid.textContent, /Most used items unavailable\. \(locker refused\)/); assert.doesNotMatch(page.api.grid.textContent, /teammates/);
+      assert(page.calls.filter(call => call.url.includes('statsproxy')).length <= 9);
+      await page.finish();
     }
+  });
+  await check('obtained items, quests and teammates skip bulk dates and unusable entries', () => {
+    const { obtainedItems, questsDone, teammates, seasonStarts } = harness().api, starts = seasonStarts(null);
+    const item = (id, creation_time) => ({ templateId: 'AthenaCharacter:' + id, attributes: { creation_time } });
+    const bulk = Array.from({ length: 60 }, (_, index) => item('bulk' + index, '2025-07-01T10:00:00Z'));
+    const found = obtainedItems({ ...bulk, a: item('a', '2025-08-08T10:00:00Z'), b: item('b', '2025-08-09T10:00:00Z'), again: item('B', '2025-08-09T10:00:00Z'), c: item('c', 'never'), d: { templateId: 'AthenaCharacter:d' }, e: null, f: { templateId: 'Token:x', attributes: { creation_time: '2025-08-08T10:00:00Z' } } }, starts);
+    assert.deepEqual(Array.from(found, ([season, list]) => [season, Array.from(list, x => x.id)]), [[37, ['b', 'a']]]);
+    const quest = (quest_state, last_state_change_time, challenge_bundle_id = 'x') => ({ templateId: 'Quest:q', attributes: { quest_state, last_state_change_time, challenge_bundle_id } });
+    assert.equal(questsDone([quest('Claimed', '2025-08-08T10:00:00Z'), quest('Active', '2025-08-08T10:00:00Z'), quest('Claimed', '2025-08-08T10:00:00Z', ''), quest('Claimed', '2025-01-08T10:00:00Z'), quest('Claimed'), { templateId: 'Quest:q' }, {}], starts.get(37)), 1);
+    const row = (toAccountId, interactionCount, interactionType) => ({ toAccountId, interactionCount, latestInteraction: { interactionType, happenedAt: 7 } });
+    assert.equal(JSON.stringify(teammates({ aggregatedInteractions: [row('a', 1, 'PartyJoined'), row('b', 9, 'PingSent'), row('test', 9, 'GamePlayed'), row('c', 9, 'FriendshipDelete'), row('d', 0, 'GamePlayed'), row(4, 9), null] }, 'test')), JSON.stringify([{ id: 'b', count: 9, last: 0 }, { id: 'a', count: 1, last: 7 }]));
+    for (const bad of [null, [], { aggregatedInteractions: {} }]) assert.equal(teammates(bad, 'test').length, 0);
   });
   await check('season dates, season differences and locker data reject unusable input', () => {
     const { seasonStarts, seasonRanks, windowRows, statRows, statTotal, lockerUse } = harness().api;
     const track = (rankingType, id, beginTime) => ({ rankingType, leaderboardTrackingEventId: id, beginTime });
-    const starts = seasonStarts([track('ranked-br-combined', 'epicgames_ranked_br_season40', '2026-03-19T06:00:01Z'), track('ranked-br', 'epicgames_ranked_br_season24', '2023-04-01T00:00:00Z'), track('ranked_blastberry_build', 'x_season60', '2026-02-19T09:00:01Z'), track('ranked-zb', 'x_season43', '2026-11-12T08:00:00Z'), track('ranked-zb', 'x_season44', 'never'), null]);
-    assert.equal(starts.get(40), Date.parse('2026-03-19T06:00:01Z')); assert.equal(starts.get(24), Date.parse('2023-03-10')); assert.equal(starts.get(43), Date.parse('2026-11-12T08:00:00Z'));
+    const starts = seasonStarts([track('ranked-br-combined', 'epicgames_ranked_br_season40', '2026-03-19T06:00:01Z'), track('ranked-br', 'epicgames_ranked_br_season24', '2023-04-01T00:00:00Z'), track('ranked_blastberry_build', 'x_season60', '2026-02-19T09:00:01Z'), track('ranked-zb', 'x_season43', '2026-11-12T08:00:00Z'), track('ranked-br', 'x_season43', '2026-11-20T08:00:00Z'), track('ranked-zb', 'x_season44', 'never'), null]);
+    assert.equal(starts.get(40), Date.parse('2026-03-19T06:00:01Z')); assert.equal(starts.get(24), Date.parse('2023-03-10T08:00:00Z')); assert.equal(starts.get(43), Date.parse('2026-11-12T08:00:00Z'));
     assert(!starts.has(60) && !starts.has(44)); assert.equal(seasonStarts(null).size, 42);
     const order = [...seasonStarts(null).values()]; assert(order.every((start, index) => !index || start > order[index - 1]));
     const ranks = seasonRanks([['2026-04-01T00:00:00Z', 5], ['2026-01-01T00:00:00Z', 9], ['1970-01-01T00:00:00Z', 0]].map(([lastUpdated, division]) => ({ accountId: 'test', rankingType: 'ranked-br', lastUpdated, currentDivision: division, highestDivision: division })), starts, 'test');
@@ -845,21 +901,16 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     ]);
     assert.equal(JSON.stringify(history), JSON.stringify([{ number: 21, pass: 22.74 }, { number: 20, level: 70, wins: 1, xp: 5, purchased: true, pass: 70.5 }, { number: 19, purchased: true, pass: 33 }]));
     for (const ranked of [tracks, [], undefined]) {
-      const { h, calls } = statsHarness({ stats: { ...exampleStats, s4_social_bp_level: 8050 }, ranked }), { api } = h;
-      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
-      api.grid.children[0].children[1].children[0].children.at(-1).onclick();
-      const text = api.grid.textContent;
+      const page = await openStats({ stats: { ...exampleStats, s4_social_bp_level: 8050 }, ranked }), { api, calls } = page;
+      page.always.onclick();
+      const text = page.body.textContent;
       if (!ranked) assert.match(text, /Ranked data unavailable\./);
-      else if (ranked.length) assert.match(text, /UUnrealReload · Zero BuildCChampionBattle RoyaleIBronze Inew mode/);
-      else assert.doesNotMatch(text, /Ranked/);
-      for (const part of [/4,500XP in the level/, /120Creative XP this week/, /Past passesMusic Pass 12Level: 88 · Purchased/]) assert.match(text, part);
-      const bars = h.document.nodes.filter(node => node.className === 'st-bar' && node.title);
-      assert.deepEqual(bars.map(bar => bar.title), ['Season 3 · Level 70', 'Season 4 · Level 80', 'Season 11 · Level 1', 'Season 31 · Level 100', 'Season 5 · Level 45']);
-      bars[1].onclick(); assert.equal(bars[1]['aria-pressed'], 'true'); assert.match(api.grid.textContent, /Season 480Level5Wins—Battle Pass80\.5Pass level/);
-      bars[3].onclick(); assert.match(api.grid.textContent, /Season 31✓Battle Pass100Pass level/);
+      else if (ranked.length) assert.match(text, /Best ranksUUnrealReload · Zero BuildCChampionBattle RoyaleIBronze Inew mode/);
+      else assert.doesNotMatch(text, /anks/);
+      page.bars[3].onclick(); assert.equal(page.facts.textContent, 'Pass level 100Battle Pass ✓');
       const at = calls.findIndex(call => call.url.includes('trackprogress'));
       assert(at < calls.findIndex(call => call.method === 'DELETE')); assert.equal(calls[at].auth, 'Bearer eg1~test'); assert.equal(calls[at].body, undefined);
-      api.close.onclick(); await run; assert.equal(h.timers.size, 0);
+      await page.finish();
     }
   });
   await check('the menu entry precedes Notifications in both menus, falls back without it, and opens statistics', async () => {
