@@ -40,7 +40,7 @@ The `beta` branch serves test versions from its own raw link. It differs from `m
 
 ## Architecture
 
-Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so managers list the script on every page. The IIFE returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
+Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so managers list the script on every page. The IIFE returns early in frames and on pages with a `custom-sort` or `import` parameter. Outside the top-level `/locker` and `/sprites` pages it only adds the Statistics menu entry, and attaches the dialog on first use. On those two, `isSprites` selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
 
 **Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`, plus built-in emotes from Fortnite-API and complete bundles from `/api/bundles.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport`.
 - The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.
@@ -54,7 +54,7 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
 - Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
 
-**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, locker page only, no Web Lock.
+**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, no Web Lock. `menuEntries` copies the site menu's Locker link on every page; the locker page gets a button only if no menu is found. The real menu markup has not been seen, so the selectors are a guess.
 - Counters look like `br_<metric>_<input>_m0_playlist_<name>`; `placetop1` is wins. Epic has no match history. K/D is computed as kills / (matches - wins).
 - A signed-in owner can read them while private (checked live 2026-12-28). A period whose totals equal the all-time ones is dropped, because Epic then ignored it; whether periods work has not been checked live.
 - The `common_core` profile also holds purchases, receipts and gift recipients. Never show them.

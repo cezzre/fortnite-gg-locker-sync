@@ -37,7 +37,7 @@ class Element {
   close() { this.open = false; }
   remove() { this.removed = true; }
 }
-function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [], language = 'en', browserLanguage = 'en' } = {}) {
+function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, framed = false, links = [], menu = [], language = 'en', browserLanguage = 'en' } = {}) {
   let time = 0, nextTimer = 0;
   const timers = new Map();
   const listeners = new Map();
@@ -49,7 +49,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       if (selector === '#change-privacy') return owns ? {} : null;
       return null;
     },
-    querySelectorAll() { return links.map(href => ({ href })); },
+    querySelectorAll(selector) { return selector.startsWith('nav ') ? menu : links.map(href => ({ href })); },
     addEventListener(name, fn) { listeners.set(name, fn); },
     removeEventListener(name) { listeners.delete(name); }
   };
@@ -78,7 +78,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, statsLinks, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -254,11 +254,14 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   });
   await check('startup scope, license, and all numeric safety settings', () => {
     for (const options of [
-      { url: 'https://fortnite.gg/shop?id=2' }, { url: 'https://fortnite.gg/' }, { url: 'https://fortnite.gg/cosmetics?id=2' },
       { url: 'https://fortnite.gg/locker?id=424242&custom-sort' },
       { url: 'https://fortnite.gg/locker?id=424242&import=test' },
       { framed: true }
     ]) assert.equal(harness(options).api, undefined);
+    // Other pages get only the menu entry: no import button, dialog or stylesheet.
+    for (const url of ['https://fortnite.gg/shop?id=2', 'https://fortnite.gg/', 'https://fortnite.gg/cosmetics?id=2']) {
+      const h = harness({ url }); assert.equal(h.document.body.children.length, 0); assert(!h.api.launcher.parent); assert(!h.api.statsLauncher);
+    }
     const config = harness().api.config;
     assert.equal('lockerId' in config, false); assert.equal('createdDay' in config, false);
     for (const [key, value] of Object.entries({ minCatalogEntries: 20000, maxEncodedLength: 31000, requestTimeoutMs: 60000, snapshotTimeoutMs: 9000, renderIdleTimeoutMs: 7000, sessionFallbackSeconds: 7200, sessionSafetyMarginMs: 30000 })) assert.equal(config[key], value);
@@ -771,16 +774,34 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     api.close.onclick(); await run;
     assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.statsLauncher.disabled, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
   });
+  await check('the menu entry copies the plain locker link, replaces the fallback button, and opens statistics', async () => {
+    const menuLink = (href, raw = href) => {
+      const link = { href, copies: [], getAttribute: () => raw, closest: () => null, after(copy) { this.copies.push(copy); } };
+      link.cloneNode = () => { const copy = harness().document.createElement('a'); return Object.assign(copy, { childNodes: [], querySelectorAll: () => [], getAttributeNames: () => ['id', 'class', 'data-x'], removeAttribute(name) { (this.dropped ||= []).push(name); }, addEventListener(name, fn) { this[name] = fn; } }); };
+      return link;
+    };
+    const plain = menuLink('https://fortnite.gg/locker'), personal = menuLink('https://fortnite.gg/locker?id=424242'), shop = menuLink('https://fortnite.gg/shop'), foreign = menuLink('https://attacker.invalid/locker'), toggle = menuLink('https://fortnite.gg/locker#', '#');
+    const h = harness({ url: 'https://fortnite.gg/shop', menu: [toggle, foreign, shop, personal, plain] });
+    assert.deepEqual([toggle, foreign, shop, personal, plain].map(link => link.copies.length), [0, 0, 0, 0, 1]);
+    const [entry] = plain.copies; assert.equal(entry.textContent, 'Statistics'); assert.equal(entry.href, '#'); assert(entry.dropped.includes('id') && entry.dropped.includes('data-x') && !entry.dropped.includes('class'));
+    let prevented = 0; const event = isTrusted => ({ isTrusted, preventDefault() { prevented++; } });
+    entry.click(event(false)); assert.equal(h.api.dialog.open, false); assert.equal(h.document.body.children.length, 0);
+    h.replace('login', async signal => pendingUntilAbort(signal));
+    entry.click(event(true)); await flush(); assert.equal(h.api.dialog.open, true); assert.equal(h.api.title.textContent, 'Statistics'); assert.equal(prevented, 2);
+    h.api.close.onclick(); await flush(); await flush(); assert.equal(h.api.dialog.open, false);
+    entry.click(event(true)); await flush(); assert.equal(h.document.body.children.length, 1); h.api.close.onclick(); await flush();
+    assert(!harness({ menu: [menuLink('https://fortnite.gg/shop')] }).api.statsLauncher);
+  });
   await check('unshared statistics are reported plainly, and Sprites pages have no statistics button', async () => {
     const { h, calls } = statsHarness({ failure: { status: 204 } });
     await h.api.statsLauncher.onclick({ isTrusted: true });
     assert.equal(h.api.status.textContent, 'Statistics unavailable.'); assert.equal(h.api.title.textContent, 'Statistics');
     assert.equal(calls.filter(call => call.method === 'DELETE').length, 1);
-    assert.equal(harness({ url: 'https://fortnite.gg/sprites?id=424242' }).api.statsLauncher, null);
+    assert(!harness({ url: 'https://fortnite.gg/sprites?id=424242' }).api.statsLauncher);
   });
   await check('Sprite scope and every Sprite message retain all 13 languages', () => {
     assert.equal(spriteHarness().api.isSprites, true);
-    assert.equal(harness({ url: 'https://fortnite.gg/sprites/1-example' }).api, undefined);
+    const single = harness({ url: 'https://fortnite.gg/sprites/1-example' }); assert.equal(single.api.isSprites, false); assert(!single.api.launcher.parent); assert.equal(single.document.body.children.length, 0);
     assert.match(source, /@connect\s+api\.epicgames\.dev/);
     assert.match(source, /@connect\s+gc\.svc\.live\.fngw\.ol\.epicgames\.com/);
     assert.deepEqual(source.match(/@match\s+\S+/g).map(line => line.split(/\s+/)[1]), ['https://fortnite.gg/*']);

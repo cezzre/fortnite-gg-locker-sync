@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.1
+// @version      1.15.0.2
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -1691,15 +1691,11 @@ SOFTWARE.
   const st = (key) => (spriteMessages[lang] || spriteMessages.en)[spriteMessageKeys.indexOf(key)];
   const siteBase = 'https://fortnite.gg';
   const page = new URL(location.href);
-  // The whole site is matched so userscript managers list the script on every
-  // page, but it does nothing outside the two collection pages.
+  // Imports exist only on the two collection pages. Everywhere else the script
+  // just adds its Statistics entry to the site menu.
   const isSprites = /^\/sprites\/?$/.test(page.pathname);
-  if (
-    (!/^\/locker\/?$/.test(page.pathname) && !isSprites) ||
-    page.searchParams.has('custom-sort') ||
-    page.searchParams.has('import') ||
-    window.top !== window.self
-  )
+  const isLocker = /^\/locker\/?$/.test(page.pathname);
+  if (page.searchParams.has('custom-sort') || page.searchParams.has('import') || window.top !== window.self)
     return;
   let active = false,
     runController = null;
@@ -3253,8 +3249,81 @@ SOFTWARE.
     if (tag === 'button') node.type = 'button';
     return node;
   }
+
+  // Copies the menu's own Locker entry, so ours follows the site's style. A page
+  // can have several menus, such as a desktop and a mobile one.
+  function menuEntries(label) {
+    const links = [
+        ...document.querySelectorAll(
+          [
+            'nav',
+            'header',
+            '[role=navigation]',
+            '[class*=nav i]',
+            '[class*=menu i]',
+            '[id*=nav i]',
+            '[id*=menu i]',
+          ]
+            .map((area) => area + ' a[href]')
+            .join(),
+        ),
+      ],
+      leadsTo = (path, plain) =>
+        links.filter((link) => {
+          // "#" links resolve to the current page, which may be the locker itself.
+          if (link.getAttribute('href').startsWith('#')) return false;
+          try {
+            const url = new URL(link.href, siteBase);
+            return (
+              url.origin === siteBase && url.pathname.replace(/\/$/, '') === path && !(plain && url.search)
+            );
+          } catch {
+            return false;
+          }
+        });
+    // Links with parameters are usually part of the page rather than the menu.
+    const found = [leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
+      (x) => x.length,
+    );
+    const entries = [];
+    for (const link of found || []) {
+      const row = link.closest('li'),
+        item = row && row.querySelectorAll('a').length === 1 ? row : link,
+        copy = item.cloneNode(true),
+        entry = item === link ? copy : copy.querySelector('a');
+      for (const node of [copy, ...copy.querySelectorAll('*')]) {
+        node.classList.remove('active', 'current', 'selected');
+        for (const name of node.getAttributeNames())
+          if (/^(id|aria-current|on.*|data-.*)$/.test(name)) node.removeAttribute(name);
+      }
+      // The copied icon would be the locker's.
+      for (const icon of copy.querySelectorAll('svg, img, picture')) icon.remove();
+      const texts = [],
+        walk = (node) => {
+          for (const child of node.childNodes)
+            if (child.nodeType === 3) texts.push(child);
+            else walk(child);
+        };
+      walk(entry);
+      const text = texts.find((x) => x.data.trim());
+      if (text) {
+        for (const x of texts) x.data = '';
+        text.data = label;
+      } else entry.textContent = label;
+      entry.setAttribute('href', '#');
+      entry.removeAttribute('target');
+      entry.removeAttribute('title');
+      item.after(copy);
+      entries.push(entry);
+    }
+    return entries;
+  }
+
   const launcher = el('button', tr('Import', 'Importa'), 'button');
-  const statsLauncher = isSprites ? null : el('button', tr('Statistics', 'Statistiche'), 'button');
+  const statsLinks = menuEntries(tr('Statistics', 'Statistiche'));
+  // Without a recognizable menu, statistics stay reachable from the locker page.
+  const statsLauncher =
+    isLocker && !statsLinks.length ? el('button', tr('Statistics', 'Statistiche'), 'button') : null;
   const reorder = document.querySelector(isSprites ? '#sprites-save-image' : 'a[href*="custom-sort"]');
   // Epic Games mark via Simple Icons v14 (https://simpleicons.org/).
   const ns = 'http://www.w3.org/2000/svg';
@@ -3324,7 +3393,8 @@ SOFTWARE.
     if (typeof ResizeObserver === 'function') new ResizeObserver(alignLauncher).observe(reorder);
   }
   launcher.title = isSprites ? st('title') : tr('Import from Epic Games', 'Importa da Epic Games');
-  if (reorder) reorder.after(launcher);
+  if (!isLocker && !isSprites) launcher.hidden = true;
+  else if (reorder) reorder.after(launcher);
   else (document.querySelector('.wishlist-card') || document.body).prepend(launcher);
   if (statsLauncher) launcher.after(statsLauncher);
   const host = el('div'),
@@ -3439,18 +3509,24 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   footer.append(count, close, ok);
   // Reuse the page's own link when it has one: that exact version is cached.
   // sprites.css holds the card style and is not linked on locker pages.
-  for (const name of ['global', 'sprites']) {
+  const sheets = ['global', 'sprites'].map((name) => {
     const sheet = el('link'),
       used = [...document.querySelectorAll('link[rel="stylesheet"]')]
         .map((link) => new URL(link.href, siteBase))
         .find((url) => url.origin === siteBase && url.pathname === '/css/' + name + '.css');
     sheet.rel = 'stylesheet';
     sheet.href = used ? used.href : siteBase + '/css/' + name + '.css';
-    root.append(sheet);
-  }
+    return sheet;
+  });
   dialog.append(header, status, meter, unownedRow, grid, footer);
-  root.append(style, dialog);
-  document.body.append(host);
+  root.append(...sheets, style, dialog);
+  let attached = false;
+  // Attaching loads the stylesheets, so other pages wait until the dialog is needed.
+  function attach() {
+    if (!attached) document.body.append(host);
+    attached = true;
+  }
+  if (isLocker || isSprites) attach();
   let committed = false,
     reloadReady = false,
     goBack = null;
@@ -4159,6 +4235,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         ? st('title')
         : tr('Import from Epic Games', 'Importa da Epic Games');
     try {
+      attach();
       dialog.showModal();
       if (stats) {
         // Reads only Epic and public data, so it needs neither the locker nor its lock.
@@ -4208,4 +4285,9 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   }
   launcher.onclick = (e) => launch(e, false);
   if (statsLauncher) statsLauncher.onclick = (e) => launch(e, true);
+  for (const entry of statsLinks)
+    entry.addEventListener('click', (e) => {
+      e.preventDefault();
+      launch(e, true);
+    });
 })();
