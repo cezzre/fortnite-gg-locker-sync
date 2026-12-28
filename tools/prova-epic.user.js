@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Prova dati Epic (temporaneo)
 // @namespace    local.fortnite.probe
-// @version      2.0.0
-// @description  Controlla quali dati del giocatore Epic lascia leggere. Sola lettura, mostra solo nomi di campi.
+// @version      3.0.0
+// @description  Confronta le statistiche per stagione con il profilo Epic. Sola lettura, non mostra punteggi.
 // @match        https://fortnite.gg/*
 // @inject-into  content
 // @noframes
@@ -15,15 +15,7 @@
 // @connect      statsproxy-public-service-live.ol.epicgames.com
 // @connect      fn-service-habanero-live-public.ogs.live.on.epicgames.com
 // @connect      api.epicgames.dev
-// @connect      fngw-svc-gc-livefn.ol.epicgames.com
 // @connect      fngw-svc-ds-livefn.ol.epicgames.com
-// @connect      events-public-service-live.ol.epicgames.com
-// @connect      fn-service-discovery-live-public.ogs.live.on.epicgames.com
-// @connect      links-public-service-live.ol.epicgames.com
-// @connect      interactions-service-prod.ol.epicgames.com
-// @connect      library-service.live.use1a.on.epicgames.com
-// @connect      wasp-service-live-public.ogs.live.on.epicgames.com
-// @connect      pops-api-live-public.ogs.live.on.epicgames.com
 // ==/UserScript==
 (() => {
   'use strict';
@@ -39,9 +31,6 @@
   const eosClient =
     'ZWM2ODRiOGM2ODdmNDc5ZmFkZWEzY2IyYWQ4M2Y1YzY6ZTFmMzFjMjExZjI4NDEzMTg2MjYyZDM3YTEzZmM4NGQ=';
   const deployment = '62a9473a2dca46b29ccf17577fcf42d7';
-  const events = 'https://events-public-service-live.ol.epicgames.com/api/v1/';
-  const discovery = 'https://fn-service-discovery-live-public.ogs.live.on.epicgames.com/api/v1/links/';
-  const worlds = 'https://wasp-service-live-public.ogs.live.on.epicgames.com/api/v1/namespace/fn/worlds/';
   // First day of each season from 1 to 42, to test statistics between two dates.
   const seasonDays =
     '2017-10-25 2017-12-14 2018-02-22 2018-05-01 2018-07-12 2018-09-27 2018-12-06 2019-02-28 2019-05-09 2019-08-01 2019-10-15 2020-02-20 2020-06-17 2020-08-27 2020-12-02 2021-03-16 2021-06-08 2021-09-13 2021-12-05 2022-03-20 2022-06-05 2022-09-18 2022-12-04 2023-03-10 2023-06-09 2023-08-25 2023-11-03 2023-12-03 2024-03-09 2024-05-24 2024-08-16 2024-11-02 2024-12-01 2025-02-21 2025-05-02 2025-06-07 2025-08-07 2025-11-01 2025-11-30 2026-03-19 2026-06-06 2026-08-20'.split(
@@ -141,12 +130,6 @@
     const found = list.filter(test).length;
     return !found ? 'nessuno' : found === list.length ? 'tutti' : 'alcuni';
   };
-  // Fixed words from Epic, such as types; anything else is dropped.
-  const words = (list) =>
-    [...new Set(list.map(String))]
-      .filter((x) => /^[a-z][a-z0-9_:. -]{0,50}$/i.test(x) && !/[0-9a-f]{12}/i.test(x))
-      .sort()
-      .join(', ') || 'nessuno';
   const values = (value) => (value && typeof value === 'object' ? Object.values(value) : []);
   const failure = (reply) => {
     const code = String(reply.data?.errorCode || '');
@@ -157,7 +140,7 @@
   };
 
   async function run() {
-    const lines = ['PROVA DATI EPIC v2 (solo nomi di campi, nessun valore personale)'];
+    const lines = ['PROVA STAGIONI v3 (solo confronti e nomi di campi, nessun punteggio)'];
     const tokens = [];
     try {
       say('Mi collego a Epic Games…');
@@ -212,118 +195,177 @@
         return reply.status === 200 ? reply.data : null;
       }
 
-      await check('Permessi', oauth + 'permissions', (data) => {
-        const wanted =
-          /^(fortnite:(stats|profile|calendar)|rankings:|library:|interactions:|wasp:|discovery:|links:|pops:|friends:|presence:|events|Fortnite:)/i;
-        return words(
-          (Array.isArray(data) ? data : [])
-            .map((x) => String(x?.resource).replaceAll(session.account_id, 'ID'))
-            .filter((x) => wanted.test(x)),
-        );
-      });
-
-      const byType = (items) => {
-        const types = new Map();
-        for (const item of values(items)) {
-          const type = String(item?.templateId).split(':')[0];
-          if (!safe(type)) continue;
-          if (!types.has(type)) types.set(type, new Set());
-          for (const key of names(item.attributes)) types.get(type).add(key);
-        }
-        return [...types].sort(([a], [b]) => a.localeCompare(b));
-      };
       const profileOf = (data) =>
         data?.profileChanges?.find((x) => x.changeType === 'fullProfileUpdate')?.profile;
-      const profiles = {};
-      for (const name of ['athena', 'collections', 'common_public', 'campaign', 'creative', 'metadata'])
-        profiles[name] = profileOf(
-          await check(
-            'Profilo ' + name,
-            game + 'profile/' + id + '/client/QueryProfile?profileId=' + name + '&rvn=-1',
-            (data) => {
-              const profile = profileOf(data);
-              if (!profile) return 'risposta senza profilo';
-              const types = byType(profile.items);
-              return (
-                (name === 'athena' ? '' : '\n  dati: ' + shape(profile.stats?.attributes || {}, 3)) +
-                '\n  oggetti: ' +
-                (name === 'campaign' || name === 'metadata'
-                  ? words(types.map(([type]) => type))
-                  : types
-                      .map(
-                        ([type, keys]) => '\n   - ' + type + ' {' + [...keys].slice(0, 25).join(', ') + '}',
-                      )
-                      .join('') || 'nessuno')
-              );
-            },
-            { body: '{}' },
-          ),
+      const profile = async (name) =>
+        profileOf(
+          (
+            await get(
+              game + 'profile/' + id + '/client/QueryProfile?profileId=' + name + '&rvn=-1',
+              auth,
+              '{}',
+            )
+          ).data,
         );
-      const athena = profiles.athena,
-        quests = values(athena?.items).filter((x) => /^Quest:/.test(String(x?.templateId)));
+      say('Leggo il profilo…');
+      const athena = await profile('athena');
+      if (!athena) throw Error('Profilo non disponibile');
+      const attributes = athena.stats?.attributes || {},
+        items = values(athena.items),
+        ofType = (type) => items.filter((x) => String(x?.templateId).startsWith(type + ':'));
+
+      // Exact beginnings, when the ranked list has them.
+      const tracks = await get(rankedHost + 'tracks/query', auth),
+        begins = new Map();
+      for (const x of Array.isArray(tracks.data) ? tracks.data : []) {
+        const number = Number(
+            String(x?.leaderboardTrackingEventId).match(/ranked_(?:br|zb)_season(\d+)$/i)?.[1],
+          ),
+          begin = Date.parse(x?.beginTime);
+        if (number && begin && !(begins.get(number) <= begin)) begins.set(number, begin);
+      }
+      const midnight = (n) => Date.parse(seasonDays[n - 1]);
+      const exact = (n) => {
+        const found = begins.get(n);
+        if (!midnight(n)) return found;
+        return Math.abs(found - midnight(n)) < 3 * 86400000 ? found : midnight(n) + 8 * 3600000;
+      };
+
+      // How far a figure is from the profile, without the figure itself.
+      const compare = (found, real) => {
+        const gap = found - real,
+          size = Math.abs(gap);
+        if (!Number.isFinite(gap)) return '?';
+        if (!gap) return 'uguali';
+        const share = size / Math.max(1, real);
+        return (
+          (gap > 0 ? 'più ' : 'meno ') +
+          (size === 1
+            ? '1'
+            : size <= 3
+              ? '2-3'
+              : share <= 0.05
+                ? '<5%'
+                : share <= 0.15
+                  ? '5-15%'
+                  : share <= 0.4
+                    ? '15-40%'
+                    : '>40%')
+        );
+      };
+      const main = /playlist_(default|nobuildbr|habanero|bots_default|trios|no_?build)/i;
+      const cache = new Map();
+      const wins = async (from, to) => {
+        const key = from + '-' + to;
+        if (!cache.has(key)) {
+          const reply = await get(statsHost + id + '?startTime=' + from + '&endTime=' + to, auth),
+            total = { all: 0, main: 0 };
+          if (reply.status !== 200 || !reply.data?.stats) cache.set(key, null);
+          else {
+            for (const [name, value] of Object.entries(reply.data.stats)) {
+              if (!name.startsWith('br_placetop1_')) continue;
+              total.all += Number(value) || 0;
+              if (main.test(name)) total.main += Number(value) || 0;
+            }
+            cache.set(key, total);
+          }
+        }
+        return cache.get(key);
+      };
+      const upTo = (time) => wins(1508889600, Math.floor(time / 1000));
+      const past = (attributes.past_seasons || [])
+          .filter((x) => x?.numWins > 0 && exact(x.seasonNumber) && exact(x.seasonNumber + 1))
+          .sort((a, b) => b.seasonNumber - a.seasonNumber),
+        chosen = [...past.slice(0, 7), ...past.slice(7).filter((x, index) => index % 5 === 0)].slice(0, 11);
       lines.push(
         '',
-        '## Sfide nel profilo',
-        'con data: ' +
-          some(quests, (x) => x.attributes?.creation_time || x.attributes?.last_state_change_time),
-        'con la stagione nel nome: ' + some(quests, (x) => /_s\d\d/i.test(x.templateId)),
-        'stati: ' + words(quests.map((x) => x.attributes?.quest_state)),
+        '## Vittorie per stagione rispetto al profilo',
+        'A = ora esatta, B = mezzanotte, C = 12 ore dopo, D = periodo chiesto direttamente, E = ora esatta, solo modalità principali',
       );
-      await check('Lingotti', game + 'br-inventory/account/' + id);
-
-      // Season totals are the difference between two dates. The wins tell if it works.
-      const rows = async (end) => {
-        const reply = await get(
-          statsHost +
-            id +
-            (end ? '?startTime=1508889600&endTime=' + end : '?startTime=0&endTime=9223372036854775807'),
-          auth,
-        );
-        if (reply.status !== 200 || !reply.data?.stats) return null;
-        let wins = 0,
-          matches = 0;
-        for (const [key, value] of Object.entries(reply.data.stats)) {
-          if (/^br_placetop1_/.test(key)) wins += Number(value) || 0;
-          if (/^br_matchesplayed_/.test(key)) matches += Number(value) || 0;
-        }
-        return { wins, matches, names: Object.keys(reply.data.stats).length };
-      };
-      say('Provo: statistiche per stagione…');
-      const past = (athena?.stats?.attributes?.past_seasons || [])
-          .filter((x) => seasonDays[x?.seasonNumber])
-          .sort((a, b) => b.seasonNumber - a.seasonNumber),
-        chosen = [...past.slice(0, 8), ...past.slice(8).filter((x, index) => index % 4 === 0)],
-        totals = new Map(),
-        totalAt = async (day) => {
-          if (!totals.has(day)) totals.set(day, await rows(Date.parse(day) / 1000));
-          return totals.get(day);
-        };
-      lines.push('', '## Statistiche per stagione (vittorie calcolate con le date, rispetto al profilo)');
       for (const x of chosen) {
-        const from = await totalAt(seasonDays[x.seasonNumber - 1]),
-          to = await totalAt(seasonDays[x.seasonNumber]);
-        let result = 'nessuna risposta';
-        if (from && to) {
-          const wins = to.wins - from.wins,
-            matches = to.matches - from.matches;
-          result =
-            (matches > 0 ? 'partite presenti' : matches ? 'partite in calo' : 'nessuna partita') +
-            ', vittorie ' +
-            (wins === x.numWins ? 'uguali' : wins < x.numWins ? 'in meno' : 'in più');
-        }
-        lines.push('stagione ' + x.seasonNumber + ': ' + result);
+        const n = x.seasonNumber;
+        say('Controllo la stagione ' + n + '…');
+        const span = async (edge, kind = 'all') => {
+          const to = await upTo(edge(n + 1)),
+            from = await upTo(edge(n));
+          return to && from ? compare(to[kind] - from[kind], x.numWins) : '?';
+        };
+        const direct = await wins(Math.floor(exact(n) / 1000), Math.floor(exact(n + 1) / 1000));
+        lines.push(
+          'S' +
+            n +
+            ': A ' +
+            (await span(exact)) +
+            ' | B ' +
+            (await span((k) => midnight(k) || exact(k))) +
+            ' | C ' +
+            (await span((k) => exact(k) + 12 * 3600000)) +
+            ' | D ' +
+            (direct ? compare(direct.all, x.numWins) : '?') +
+            ' | E ' +
+            (await span(exact, 'main')),
+        );
       }
-      if (!chosen.length) lines.push('nessuna stagione passata nel profilo');
+      const ever = await wins('0', '9223372036854775807'),
+        summed = (attributes.past_seasons || []).reduce((sum, x) => sum + (Number(x?.numWins) || 0), 0),
+        current = Number(attributes.season?.numWins) || 0,
+        lifetime = Number(attributes.lifetime_wins),
+        start = exact(Number(attributes.season_num)),
+        before = start ? await upTo(start) : null;
+      lines.push(
+        '',
+        '## Totali',
+        'vittorie totali, statistiche rispetto al profilo: ' + (ever ? compare(ever.all, lifetime) : '?'),
+        'solo modalità principali: ' + (ever ? compare(ever.main, lifetime) : '?'),
+        'somma delle stagioni rispetto al profilo: ' + compare(summed + current, lifetime),
+        'stagione in corso: ' + (ever && before ? compare(ever.all - before.all, current) : '?'),
+      );
 
-      await check('Elenco delle stagioni classificate', rankedHost + 'tracks/query', (data) => {
-        const seasons = (Array.isArray(data) ? data : [])
-          .filter((x) => /^ranked[-_](br|zb)/.test(String(x?.rankingType)))
-          .map((x) => Number(String(x.leaderboardTrackingEventId).match(/_season(\d+)/i)?.[1]))
-          .filter(Boolean);
-        return seasons.length
-          ? 'stagioni da ' + Math.min(...seasons) + ' a ' + Math.max(...seasons)
-          : 'nessuna stagione';
-      });
+      const seasonAt = (date) => {
+        let found = 0;
+        for (let n = 1; exact(n); n++) if (exact(n) <= date) found = n;
+        return found;
+      };
+      const spread = (list, date) => {
+        const seasons = new Map(),
+          days = new Map();
+        for (const x of list) {
+          const time = Date.parse(date(x));
+          if (!time) continue;
+          seasons.set(seasonAt(time), 1);
+          const day = new Date(time).toISOString().slice(0, 10);
+          days.set(day, (days.get(day) || 0) + 1);
+        }
+        const most = Math.max(0, ...days.values()) / Math.max(1, list.length);
+        return (
+          'distribuiti su ' +
+          seasons.size +
+          ' stagioni; nello stesso giorno ' +
+          (most > 0.5 ? 'più di metà' : most > 0.15 ? 'una buona parte' : 'pochi')
+        );
+      };
+      lines.push('', '## Date nel profilo');
+      for (const [name, type] of [
+        ['costumi', 'AthenaCharacter'],
+        ['emote', 'AthenaDance'],
+        ['brani', 'SparksSong'],
+      ])
+        lines.push(name + ': ' + spread(ofType(type), (x) => x.attributes?.creation_time));
+      const done = ofType('Quest').filter((x) => x.attributes?.quest_state === 'Claimed');
+      lines.push('sfide completate: ' + spread(done, (x) => x.attributes?.last_state_change_time));
+
+      lines.push('', '## Formati');
+      const passes = ofType('AthenaSeason');
+      lines.push('pass con numero leggibile: ' + some(passes, (x) => /athenaseason\d+$/i.test(x.templateId)));
+      lines.push('corona: ' + shape(ofType('VictoryCrown')[0]?.attributes, 3));
+      lines.push('germoglio: ' + shape(ofType('RealitySapling')[0]?.attributes, 3));
+      const collections = values((await profile('collections'))?.items);
+      lines.push(
+        'collezioni: ' +
+          shape(collections[0]?.attributes, 3) +
+          '; elementi ' +
+          (collections.length > 1 ? 'più di uno' : collections.length),
+      );
 
       const exchange = await get(
         'https://api.epicgames.dev/auth/v1/oauth/token',
@@ -336,203 +378,26 @@
           nonce: crypto.randomUUID(),
         }).toString(),
       );
-      lines.push(
-        '',
-        '## Accesso ai servizi di gioco (EOS)',
-        exchange.data?.access_token ? 'OK ' + words(exchange.data.features || []) : failure(exchange),
-      );
-      if (exchange.data?.access_token) {
-        const eos = { token: 'Bearer ' + exchange.data.access_token },
-          locker =
-            'https://fngw-svc-gc-livefn.ol.epicgames.com/api/locker/v4/' + deployment + '/account/' + id,
-          service = 'https://fngw-svc-ds-livefn.ol.epicgames.com/api/';
-        await check(
-          'Armadietto',
-          locker + '/items',
-          (data) => {
-            const active = data.activeLoadoutGroup?.loadouts || {},
-              slots = values(active).flatMap((x) => (Array.isArray(x?.loadoutSlots) ? x.loadoutSlots : []));
-            return (
-              shape(data, 1) +
-              '\n  set attuale: ' +
-              words(Object.keys(active)) +
-              '\n  posti: ' +
-              words(slots.map((x) => x?.slotTemplate).map((x) => String(x).split(':').pop())) +
-              '\n  preset salvati: ' +
-              (data.loadoutPresets?.length ? shape(data.loadoutPresets[0], 1) : 'nessuno')
-            );
-          },
-          eos,
+      if (exchange.data?.access_token && exchange.data.product_user_id) {
+        const reply = await get(
+          'https://fngw-svc-ds-livefn.ol.epicgames.com/api/inventory/v3/' +
+            deployment +
+            '/players/' +
+            encodeURIComponent(exchange.data.product_user_id) +
+            '/%2Fbr',
+          'Bearer ' + exchange.data.access_token,
         );
-        await check(
-          'Oggetti più usati',
-          locker + '/cosmetic-usage',
-          (data) =>
-            'tipi: ' +
-            words(Object.keys(data.cosmeticUsage || {}).map((x) => x.split(':')[0])) +
-            '\n  campi: ' +
-            shape(values(data.cosmeticUsage)[0], 1) +
-            '\n  usati prima del 2026: ' +
-            some(
-              values(data.cosmeticUsage),
-              (x) => Date.parse(x?.lastUsedTimestamp) < Date.parse('2026-01-01'),
-            ),
-          eos,
-        );
-        const cosmetics = [];
-        let next = '',
-          pages = 0;
-        const first = await check(
-          'Data di ottenimento e stili',
-          locker + '/cosmetic-data?limit=100',
-          (data) => shape(data, 2),
-          eos,
-        );
-        cosmetics.push(...(first?.cosmeticItems || []));
-        next = first?.nextToken;
-        while (next && ++pages < 40) {
-          const reply = await get(
-            locker + '/cosmetic-data?limit=100&nextToken=' + encodeURIComponent(next),
-            eos.token,
-          );
-          cosmetics.push(...(reply.data?.cosmeticItems || []));
-          next = reply.data?.nextToken;
-        }
-        if (first) {
-          const dated = cosmetics.filter((x) => x?.creationTime);
+        lines.push('', '## Riconoscimenti per stagione (quanti tipi)');
+        for (const [name, text] of Object.entries(reply.data?.inventory?.contents || {})) {
+          const season = name.match(/^\/accoladecollection(\d+)$/)?.[1];
+          if (!season) continue;
+          const found = [...String(text).matchAll(/accoladeName\W+(Accolade_\w+)\W+accoladeCount\W+(\d+)/g)];
           lines.push(
-            'con la data: ' + some(cosmetics, (x) => x?.creationTime),
-            'date prima del 2025: ' +
-              some(dated, (x) => Date.parse(x.creationTime) < Date.parse('2025-01-01')),
-            'elenco completo: ' + (next ? 'no' : 'sì'),
+            'S' + season + ': ' + (found.length ? new Set(found.map((x) => x[1])).size + ' tipi' : 'nessuno'),
           );
         }
-        await check(
-          'Sfide',
-          service + 'quest/v3/' + deployment + '/progress/account/' + id,
-          (data) =>
-            shape(data, 3) +
-            '\n  stati: ' +
-            words((data.questProgress?.quests || []).map((x) => x?.state)) +
-            '\n  con la stagione nel nome: ' +
-            some(data.questProgress?.quests || [], (x) => /_s\d\d/i.test(String(x?.templateId))),
-          eos,
-        );
-        if (exchange.data.product_user_id)
-          await check(
-            'Riconoscimenti in partita',
-            service +
-              'inventory/v3/' +
-              deployment +
-              '/players/' +
-              encodeURIComponent(exchange.data.product_user_id) +
-              '/%2Fbr',
-            (data) =>
-              'contenuti: ' +
-              words(Object.keys(data.inventory?.contents || {}).map((x) => x.replace(/^\//, ''))),
-            eos,
-          );
-      }
-
-      const player = await check('Tornei: giocatore', events + 'players/Fortnite/' + id);
-      const played = [...new Set(Object.keys(player?.teams || {}).map((x) => x.split(':')[0]))].filter((x) =>
-        /^epicgames_\w+$/i.test(x),
-      );
-      const seasonOf = (list) => words(list.map((x) => String(x).match(/_(S\d+)_/i)?.[1]).filter(Boolean));
-      lines.push('tornei a cui hai partecipato, stagioni: ' + seasonOf(played));
-      await check('Tornei: elenco', events + 'events/Fortnite/data/' + id + '?showPastEvents=true', (data) =>
-        [
-          shape(data, 1),
-          'eventi: ' + shape(data.events?.[0], 1),
-          'punteggi: ' + shape(data.scores?.[0], 2),
-          'stagioni dell’elenco: ' + seasonOf((data.events || []).map((x) => x?.eventId)),
-        ].join('\n  '),
-      );
-      for (const event of played.slice(-2))
-        await check(
-          'Tornei: un risultato',
-          events + 'events/Fortnite/' + encodeURIComponent(event) + '/history/' + id,
-          (data) => shape(data, 3),
-        );
-
-      const linkTypes = (data) =>
-        shape(data, 2) + '\n  tipi: ' + words((data.results || []).map((x) => x?.linkType));
-      const history = await check(
-        'Isole giocate di recente',
-        discovery + 'history/' + id + '?limit=50',
-        linkTypes,
-      );
-      await check('Isole preferite', discovery + 'favorites/' + id + '?limit=50', linkTypes);
-      const code = history?.results?.[0]?.linkCode;
-      const links = 'https://links-public-service-live.ol.epicgames.com/links/api/fn/';
-      if (code)
-        await check('Nome e immagine di un’isola', links + 'mnemonic/' + encodeURIComponent(code), (x) =>
-          shape(x, 2),
-        );
-      await check('Isole che hai pubblicato', links + 'author/' + id);
-
-      const together = await check(
-        'Con chi giochi di più',
-        'https://interactions-service-prod.ol.epicgames.com/api/v2/interactions/aggregated/Fortnite/' +
-          id +
-          '?limit=200',
-        (data) => {
-          const list = data.aggregatedInteractions || [];
-          return (
-            shape(data, 3) +
-            '\n  tipi: ' +
-            words(list.map((x) => x?.latestInteraction?.interactionType)) +
-            '\n  stagioni: ' +
-            words(list.map((x) => x?.latestInteraction?.app).filter(Boolean)) +
-            '\n  con un conteggio: ' +
-            some(list, (x) => x?.interactionCount > 0)
-          );
-        },
-      );
-      const other = (together?.aggregatedInteractions || []).find(
-        (x) => x?.interactionCount > 0,
-      )?.toAccountId;
-      if (other)
-        await check(
-          'Nome di chi gioca con te',
-          'https://account-public-service-prod.ol.epicgames.com/account/api/public/account?accountId=' +
-            encodeURIComponent(other),
-          (data) => 'nome leggibile: ' + (typeof data?.[0]?.displayName === 'string' ? 'sì' : 'no'),
-        );
-
-      await check(
-        'Ore nel launcher',
-        'https://library-service.live.use1a.on.epicgames.com/library/api/public/playtime/account/' +
-          id +
-          '/all',
-        (data) =>
-          shape(data) +
-          '\n  Fortnite presente: ' +
-          ((Array.isArray(data) ? data : []).some((x) => /^fortnite$/i.test(String(x?.artifactId)))
-            ? 'sì'
-            : 'no'),
-      );
-
-      const owned = await check('Mondi LEGO tuoi', worlds + 'ownedBy/' + id, (data) => shape(data, 2));
-      const shared = await check('Mondi LEGO accessibili', worlds + 'accessibleTo/' + id, (data) =>
-        shape(data, 2),
-      );
-      const world = [owned, shared]
-        .flatMap((x) => (Array.isArray(x) ? x : []))
-        .find((x) => x?.worldId || x?.world?.worldId);
-      if (world)
-        await check(
-          'Tempo in un mondo LEGO',
-          worlds +
-            'world/' +
-            encodeURIComponent(world.worldId || world.world.worldId) +
-            '/playermeta/accountIds/' +
-            id,
-        );
-      await check(
-        'Pagina creatore',
-        'https://pops-api-live-public.ogs.live.on.epicgames.com/page/v1/' + id + '?playerId=' + id,
-      );
+        if (reply.status !== 200) lines.push(failure(reply));
+      } else lines.push('', '## Riconoscimenti', failure(exchange));
       say('Finito. Copia il testo qui sotto.');
     } catch (error) {
       lines.push('', 'INTERROTTA: ' + error.message);
@@ -556,7 +421,7 @@
       'padding:9px 14px;border:0;border-radius:8px;background:#f9e64f;color:#111;font:bold 15px sans-serif';
   output.style.cssText =
     'display:block;box-sizing:border-box;width:100%;height:220px;margin:8px 0;background:#17181c;color:#fff;font:13px monospace';
-  button.textContent = 'Prova dati Epic';
+  button.textContent = 'Prova stagioni Epic';
   copy.textContent = 'Copia';
   output.readOnly = true;
   output.hidden = copy.hidden = true;
