@@ -54,6 +54,11 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
 - Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
 
+**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, locker page only, no Web Lock.
+- Counters look like `br_<metric>_<input>_m0_playlist_<name>`; `placetop1` is wins. Epic has no match history. K/D is computed as kills / (matches - wins).
+- A signed-in owner can read them while private (checked live 2026-12-28). A period whose totals equal the all-time ones is dropped, because Epic then ignored it; whether periods work has not been checked live.
+- The `common_core` profile also holds purchases, receipts and gift recipients. Never show them.
+
 **Transports**: `request` uses the GM API for cross-origin JSON; `fetchData` uses `fetch` for Fortnite.GG. Both enforce their own deadline because some userscript managers ignore `timeout`. `reach` repeats a `request` that could not connect, because Safari fails the first request to a host while it asks for permission. Use it only for requests that change nothing; sign-in polling has its own loop, and `endSession` stays single.
 
 ## Invariants

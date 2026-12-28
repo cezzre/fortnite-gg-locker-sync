@@ -78,7 +78,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -717,6 +717,67 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     inventory: [{ moduleId: api.spriteModules.C8S1, counts, entitlementMetadata: metadata }]
   });
 
+  const statsHarness = ({ stats, windows = {}, failure, created = '1960-01-01T00:00:00.000Z' }) => {
+    const h = harness(), calls = [];
+    h.replace('login', async () => ({ account_id: 'test', access_token: 'test', displayName: 'Example player' }));
+    h.replace('request', async (url, auth, body, signal, method) => {
+      calls.push({ url, auth, body, method });
+      if (method === 'DELETE') return;
+      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: {}, stats: { attributes: { accountLevel: 321, level: 45, season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
+      if (url.startsWith('https://fortnite-api.com/')) return { data: [{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo', subName: 'Solo' }] };
+      assert.equal(new URL(url).hostname, 'statsproxy-public-service-live.ol.epicgames.com');
+      if (failure) throw Object.assign(Error('failed'), failure);
+      const days = Math.round((Math.floor(h.context.Date.now() / 1000) - Number(new URL(url).searchParams.get('startTime'))) / 86400);
+      const found = days in windows ? windows[days] : stats;
+      if (!found) throw Error('unavailable');
+      return { accountId: 'test', stats: found };
+    });
+    return { h, calls };
+  };
+  const exampleStats = {
+    br_kills_keyboardmouse_m0_playlist_defaultsolo: 30, br_matchesplayed_keyboardmouse_m0_playlist_defaultsolo: 20, br_placetop1_keyboardmouse_m0_playlist_defaultsolo: 5,
+    br_placetop10_keyboardmouse_m0_playlist_defaultsolo: 9, br_minutesplayed_keyboardmouse_m0_playlist_defaultsolo: 240,
+    br_kills_gamepad_m0_playlist_other_solo: 6, br_matchesplayed_gamepad_m0_playlist_other_solo: 4,
+    br_matchesplayed_touch_m0_playlist_unknown_mode_duo: 1, br_kills_touch_m0_playlist_unknown_mode_duo: -1,
+    br_arena_something: 9, s11_social_bp_level: 100, mash_bestscore: 1
+  };
+  await check('statistics add up counters once and ignore unrelated or invalid ones', () => {
+    const { statRows, statTotal, statGroups, modeNames, teamSize } = harness().api;
+    const rows = statRows(exampleStats); assert.equal(rows.length, 3);
+    const total = statTotal(rows);
+    assert.deepEqual([total.kills, total.matches, total.wins, total.minutes], [36, 25, 5, 240]);
+    assert.equal(JSON.stringify([...total.places]), '[[10,9]]');
+    const modes = statGroups(rows, modeNames([{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo' }, null, { id: 'x' }]));
+    assert.deepEqual(Array.from(modes, x => [x.name, x.matches]), [['Solo', 24], ['unknown mode duo', 1]]);
+    assert.deepEqual(Array.from(statGroups(rows, teamSize), x => x.name), ['Solo', 'Duos']);
+    for (const bad of [null, [], { br_kills_gamepad_m0_playlist_x: '3' }, { br_kills_gamepad_m0_playlist_x: 1.5 }]) assert.equal(statRows(bad).length, 0);
+  });
+  await check('statistics render without touching the locker, drop unusable periods, and end the session first', async () => {
+    const week = { br_matchesplayed_gamepad_m0_playlist_other_solo: 2 };
+    // 30 days repeats the all-time totals and 24 hours fails, so only 7 days stays.
+    const { h, calls } = statsHarness({ stats: exampleStats, windows: { 7: week, 1: null } }), { api } = h;
+    h.replace('fresh', async () => { throw Error('Unexpected locker read'); });
+    await api.statsLauncher.onclick({ isTrusted: false }); assert.equal(calls.length, 0);
+    const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 5; i++) await flush();
+    assert.equal(api.title.textContent, 'Statistics'); assert.match(api.status.textContent, /Example player · Account created: /);
+    assert.equal(api.launcher.disabled, true); assert.equal(api.ok.hidden, true); assert.equal(api.close.textContent, 'Close');
+    const bar = () => api.grid.children[0].children;
+    assert.deepEqual(bar().map(node => node.textContent), ['All time', '7 days']);
+    assert.match(api.grid.textContent, /Win rate/); assert.match(api.grid.textContent, /Past seasons/); assert.match(api.grid.textContent, /321Account level/);
+    assert.equal(api.grid.children[1].children[3].textContent, '1.80K/D');
+    bar()[1].onclick(); assert.equal(bar()[1]['aria-pressed'], 'true'); assert.equal(api.grid.children[1].children[1].textContent, '2Matches'); assert.doesNotMatch(api.grid.textContent, /Past seasons/);
+    const kill = calls.findIndex(call => call.method === 'DELETE'), names = calls.findIndex(call => call.url.startsWith('https://fortnite-api.com/'));
+    assert(kill > 0 && names > kill); assert.equal(calls[names].auth, undefined);
+    api.close.onclick(); await run;
+    assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.statsLauncher.disabled, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
+  });
+  await check('unshared statistics are reported plainly, and Sprites pages have no statistics button', async () => {
+    const { h, calls } = statsHarness({ failure: { status: 204 } });
+    await h.api.statsLauncher.onclick({ isTrusted: true });
+    assert.equal(h.api.status.textContent, 'Statistics unavailable.'); assert.equal(h.api.title.textContent, 'Statistics');
+    assert.equal(calls.filter(call => call.method === 'DELETE').length, 1);
+    assert.equal(harness({ url: 'https://fortnite.gg/sprites?id=424242' }).api.statsLauncher, null);
+  });
   await check('Sprite scope and every Sprite message retain all 13 languages', () => {
     assert.equal(spriteHarness().api.isSprites, true);
     assert.equal(harness({ url: 'https://fortnite.gg/sprites/1-example' }).api, undefined);

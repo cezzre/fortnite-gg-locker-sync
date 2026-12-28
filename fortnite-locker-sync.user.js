@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0
+// @version      1.15.0.1
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -37,6 +37,7 @@
 // @connect      fortnite-api.com
 // @connect      account-public-service-prod.ol.epicgames.com
 // @connect      fortnite-public-service-prod11.ol.epicgames.com
+// @connect      statsproxy-public-service-live.ol.epicgames.com
 // @connect      api.epicgames.dev
 // @connect      gc.svc.live.fngw.ol.epicgames.com
 // @connect      prod.fn-api.cc
@@ -190,8 +191,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'لم تعد العناصر المحددة موجودة في خزانتك.',
       'Removal not confirmed. Reload your locker before retrying.':
         'لم يتم تأكيد الإزالة. أعد تحميل خزانتك قبل المحاولة مجددًا.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. إذا طلب المتصفح إذنًا، فاسمح به: سيستمر الاستيراد تلقائيًا.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. إذا طلب المتصفح إذنًا، فاسمح به: ستستمر العملية تلقائيًا.',
+      'Statistics': 'الإحصائيات',
+      'Loading statistics…': 'جارٍ تحميل الإحصائيات…',
+      'Statistics unavailable.': 'الإحصائيات غير متاحة.',
+      'Account created: ': 'تاريخ إنشاء الحساب: ',
+      'Wins': 'الانتصارات',
+      'Matches': 'المباريات',
+      'Win rate': 'نسبة الفوز',
+      'Eliminations': 'الإقصاءات',
+      'Eliminations per match': 'الإقصاءات لكل مباراة',
+      'Time played': 'وقت اللعب',
+      'All time': 'كل الأوقات',
+      'Recent activity': 'النشاط الأخير',
+      'Modes': 'الأوضاع',
+      'Show all (': 'عرض الكل (',
+      'Team size': 'حجم الفريق',
+      'Device': 'الجهاز',
+      'Solo': 'فردي',
+      'Duos': 'ثنائي',
+      'Trios': 'ثلاثي',
+      'Squads': 'فرق',
+      'Other': 'أخرى',
+      'Keyboard and mouse': 'لوحة المفاتيح والفأرة',
+      'Controller': 'وحدة التحكم',
+      'Touch': 'اللمس',
+      'Levels': 'المستويات',
+      'Account level': 'مستوى الحساب',
+      'Season level': 'مستوى الموسم',
+      'Season wins': 'انتصارات الموسم',
+      'Past seasons': 'المواسم السابقة',
+      'Season': 'الموسم',
+      'Level': 'المستوى',
+      'Battle Pass': 'باتل باس',
+      'No matches in this period.': 'لا توجد مباريات في هذه الفترة.',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -280,8 +314,41 @@ SOFTWARE.
         'Die ausgewählten Gegenstände sind nicht mehr in deinem Spind.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Entfernen nicht bestätigt. Lade deinen Spind neu, bevor du es erneut versuchst.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Falls dein Browser um Erlaubnis bittet, stimme zu: Der Import läuft dann von selbst weiter.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Falls dein Browser um Erlaubnis bittet, stimme zu: Es geht dann von selbst weiter.',
+      'Statistics': 'Statistiken',
+      'Loading statistics…': 'Statistiken werden geladen…',
+      'Statistics unavailable.': 'Statistiken nicht verfügbar.',
+      'Account created: ': 'Konto erstellt: ',
+      'Wins': 'Siege',
+      'Matches': 'Partien',
+      'Win rate': 'Siegquote',
+      'Eliminations': 'Eliminierungen',
+      'Eliminations per match': 'Eliminierungen pro Partie',
+      'Time played': 'Spielzeit',
+      'All time': 'Gesamt',
+      'Recent activity': 'Letzte Aktivität',
+      'Modes': 'Modi',
+      'Show all (': 'Alle anzeigen (',
+      'Team size': 'Teamgröße',
+      'Device': 'Gerät',
+      'Solo': 'Solo',
+      'Duos': 'Duos',
+      'Trios': 'Trios',
+      'Squads': 'Teams',
+      'Other': 'Andere',
+      'Keyboard and mouse': 'Tastatur und Maus',
+      'Controller': 'Controller',
+      'Touch': 'Touch',
+      'Levels': 'Level',
+      'Account level': 'Konto-Level',
+      'Season level': 'Saison-Level',
+      'Season wins': 'Saisonsiege',
+      'Past seasons': 'Vergangene Saisons',
+      'Season': 'Saison',
+      'Level': 'Level',
+      'Battle Pass': 'Battle Pass',
+      'No matches in this period.': 'Keine Partien in diesem Zeitraum.',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -370,8 +437,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Los objetos seleccionados ya no están en tu taquilla.',
       'Removal not confirmed. Reload your locker before retrying.':
         'No se ha confirmado el cambio. Recarga tu taquilla antes de volver a intentarlo.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Si el navegador pide permiso, acéptalo: el proceso continuará solo.',
+      'Statistics': 'Estadísticas',
+      'Loading statistics…': 'Cargando estadísticas…',
+      'Statistics unavailable.': 'Estadísticas no disponibles.',
+      'Account created: ': 'Cuenta creada: ',
+      'Wins': 'Victorias',
+      'Matches': 'Partidas',
+      'Win rate': 'Porcentaje de victorias',
+      'Eliminations': 'Eliminaciones',
+      'Eliminations per match': 'Eliminaciones por partida',
+      'Time played': 'Tiempo de juego',
+      'All time': 'Siempre',
+      'Recent activity': 'Actividad reciente',
+      'Modes': 'Modos',
+      'Show all (': 'Mostrar todo (',
+      'Team size': 'Tamaño del equipo',
+      'Device': 'Dispositivo',
+      'Solo': 'Solitario',
+      'Duos': 'Dúos',
+      'Trios': 'Tríos',
+      'Squads': 'Escuadrones',
+      'Other': 'Otros',
+      'Keyboard and mouse': 'Teclado y ratón',
+      'Controller': 'Mando',
+      'Touch': 'Táctil',
+      'Levels': 'Niveles',
+      'Account level': 'Nivel de cuenta',
+      'Season level': 'Nivel de temporada',
+      'Season wins': 'Victorias de la temporada',
+      'Past seasons': 'Temporadas anteriores',
+      'Season': 'Temporada',
+      'Level': 'Nivel',
+      'Battle Pass': 'Pase de batalla',
+      'No matches in this period.': 'No hay partidas en este periodo.',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -460,8 +560,41 @@ SOFTWARE.
         'Los objetos seleccionados ya no están en tu casillero.',
       'Removal not confirmed. Reload your locker before retrying.':
         'No se confirmó el cambio. Recarga tu casillero antes de volver a intentarlo.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Si el navegador pide permiso, acéptalo: el proceso continuará solo.',
+      'Statistics': 'Estadísticas',
+      'Loading statistics…': 'Cargando estadísticas…',
+      'Statistics unavailable.': 'Estadísticas no disponibles.',
+      'Account created: ': 'Cuenta creada: ',
+      'Wins': 'Victorias',
+      'Matches': 'Partidas',
+      'Win rate': 'Porcentaje de victorias',
+      'Eliminations': 'Eliminaciones',
+      'Eliminations per match': 'Eliminaciones por partida',
+      'Time played': 'Tiempo de juego',
+      'All time': 'Siempre',
+      'Recent activity': 'Actividad reciente',
+      'Modes': 'Modos',
+      'Show all (': 'Mostrar todo (',
+      'Team size': 'Tamaño del equipo',
+      'Device': 'Dispositivo',
+      'Solo': 'Solitario',
+      'Duos': 'Dúos',
+      'Trios': 'Tríos',
+      'Squads': 'Escuadrones',
+      'Other': 'Otros',
+      'Keyboard and mouse': 'Teclado y mouse',
+      'Controller': 'Control',
+      'Touch': 'Táctil',
+      'Levels': 'Niveles',
+      'Account level': 'Nivel de cuenta',
+      'Season level': 'Nivel de temporada',
+      'Season wins': 'Victorias de la temporada',
+      'Past seasons': 'Temporadas anteriores',
+      'Season': 'Temporada',
+      'Level': 'Nivel',
+      'Battle Pass': 'Pase de batalla',
+      'No matches in this period.': 'No hay partidas en este período.',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -550,8 +683,41 @@ SOFTWARE.
         'Les objets sélectionnés ne sont plus dans votre casier.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Retrait non confirmé. Rechargez votre casier avant de réessayer.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Si votre navigateur demande une autorisation, acceptez-la : l’importation continuera toute seule.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Si votre navigateur demande une autorisation, acceptez-la : l’opération continuera toute seule.',
+      'Statistics': 'Statistiques',
+      'Loading statistics…': 'Chargement des statistiques…',
+      'Statistics unavailable.': 'Statistiques indisponibles.',
+      'Account created: ': 'Compte créé : ',
+      'Wins': 'Victoires',
+      'Matches': 'Parties',
+      'Win rate': 'Taux de victoire',
+      'Eliminations': 'Éliminations',
+      'Eliminations per match': 'Éliminations par partie',
+      'Time played': 'Temps de jeu',
+      'All time': 'Depuis le début',
+      'Recent activity': 'Activité récente',
+      'Modes': 'Modes',
+      'Show all (': 'Tout afficher (',
+      'Team size': 'Taille de l’équipe',
+      'Device': 'Appareil',
+      'Solo': 'Solo',
+      'Duos': 'Duos',
+      'Trios': 'Trios',
+      'Squads': 'Sections',
+      'Other': 'Autres',
+      'Keyboard and mouse': 'Clavier et souris',
+      'Controller': 'Manette',
+      'Touch': 'Tactile',
+      'Levels': 'Niveaux',
+      'Account level': 'Niveau du compte',
+      'Season level': 'Niveau de saison',
+      'Season wins': 'Victoires de la saison',
+      'Past seasons': 'Saisons précédentes',
+      'Season': 'Saison',
+      'Level': 'Niveau',
+      'Battle Pass': 'Passe de combat',
+      'No matches in this period.': 'Aucune partie sur cette période.',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -640,8 +806,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': '選択したアイテムはすでにロッカーにありません。',
       'Removal not confirmed. Reload your locker before retrying.':
         '削除を確認できませんでした。ロッカーを再読み込みしてから、もう一度お試しください。',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '。ブラウザーに許可を求められたら、許可してください。インポートは自動的に続行されます。',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '。ブラウザーに許可を求められたら、許可してください。処理は自動的に続行されます。',
+      'Statistics': '戦績',
+      'Loading statistics…': '戦績を読み込んでいます…',
+      'Statistics unavailable.': '戦績を取得できません。',
+      'Account created: ': 'アカウント作成日: ',
+      'Wins': '勝利数',
+      'Matches': 'マッチ数',
+      'Win rate': '勝率',
+      'Eliminations': '撃破数',
+      'Eliminations per match': '1マッチあたりの撃破数',
+      'Time played': 'プレイ時間',
+      'All time': '全期間',
+      'Recent activity': '最近のアクティビティ',
+      'Modes': 'モード',
+      'Show all (': 'すべて表示 (',
+      'Team size': 'チーム人数',
+      'Device': 'デバイス',
+      'Solo': 'ソロ',
+      'Duos': 'デュオ',
+      'Trios': 'トリオ',
+      'Squads': 'スクワッド',
+      'Other': 'その他',
+      'Keyboard and mouse': 'キーボードとマウス',
+      'Controller': 'コントローラー',
+      'Touch': 'タッチ',
+      'Levels': 'レベル',
+      'Account level': 'アカウントレベル',
+      'Season level': 'シーズンレベル',
+      'Season wins': 'シーズンの勝利数',
+      'Past seasons': '過去のシーズン',
+      'Season': 'シーズン',
+      'Level': 'レベル',
+      'Battle Pass': 'バトルパス',
+      'No matches in this period.': 'この期間のマッチはありません。',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -727,8 +926,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': '선택한 아이템이 더 이상 보관함에 없습니다.',
       'Removal not confirmed. Reload your locker before retrying.':
         '제거를 확인할 수 없습니다. 보관함을 새로고침한 후 다시 시도해 주세요.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. 브라우저에서 권한을 요청하면 허용해 주세요. 가져오기가 자동으로 계속됩니다.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. 브라우저에서 권한을 요청하면 허용해 주세요. 작업이 자동으로 계속됩니다.',
+      'Statistics': '통계',
+      'Loading statistics…': '통계를 불러오는 중…',
+      'Statistics unavailable.': '통계를 사용할 수 없습니다.',
+      'Account created: ': '계정 생성일: ',
+      'Wins': '승리',
+      'Matches': '매치',
+      'Win rate': '승률',
+      'Eliminations': '처치',
+      'Eliminations per match': '매치당 처치',
+      'Time played': '플레이 시간',
+      'All time': '전체',
+      'Recent activity': '최근 활동',
+      'Modes': '모드',
+      'Show all (': '모두 보기 (',
+      'Team size': '팀 규모',
+      'Device': '기기',
+      'Solo': '솔로',
+      'Duos': '듀오',
+      'Trios': '트리오',
+      'Squads': '스쿼드',
+      'Other': '기타',
+      'Keyboard and mouse': '키보드 및 마우스',
+      'Controller': '컨트롤러',
+      'Touch': '터치',
+      'Levels': '레벨',
+      'Account level': '계정 레벨',
+      'Season level': '시즌 레벨',
+      'Season wins': '시즌 승리',
+      'Past seasons': '지난 시즌',
+      'Season': '시즌',
+      'Level': '레벨',
+      'Battle Pass': '배틀패스',
+      'No matches in this period.': '이 기간에 플레이한 매치가 없습니다.',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -814,8 +1046,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Wybranych przedmiotów nie ma już w twojej szafce.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Nie potwierdzono usunięcia. Odśwież szafkę, zanim spróbujesz ponownie.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Jeśli przeglądarka poprosi o zgodę, zezwól: import będzie kontynuowany automatycznie.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Jeśli przeglądarka poprosi o zgodę, zezwól: proces będzie kontynuowany automatycznie.',
+      'Statistics': 'Statystyki',
+      'Loading statistics…': 'Wczytywanie statystyk…',
+      'Statistics unavailable.': 'Statystyki niedostępne.',
+      'Account created: ': 'Konto utworzone: ',
+      'Wins': 'Zwycięstwa',
+      'Matches': 'Mecze',
+      'Win rate': 'Procent zwycięstw',
+      'Eliminations': 'Eliminacje',
+      'Eliminations per match': 'Eliminacje na mecz',
+      'Time played': 'Czas gry',
+      'All time': 'Cały czas',
+      'Recent activity': 'Ostatnia aktywność',
+      'Modes': 'Tryby',
+      'Show all (': 'Pokaż wszystko (',
+      'Team size': 'Wielkość drużyny',
+      'Device': 'Urządzenie',
+      'Solo': 'Solo',
+      'Duos': 'Duety',
+      'Trios': 'Trójki',
+      'Squads': 'Składy',
+      'Other': 'Inne',
+      'Keyboard and mouse': 'Klawiatura i mysz',
+      'Controller': 'Kontroler',
+      'Touch': 'Dotyk',
+      'Levels': 'Poziomy',
+      'Account level': 'Poziom konta',
+      'Season level': 'Poziom sezonu',
+      'Season wins': 'Zwycięstwa w sezonie',
+      'Past seasons': 'Poprzednie sezony',
+      'Season': 'Sezon',
+      'Level': 'Poziom',
+      'Battle Pass': 'Karnet bojowy',
+      'No matches in this period.': 'Brak meczów w tym okresie.',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -903,8 +1168,41 @@ SOFTWARE.
         'Os itens selecionados não estão mais no seu vestiário.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Remoção não confirmada. Recarregue seu vestiário antes de tentar novamente.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Se o navegador pedir permissão, permita: a importação continuará sozinha.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Se o navegador pedir permissão, permita: o processo continuará sozinho.',
+      'Statistics': 'Estatísticas',
+      'Loading statistics…': 'Carregando estatísticas…',
+      'Statistics unavailable.': 'Estatísticas indisponíveis.',
+      'Account created: ': 'Conta criada: ',
+      'Wins': 'Vitórias',
+      'Matches': 'Partidas',
+      'Win rate': 'Taxa de vitórias',
+      'Eliminations': 'Eliminações',
+      'Eliminations per match': 'Eliminações por partida',
+      'Time played': 'Tempo de jogo',
+      'All time': 'Sempre',
+      'Recent activity': 'Atividade recente',
+      'Modes': 'Modos',
+      'Show all (': 'Mostrar tudo (',
+      'Team size': 'Tamanho da equipe',
+      'Device': 'Dispositivo',
+      'Solo': 'Solo',
+      'Duos': 'Duplas',
+      'Trios': 'Trios',
+      'Squads': 'Esquadrões',
+      'Other': 'Outros',
+      'Keyboard and mouse': 'Teclado e mouse',
+      'Controller': 'Controle',
+      'Touch': 'Toque',
+      'Levels': 'Níveis',
+      'Account level': 'Nível da conta',
+      'Season level': 'Nível da temporada',
+      'Season wins': 'Vitórias na temporada',
+      'Past seasons': 'Temporadas anteriores',
+      'Season': 'Temporada',
+      'Level': 'Nível',
+      'Battle Pass': 'Passe de Batalha',
+      'No matches in this period.': 'Nenhuma partida neste período.',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -991,8 +1289,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Выбранных предметов больше нет в вашем шкафчике.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Удаление не подтверждено. Обновите страницу шкафчика, прежде чем повторить попытку.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Если браузер запросит разрешение, предоставьте его: импорт продолжится автоматически.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Если браузер запросит разрешение, предоставьте его: процесс продолжится автоматически.',
+      'Statistics': 'Статистика',
+      'Loading statistics…': 'Загрузка статистики…',
+      'Statistics unavailable.': 'Статистика недоступна.',
+      'Account created: ': 'Учётная запись создана: ',
+      'Wins': 'Победы',
+      'Matches': 'Матчи',
+      'Win rate': 'Процент побед',
+      'Eliminations': 'Устранения',
+      'Eliminations per match': 'Устранений за матч',
+      'Time played': 'Время в игре',
+      'All time': 'За всё время',
+      'Recent activity': 'Недавняя активность',
+      'Modes': 'Режимы',
+      'Show all (': 'Показать все (',
+      'Team size': 'Размер команды',
+      'Device': 'Устройство',
+      'Solo': 'Одиночный',
+      'Duos': 'Пары',
+      'Trios': 'Трио',
+      'Squads': 'Отряды',
+      'Other': 'Другое',
+      'Keyboard and mouse': 'Клавиатура и мышь',
+      'Controller': 'Контроллер',
+      'Touch': 'Сенсорный экран',
+      'Levels': 'Уровни',
+      'Account level': 'Уровень учётной записи',
+      'Season level': 'Уровень сезона',
+      'Season wins': 'Победы за сезон',
+      'Past seasons': 'Прошлые сезоны',
+      'Season': 'Сезон',
+      'Level': 'Уровень',
+      'Battle Pass': 'Боевой пропуск',
+      'No matches in this period.': 'За этот период матчей нет.',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -1077,8 +1408,41 @@ SOFTWARE.
       'Selected items are no longer in your locker.': 'Seçilen eşyalar artık dolabında değil.',
       'Removal not confirmed. Reload your locker before retrying.':
         'Kaldırma doğrulanamadı. Tekrar denemeden önce dolabını yenile.',
-      '. If your browser asks for permission, allow it: the import continues on its own.':
-        '. Tarayıcın izin isterse izin ver: içe aktarma kendiliğinden devam eder.',
+      '. If your browser asks for permission, allow it: this continues on its own.':
+        '. Tarayıcın izin isterse izin ver: işlem kendiliğinden devam eder.',
+      'Statistics': 'İstatistikler',
+      'Loading statistics…': 'İstatistikler yükleniyor…',
+      'Statistics unavailable.': 'İstatistikler kullanılamıyor.',
+      'Account created: ': 'Hesap oluşturma tarihi: ',
+      'Wins': 'Zaferler',
+      'Matches': 'Maçlar',
+      'Win rate': 'Kazanma oranı',
+      'Eliminations': 'Elemeler',
+      'Eliminations per match': 'Maç başına eleme',
+      'Time played': 'Oynama süresi',
+      'All time': 'Tüm zamanlar',
+      'Recent activity': 'Son etkinlik',
+      'Modes': 'Modlar',
+      'Show all (': 'Tümünü göster (',
+      'Team size': 'Takım büyüklüğü',
+      'Device': 'Cihaz',
+      'Solo': 'Tekli',
+      'Duos': 'Çiftli',
+      'Trios': 'Üçlü',
+      'Squads': 'Ekip',
+      'Other': 'Diğer',
+      'Keyboard and mouse': 'Klavye ve fare',
+      'Controller': 'Oyun kumandası',
+      'Touch': 'Dokunmatik',
+      'Levels': 'Seviyeler',
+      'Account level': 'Hesap seviyesi',
+      'Season level': 'Sezon seviyesi',
+      'Season wins': 'Sezon zaferleri',
+      'Past seasons': 'Geçmiş sezonlar',
+      'Season': 'Sezon',
+      'Level': 'Seviye',
+      'Battle Pass': 'Savaş Bileti',
+      'No matches in this period.': 'Bu dönemde maç yok.',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -1476,6 +1840,7 @@ SOFTWARE.
           else
             finish(
               Object.assign(new Error(hostname + ' • HTTP ' + r.status), {
+                status: r.status,
                 code: String(data?.errorCode || data?.error || ''),
                 transient: r.status === 429 || r.status >= 500,
               }),
@@ -1520,8 +1885,8 @@ SOFTWARE.
           status.textContent = shown =
             error.message +
             tr(
-              '. If your browser asks for permission, allow it: the import continues on its own.',
-              '. Se il browser chiede un permesso, consentilo: l’importazione continua da sola.',
+              '. If your browser asks for permission, allow it: this continues on its own.',
+              '. Se il browser chiede un permesso, consentilo: il resto prosegue da solo.',
             );
         }
         await pause(2000, signal);
@@ -1887,30 +2252,36 @@ SOFTWARE.
     return home + '&import=' + encoded;
   }
 
+  // The complete profile of the signed-in account, or an error.
+  async function epicProfile(session, id, signal) {
+    const url =
+      fnBase +
+      '/fortnite/api/game/v2/profile/' +
+      encodeURIComponent(session.account_id) +
+      '/client/QueryProfile?profileId=' +
+      id +
+      '&rvn=-1';
+    const response = await reach(url, 'Bearer ' + session.access_token, '{}', signal);
+    assertRunning(signal);
+    const data = response.profileChanges?.find((x) => x.changeType === 'fullProfileUpdate')?.profile;
+    if (!data || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
+      throw Error(tr('Incomplete profile.', 'Profilo incompleto.'));
+    if (data.profileId !== id || data.accountId !== session.account_id)
+      throw Error(
+        tr(
+          'Epic profile does not match the signed-in account.',
+          'Il profilo Epic non corrisponde all’account connesso.',
+        ),
+      );
+    return data;
+  }
+
   async function collect(session, signal) {
     const items = [];
     let createdDay;
     for (const id of ['athena', 'common_core']) {
       assertRunning(signal);
-      const url =
-        fnBase +
-        '/fortnite/api/game/v2/profile/' +
-        encodeURIComponent(session.account_id) +
-        '/client/QueryProfile?profileId=' +
-        id +
-        '&rvn=-1';
-      const response = await reach(url, 'Bearer ' + session.access_token, '{}', signal);
-      assertRunning(signal);
-      const data = response.profileChanges?.find((x) => x.changeType === 'fullProfileUpdate')?.profile;
-      if (!data || !data.items || typeof data.items !== 'object' || Array.isArray(data.items))
-        throw Error(tr('Incomplete profile.', 'Profilo incompleto.'));
-      if (data.profileId !== id || data.accountId !== session.account_id)
-        throw Error(
-          tr(
-            'Epic profile does not match the signed-in account.',
-            'Il profilo Epic non corrisponde all’account connesso.',
-          ),
-        );
+      const data = await epicProfile(session, id, signal);
       if (id === 'athena') {
         createdDay = String(data.created || '').slice(0, 10);
         if (!validDay(createdDay))
@@ -2883,6 +3254,7 @@ SOFTWARE.
     return node;
   }
   const launcher = el('button', tr('Import', 'Importa'), 'button');
+  const statsLauncher = isSprites ? null : el('button', tr('Statistics', 'Statistiche'), 'button');
   const reorder = document.querySelector(isSprites ? '#sprites-save-image' : 'a[href*="custom-sort"]');
   // Epic Games mark via Simple Icons v14 (https://simpleicons.org/).
   const ns = 'http://www.w3.org/2000/svg';
@@ -2906,6 +3278,7 @@ SOFTWARE.
   launcherLabel.prepend(logo);
   launcher.append(launcherLabel);
   launcher.style.cssText = 'margin:5px';
+  if (statsLauncher) statsLauncher.style.cssText = 'margin:5px';
 
   function alignLauncher() {
     if (!reorder || typeof getComputedStyle !== 'function') return;
@@ -2942,6 +3315,7 @@ SOFTWARE.
       'border-left-style',
     ]) {
       launcher.style.setProperty(name, native.getPropertyValue(name));
+      statsLauncher?.style.setProperty(name, native.getPropertyValue(name));
     }
   }
   alignLauncher();
@@ -2952,6 +3326,7 @@ SOFTWARE.
   launcher.title = isSprites ? st('title') : tr('Import from Epic Games', 'Importa da Epic Games');
   if (reorder) reorder.after(launcher);
   else (document.querySelector('.wishlist-card') || document.body).prepend(launcher);
+  if (statsLauncher) launcher.after(statsLauncher);
   const host = el('div'),
     root = host.attachShadow({ mode: 'closed' }),
     style = el('style');
@@ -3009,6 +3384,24 @@ p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:a
 .pick{margin:0}
 footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 20px;background:rgba(0,0,0,.18)}
 footer span{flex:1;color:#b9bbbe;font-size:14px}
+.periods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.periods [aria-pressed=true]{background:var(--fngg-yellow);color:#111}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.figure{padding:12px 10px;border-radius:12px;background:rgba(0,0,0,.25)}
+.figure b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.figure span{display:block;margin-top:3px;color:#b9bbbe;font-size:13px;line-height:1.2}
+.mode{margin-bottom:8px;border-radius:12px;background:rgba(0,0,0,.25);font-size:15px}
+.mode .line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px}
+.mode summary{cursor:pointer;list-style:none}
+.mode summary::-webkit-details-marker{display:none}
+.mode .line span{min-width:0;overflow-wrap:anywhere}
+.mode .line small{flex:none;max-width:50%;color:#b9bbbe;font-size:13.5px;text-align:end}
+.mode .figures{padding:0 8px 8px}
+.seasons{color:#fff;width:100%;border-collapse:collapse;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px}
+.seasons th{color:#b9bbbe;font-weight:normal}
+.seasons th,.seasons td{padding:9px 12px;text-align:end}
+.seasons th:first-child,.seasons td:first-child{text-align:start}
+.more{margin-top:8px}
 footer .removes{background:#ff6b57;color:#111}
 .unowned{display:flex;flex:none;align-items:center;gap:12px;margin:0 20px 16px;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14.5px}
 .unowned span{flex:1}
@@ -3420,21 +3813,358 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       '.';
     reloadReady = true;
   }
-  launcher.onclick = async (e) => {
+  // Epic keeps one counter per metric, input device and playlist. There is no
+  // match history, only totals and the time each counter last changed.
+  function statRows(stats) {
+    const rows = new Map();
+    for (const [key, value] of Object.entries(object(stats) ? stats : {})) {
+      const match = key
+        .toLowerCase()
+        .match(
+          /^br_(kills|matchesplayed|minutesplayed|lastmodified|placetop\d+)_(keyboardmouse|gamepad|touch)_m0_playlist_(.+)$/,
+        );
+      if (!match || !Number.isSafeInteger(value) || value < 0) continue;
+      const [, metric, input, playlist] = match,
+        id = input + ':' + playlist;
+      if (!rows.has(id)) rows.set(id, { input, playlist, counters: {} });
+      rows.get(id).counters[metric] = value;
+    }
+    return [...rows.values()];
+  }
+
+  function statTotal(rows) {
+    const total = { kills: 0, matches: 0, wins: 0, minutes: 0, modified: 0, places: new Map() };
+    for (const { counters } of rows) {
+      total.kills += counters.kills || 0;
+      total.matches += counters.matchesplayed || 0;
+      total.minutes += counters.minutesplayed || 0;
+      total.modified = Math.max(total.modified, counters.lastmodified || 0);
+      for (const [metric, value] of Object.entries(counters)) {
+        if (!metric.startsWith('placetop')) continue;
+        const place = Number(metric.slice(8));
+        if (place === 1) total.wins += value;
+        else if (value) total.places.set(place, (total.places.get(place) || 0) + value);
+      }
+    }
+    return total;
+  }
+
+  function statGroups(rows, label) {
+    const groups = new Map();
+    for (const row of rows) {
+      const name = label(row);
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(row);
+    }
+    return [...groups]
+      .map(([name, list]) => ({ name, ...statTotal(list) }))
+      .filter((x) => x.matches || x.minutes || x.kills || x.wins)
+      .sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name));
+  }
+
+  function teamSize({ playlist }) {
+    if (/trio/.test(playlist)) return tr('Trios', 'Terzetti');
+    if (/duo/.test(playlist)) return tr('Duos', 'Coppie');
+    if (/squad/.test(playlist)) return tr('Squads', 'Squadre');
+    if (/solo/.test(playlist)) return tr('Solo', 'Singolo');
+    return tr('Other', 'Altro');
+  }
+
+  function deviceName({ input }) {
+    if (input === 'keyboardmouse') return tr('Keyboard and mouse', 'Tastiera e mouse');
+    if (input === 'gamepad') return tr('Controller', 'Controller');
+    return tr('Touch', 'Touch');
+  }
+
+  // Playlists that share a public name are shown as one mode. Unnamed ones keep Epic's ID.
+  function modeNames(playlists) {
+    const names = new Map();
+    for (const x of Array.isArray(playlists) ? playlists : []) {
+      const id = String(x?.id || '')
+        .toLowerCase()
+        .replace(/^playlist_/, '');
+      if (!id || typeof x.name !== 'string' || !x.name.trim()) continue;
+      const extra =
+        typeof x.subName === 'string' && x.subName.trim() !== x.name.trim() ? x.subName.trim() : '';
+      names.set(id, x.name.trim() + (extra ? ' · ' + extra : ''));
+    }
+    return ({ playlist }) => names.get(playlist) || playlist.replace(/_/g, ' ');
+  }
+
+  const statPeriods = [0, 30, 7, 1];
+
+  async function collectStats(session, signal) {
+    const profile = await epicProfile(session, 'athena', signal);
+    status.textContent = tr('Loading statistics…', 'Carico le statistiche…');
+    const load = async (days) => {
+      const start = days ? Math.floor(Date.now() / 1000) - days * 86400 : 0,
+        data = await reach(
+          'https://statsproxy-public-service-live.ol.epicgames.com/statsproxy/api/statsv2/account/' +
+            encodeURIComponent(session.account_id) +
+            '?startTime=' +
+            start +
+            '&endTime=9223372036854775807',
+          'Bearer ' + session.access_token,
+          undefined,
+          signal,
+        );
+      assertRunning(signal);
+      if (data.accountId !== session.account_id || !object(data.stats))
+        throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
+      return { days, rows: statRows(data.stats) };
+    };
+    let all;
+    try {
+      all = await load(0);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      // Epic answers 204 when it does not share the statistics.
+      if (error.status === 204) throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
+      throw error;
+    }
+    const recent = await Promise.all(
+      statPeriods.slice(1).map((days) =>
+        load(days).catch((error) => {
+          if (signal.aborted) throw error;
+          return null;
+        }),
+      ),
+    );
+    assertRunning(signal);
+    // Totals equal to the all-time ones mean that Epic ignored the period,
+    // unless the account is newer than the period itself.
+    const matches = statTotal(all.rows).matches,
+      created = Date.parse(profile.created);
+    return {
+      profile,
+      periods: [
+        all,
+        ...recent.filter(
+          (x) =>
+            x &&
+            (!matches || statTotal(x.rows).matches < matches || created > Date.now() - x.days * 86400 * 1000),
+        ),
+      ],
+    };
+  }
+
+  function showStats({ profile, periods }, playlists) {
+    const attributes = object(profile.stats?.attributes) ? profile.stats.attributes : {},
+      mode = modeNames(playlists),
+      format = (options) => {
+        const formatter = new Intl.NumberFormat(lang, options);
+        return (value) => formatter.format(value);
+      },
+      number = format({ maximumFractionDigits: 0 }),
+      ratio = format({ minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+      percent = format({ style: 'percent', maximumFractionDigits: 1 }),
+      unit = (value, name, unitDisplay) =>
+        format({ style: 'unit', unit: name, unitDisplay, maximumFractionDigits: 0 })(value),
+      played = (minutes) =>
+        minutes < 60 ? unit(minutes, 'minute', 'short') : unit(minutes / 60, 'hour', 'short');
+
+    function figures(list) {
+      const box = el('div', '', 'figures');
+      for (const [value, label] of list) {
+        const figure = el('div', '', 'figure');
+        figure.append(el('b', value), el('span', label));
+        box.append(figure);
+      }
+      return box;
+    }
+    const summary = (x) => [
+      [number(x.wins), tr('Wins', 'Vittorie')],
+      [number(x.matches), tr('Matches', 'Partite')],
+      [percent(x.matches ? x.wins / x.matches : 0), tr('Win rate', 'Percentuale di vittorie')],
+      [ratio(x.kills / Math.max(1, x.matches - x.wins)), 'K/D'],
+      [number(x.kills), tr('Eliminations', 'Eliminazioni')],
+      [played(x.minutes), tr('Time played', 'Tempo di gioco')],
+    ];
+    function section(label, nodes, limit = nodes.length) {
+      if (!nodes.length) return;
+      const head = el('div', '', 'group');
+      head.append(el('h3', label));
+      grid.append(head, ...nodes);
+      if (nodes.length <= limit) return;
+      const hidden = nodes.slice(limit),
+        more = el('button', tr('Show all (', 'Mostra tutto (') + nodes.length + ')', 'sprite-chip more');
+      for (const node of hidden) node.hidden = true;
+      more.onclick = () => {
+        for (const node of hidden) node.hidden = false;
+        more.hidden = true;
+      };
+      grid.append(more);
+    }
+    function line(tag, name, note) {
+      const node = el(tag, '', 'line');
+      node.append(el('span', name), el('small', note));
+      return node;
+    }
+    function modeRow(x) {
+      const node = el('details', '', 'mode');
+      node.append(
+        line('summary', x.name, tr('Matches', 'Partite') + ': ' + number(x.matches)),
+        figures([
+          ...summary(x),
+          [
+            ratio(x.matches ? x.kills / x.matches : 0),
+            tr('Eliminations per match', 'Eliminazioni a partita'),
+          ],
+          ...[...x.places]
+            .sort((a, b) => a[0] - b[0])
+            .map(([place, value]) => [number(value), 'Top ' + place]),
+        ]),
+      );
+      return node;
+    }
+    function recentRows(rows) {
+      const date = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' });
+      return (
+        statGroups(rows, mode)
+          // Seconds since the epoch; ignore anything that cannot be a match date.
+          .filter((x) => x.modified > 1.5e9 && x.modified * 1000 < Date.now() + 86400000)
+          .sort((a, b) => b.modified - a.modified)
+          .slice(0, 5)
+          .map((x) => {
+            const node = el('div', '', 'mode');
+            node.append(line('div', x.name, date.format(x.modified * 1000)));
+            return node;
+          })
+      );
+    }
+    function seasonTable() {
+      const seasons = (Array.isArray(attributes.past_seasons) ? attributes.past_seasons : [])
+        .filter((x) => Number.isSafeInteger(x?.seasonNumber) && x.seasonNumber > 0)
+        .sort((a, b) => b.seasonNumber - a.seasonNumber);
+      if (!seasons.length) return [];
+      const table = el('table', '', 'seasons'),
+        row = (tag, cells) => {
+          const node = el('tr');
+          node.append(...cells.map((text) => el(tag, text)));
+          table.append(node);
+        };
+      row('th', [
+        tr('Season', 'Stagione'),
+        tr('Level', 'Livello'),
+        tr('Wins', 'Vittorie'),
+        tr('Battle Pass', 'Pass Battaglia'),
+      ]);
+      for (const x of seasons)
+        row('td', [
+          String(x.seasonNumber),
+          number(Number(x.seasonLevel) || 0),
+          number(Number(x.numWins) || 0),
+          x.purchasedVIP ? '✓' : '—',
+        ]);
+      return [table];
+    }
+    function render(current) {
+      grid.replaceChildren();
+      if (periods.length > 1) {
+        const bar = el('div', '', 'periods');
+        for (const period of periods) {
+          const button = el(
+            'button',
+            period.days
+              ? period.days === 1
+                ? unit(24, 'hour', 'long')
+                : unit(period.days, 'day', 'long')
+              : tr('All time', 'Sempre'),
+            'sprite-chip',
+          );
+          button.setAttribute('aria-pressed', String(period === current));
+          button.onclick = () => render(period);
+          bar.append(button);
+        }
+        grid.append(bar);
+      }
+      const { rows } = current,
+        total = statTotal(rows);
+      if (total.matches) grid.append(figures(summary(total)));
+      else
+        grid.append(
+          el('div', tr('No matches in this period.', 'Nessuna partita in questo periodo.'), 'note'),
+        );
+      if (!current.days) section(tr('Recent activity', 'Attività recente'), recentRows(rows));
+      section(tr('Modes', 'Modalità'), statGroups(rows, mode).map(modeRow), 8);
+      section(tr('Team size', 'Dimensione della squadra'), statGroups(rows, teamSize).map(modeRow));
+      section(tr('Device', 'Dispositivo'), statGroups(rows, deviceName).map(modeRow));
+      if (current.days) return;
+      const levels = [
+        [attributes.accountLevel, tr('Account level', 'Livello account')],
+        [attributes.level, tr('Season level', 'Livello stagione')],
+        [attributes.season?.numWins, tr('Season wins', 'Vittorie stagione')],
+      ].filter(([value]) => Number.isSafeInteger(value));
+      if (levels.length)
+        section(tr('Levels', 'Livelli'), [figures(levels.map(([value, label]) => [number(value), label]))]);
+      section(tr('Past seasons', 'Stagioni passate'), seasonTable());
+    }
+    dialog.classList.add('wide');
+    grid.hidden = false;
+    render(periods[0]);
+  }
+
+  async function onceStats(signal) {
+    status.textContent = tr('Connecting to Epic Games…', 'Connessione a Epic Games…');
+    const session = await login(signal);
+    let data;
+    try {
+      assertRunning(signal);
+      status.textContent = tr('Loading statistics…', 'Carico le statistiche…');
+      data = await collectStats(session, signal);
+    } finally {
+      endSession(session.access_token);
+    }
+    assertRunning(signal);
+    let playlists;
+    try {
+      playlists = (
+        await reach(cosmeticsURL('v1/playlists'), undefined, undefined, signal, config.optionalWaitMs)
+      ).data;
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+    assertRunning(signal);
+    const created = Date.parse(data.profile.created);
+    status.textContent =
+      tr('Epic account: ', 'Account Epic: ') +
+      (session.displayName || session.account_id) +
+      (created
+        ? ' · ' +
+          tr('Account created: ', 'Account creato: ') +
+          new Intl.DateTimeFormat(lang, { dateStyle: 'medium' }).format(created)
+        : '');
+    showStats(data, playlists);
+    close.textContent = tr('Close', 'Chiudi');
+    // Keep the results on screen: finishing the run would clear the dialog.
+    await new Promise((resolve) => signal.addEventListener('abort', resolve, { once: true }));
+  }
+
+  async function launch(e, stats) {
     if (!e.isTrusted || launcher.disabled) return;
     const controller = new AbortController();
     runController = controller;
     const { signal } = controller;
     launcher.disabled = true;
+    if (statsLauncher) statsLauncher.disabled = true;
     active = true;
     committed = false;
     reloadReady = false;
     close.className = 'button-grey';
     clearList();
     close.textContent = tr('Cancel', 'Annulla');
-    title.textContent = isSprites ? st('title') : tr('Import from Epic Games', 'Importa da Epic Games');
+    title.textContent = stats
+      ? tr('Statistics', 'Statistiche')
+      : isSprites
+        ? st('title')
+        : tr('Import from Epic Games', 'Importa da Epic Games');
     try {
       dialog.showModal();
+      if (stats) {
+        // Reads only Epic and public data, so it needs neither the locker nor its lock.
+        await onceStats(signal);
+        return;
+      }
       const lockerId = isSprites ? readSpriteId() : readLockerId();
       const run = () => (isSprites ? onceSprites(lockerId, signal) : once(lockerId, signal));
       if (navigator.locks)
@@ -3456,11 +4186,13 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       else await run();
     } catch (err) {
       if (!signal.aborted) {
-        title.textContent = isSprites
-          ? st('title')
-          : committed
-            ? tr('Check your locker', 'Controlla il tuo armadietto')
-            : tr('Import stopped', 'Importazione interrotta');
+        title.textContent = stats
+          ? tr('Statistics', 'Statistiche')
+          : isSprites
+            ? st('title')
+            : committed
+              ? tr('Check your locker', 'Controlla il tuo armadietto')
+              : tr('Import stopped', 'Importazione interrotta');
         status.textContent = err.message;
       }
     } finally {
@@ -3469,8 +4201,11 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       active = committed = false;
       clearList();
       close.disabled = launcher.disabled = false;
+      if (statsLauncher) statsLauncher.disabled = false;
       close.className = reloadReady ? 'button' : 'button-grey';
       close.textContent = reloadReady ? tr('Reload', 'Ricarica') : tr('Close', 'Chiudi');
     }
-  };
+  }
+  launcher.onclick = (e) => launch(e, false);
+  if (statsLauncher) statsLauncher.onclick = (e) => launch(e, true);
 })();

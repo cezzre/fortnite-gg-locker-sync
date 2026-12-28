@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0 (in testing)
+
+- Add a **Statistics** button to the locker page. It shows your own wins, matches, K/D, eliminations and time played, by mode, team size and device, with recent activity, levels and past seasons. It also works when your statistics are private, and nothing is stored.
+
 ## 1.15.0
 
 - Continue on its own after you allow access to a site. Safari can ask for permission the first time each site is contacted, which used to stop the import. The script now says which site it is waiting for and keeps trying for up to two minutes, or 30 seconds for the optional item list.

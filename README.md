@@ -89,6 +89,12 @@ Emotes built into cosmetics you own are included. **Bundles you may own** lists 
 
 If your locker has items that aren't on your Epic account, the preview shows **Not owned on Epic**. Click **Show**, select the ones you want to take off your page and click **Remove**. They start unselected, so check first that you signed in to the right Epic account.
 
+### Your statistics
+
+Click **Statistics** on your locker page and sign in to see your wins, matches, K/D, eliminations and time played. You can open each mode for details, and switch to recent periods when Epic provides them. It works even if your statistics are private, because you are signed in as yourself.
+
+Epic reports totals, not individual matches, so there is no match list. The totals add up every mode, so they can differ from the ones shown in game.
+
 ### Your Sprites
 
 The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
@@ -112,9 +118,9 @@ Hover over a Sprite to see its exact Epic level and XP, with the values before a
 
 | Service | What it's for | What it receives |
 | :--- | :--- | :--- |
-| **Epic Games** | Sign-in, locker and Sprites | Your Epic sign-in |
+| **Epic Games** | Sign-in, locker, Sprites and statistics | Your Epic sign-in |
 | **Fortnite.GG** | Reading and updating your collection | Your Fortnite.GG session, the items you import and, for the locker, your Epic profile's creation date |
-| **Fortnite-API** | Item names, categories and built-in emotes | Nothing about your account |
+| **Fortnite-API** | Item and mode names, categories and built-in emotes | Nothing about your account |
 | **FN Api** (`prod.fn-api.cc`) | The public list of Sprites | Nothing about your account |
 
 ## FAQ
@@ -273,7 +279,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 54 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 57 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 
