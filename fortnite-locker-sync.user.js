@@ -40,8 +40,8 @@
 // @connect      api.epicgames.dev
 // @connect      gc.svc.live.fngw.ol.epicgames.com
 // @connect      prod.fn-api.cc
-// @updateURL    https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.meta.js
-// @downloadURL  https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-locker-sync.user.js
+// @updateURL    https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/beta/fortnite-locker-sync.meta.js
+// @downloadURL  https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/beta/fortnite-locker-sync.user.js
 // @license      MIT
 // ==/UserScript==
 /*

@@ -137,8 +137,8 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   await check('update metadata matches the userscript and points to the public distribution files', () => {
     const header = source.slice(0, source.indexOf('// ==/UserScript==') + '// ==/UserScript=='.length) + '\n';
     assert.equal(fs.readFileSync(path.join(root, 'fortnite-locker-sync.meta.js'), 'utf8'), header);
-    assert.match(header, /@updateURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/main\/fortnite-locker-sync\.meta\.js/);
-    assert.match(header, /@downloadURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/main\/fortnite-locker-sync\.user\.js/);
+    assert.match(header, /@updateURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/beta\/fortnite-locker-sync\.meta\.js/);
+    assert.match(header, /@downloadURL\s+https:\/\/raw\.githubusercontent\.com\/cezzre\/fortnite-gg-locker-sync\/beta\/fortnite-locker-sync\.user\.js/);
     assert.match(header, /@grant\s+GM\.xmlHttpRequest/);
     assert.match(header, /@grant\s+GM_xmlhttpRequest/);
   });
