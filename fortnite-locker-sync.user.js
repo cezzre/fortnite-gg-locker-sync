@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.5
+// @version      1.15.0.6
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -4535,9 +4535,18 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return steps[Math.floor(division / 3)] + ' ' + ['I', 'II', 'III'][division % 3];
   }
 
-  // Joins the profile's past seasons with the pass level kept in the statistics,
-  // which is stored in hundredths and also covers seasons the profile lacks.
-  function seasonHistory(past, stats, current) {
+  const passBought = (x) => x.purchased === true || x.purchasedAtLeastOnce === true;
+
+  // Only Battle Passes carry the season's own number; other passes, such as the
+  // music one, count their seasons separately.
+  function passSeason(pass) {
+    const match = String(pass?.seasonTemplateId).match(/^AthenaSeason:(?:athena)?season_?(\d+)$/i);
+    return Number(match?.[1]) || null;
+  }
+
+  // Joins the profile's past seasons with their Battle Pass and with the pass level
+  // kept in the statistics in hundredths. Each source can cover seasons the others lack.
+  function seasonHistory(past, stats, current, passes) {
     const seasons = new Map(),
       entry = (number) => {
         if (!seasons.has(number)) seasons.set(number, { number });
@@ -4551,6 +4560,13 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           xp: x.seasonXp,
           purchased: x.purchasedVIP === true,
         });
+    for (const x of Array.isArray(passes) ? passes : []) {
+      const season = passSeason(x);
+      if (!season || season === current) continue;
+      const target = entry(season);
+      target.purchased = target.purchased || passBought(x);
+      if (Number.isSafeInteger(x.level) && x.level > 0) target.pass = x.level;
+    }
     for (const [key, value] of Object.entries(stats)) {
       const match = key.match(/^s(\d+)_social_bp_level$/i),
         season = Number(match?.[1]);
@@ -4643,6 +4659,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       compact = format({ notation: 'compact', maximumFractionDigits: 1 }),
       short = (value) => (value < 1e6 ? number : compact)(value),
       ratio = format({ minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+      decimal = format({ maximumFractionDigits: 2 }),
       percent = format({ style: 'percent', maximumFractionDigits: 1 }),
       unit = (value, name, unitDisplay) =>
         format({ style: 'unit', unit: name, unitDisplay, maximumFractionDigits: 0 })(value),
@@ -4777,7 +4794,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (whole(x.level)) list.push([number(x.level), tr('Level', 'Livello')]);
       if (whole(x.wins)) list.push([number(x.wins), tr('Wins', 'Vittorie')]);
       if (whole(x.xp)) list.push([short(x.xp), tr('XP in the level', 'XP nel livello')]);
-      if (x.pass) list.push([ratio(x.pass), tr('Pass level', 'Livello del pass')]);
+      if (x.pass) list.push([decimal(x.pass), tr('Pass level', 'Livello del pass')]);
       if (x.purchased !== undefined)
         list.push([x.purchased ? '✓' : '—', tr('Battle Pass', 'Pass Battaglia')]);
       return row(
@@ -4786,10 +4803,11 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         list,
       );
     }
-    // Pass names come from Epic's template IDs, since there is no public name list.
+    // The passes that belong to no numbered season. Their names come from Epic's
+    // template IDs, since there is no public name list.
     function passRows() {
       return (Array.isArray(attributes.past_season_passes) ? attributes.past_season_passes : [])
-        .filter((x) => typeof x?.seasonTemplateId === 'string' && whole(x.level))
+        .filter((x) => typeof x?.seasonTemplateId === 'string' && whole(x.level) && !passSeason(x))
         .map((x) => {
           const name = x.seasonTemplateId
             .split(':')
@@ -4799,7 +4817,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             .replace(/([a-z])(\d)/gi, '$1 $2')
             .replace(/[_-]+/g, ' ')
             .trim();
-          return { name, level: x.level, bought: x.purchased === true || x.purchasedAtLeastOnce === true };
+          return { name, level: x.level, bought: passBought(x) };
         })
         .sort((a, b) => b.name.localeCompare(a.name, 'en', { numeric: true }))
         .map((x) =>
@@ -4864,7 +4882,12 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (xp.length) section(tr('Season XP', 'XP della stagione'), [figures(xp)]);
       section(
         tr('Past seasons', 'Stagioni passate'),
-        seasonHistory(attributes.past_seasons, current.stats, attributes.season_num).map(seasonRow),
+        seasonHistory(
+          attributes.past_seasons,
+          current.stats,
+          attributes.season_num,
+          attributes.past_season_passes,
+        ).map(seasonRow),
         8,
       );
       section(tr('Past passes', 'Pass passati'), passRows(), 8);
