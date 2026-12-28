@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.8
+// @version      1.15.0.9
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -41,6 +41,7 @@
 // @connect      fn-service-habanero-live-public.ogs.live.on.epicgames.com
 // @connect      api.epicgames.dev
 // @connect      gc.svc.live.fngw.ol.epicgames.com
+// @connect      fngw-svc-gc-livefn.ol.epicgames.com
 // @connect      prod.fn-api.cc
 // @updateURL    https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/beta/fortnite-locker-sync.meta.js
 // @downloadURL  https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/beta/fortnite-locker-sync.user.js
@@ -197,7 +198,6 @@ SOFTWARE.
       'Statistics': 'الإحصائيات',
       'Loading statistics…': 'جارٍ تحميل الإحصائيات…',
       'Statistics unavailable.': 'الإحصائيات غير متاحة.',
-      'Account created: ': 'تاريخ إنشاء الحساب: ',
       'Wins': 'الانتصارات',
       'Matches': 'المباريات',
       'Win rate': 'نسبة الفوز',
@@ -218,11 +218,7 @@ SOFTWARE.
       'Keyboard and mouse': 'لوحة المفاتيح والفأرة',
       'Controller': 'وحدة التحكم',
       'Touch': 'اللمس',
-      'Levels': 'المستويات',
       'Account level': 'مستوى الحساب',
-      'Season level': 'مستوى الموسم',
-      'Season wins': 'انتصارات الموسم',
-      'Past seasons': 'المواسم السابقة',
       'Season': 'الموسم',
       'Level': 'المستوى',
       'Battle Pass': 'باتل باس',
@@ -246,9 +242,7 @@ SOFTWARE.
       'Music': 'الموسيقى',
       'Contrails': 'آثار الهبوط',
       'Ranked': 'التصنيف',
-      'Rank': 'الرتبة',
       'Best rank': 'أفضل رتبة',
-      'Progress': 'التقدم',
       'Ranked data unavailable.': 'بيانات التصنيف غير متاحة.',
       'Bronze': 'برونزي',
       'Silver': 'فضي',
@@ -266,6 +260,17 @@ SOFTWARE.
       'Pass level': 'مستوى الباس',
       'Past passes': 'الباسات السابقة',
       'Purchased': 'تم شراؤه',
+      'Most used items': 'العناصر الأكثر استخدامًا',
+      'Most used items unavailable.': 'العناصر الأكثر استخدامًا غير متاحة.',
+      'Your career': 'مسيرتك',
+      'Level by season': 'المستوى حسب الموسم',
+      'Playing since: ': 'يلعب منذ: ',
+      'More data': 'بيانات إضافية',
+      'Previous season': 'الموسم السابق',
+      'Next season': 'الموسم التالي',
+      'Epic has no detailed statistics for this season.': 'لا تتوفر لدى Epic إحصائيات مفصلة لهذا الموسم.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'قد تكون هذه الأرقام غير مكتملة. الانتصارات في ملفك على Epic: ',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -359,7 +364,6 @@ SOFTWARE.
       'Statistics': 'Statistiken',
       'Loading statistics…': 'Statistiken werden geladen…',
       'Statistics unavailable.': 'Statistiken nicht verfügbar.',
-      'Account created: ': 'Konto erstellt: ',
       'Wins': 'Siege',
       'Matches': 'Partien',
       'Win rate': 'Siegquote',
@@ -380,11 +384,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Tastatur und Maus',
       'Controller': 'Controller',
       'Touch': 'Touch',
-      'Levels': 'Level',
       'Account level': 'Konto-Level',
-      'Season level': 'Saison-Level',
-      'Season wins': 'Saisonsiege',
-      'Past seasons': 'Vergangene Saisons',
       'Season': 'Saison',
       'Level': 'Level',
       'Battle Pass': 'Battle Pass',
@@ -408,9 +408,7 @@ SOFTWARE.
       'Music': 'Musik',
       'Contrails': 'Flugspuren',
       'Ranked': 'Rangliste',
-      'Rank': 'Rang',
       'Best rank': 'Bester Rang',
-      'Progress': 'Fortschritt',
       'Ranked data unavailable.': 'Ranglistendaten nicht verfügbar.',
       'Bronze': 'Bronze',
       'Silver': 'Silber',
@@ -428,6 +426,18 @@ SOFTWARE.
       'Pass level': 'Pass-Level',
       'Past passes': 'Vergangene Pässe',
       'Purchased': 'Gekauft',
+      'Most used items': 'Meistgenutzte Gegenstände',
+      'Most used items unavailable.': 'Meistgenutzte Gegenstände nicht verfügbar.',
+      'Your career': 'Deine Laufbahn',
+      'Level by season': 'Level pro Saison',
+      'Playing since: ': 'Spielt seit: ',
+      'More data': 'Weitere Daten',
+      'Previous season': 'Vorherige Saison',
+      'Next season': 'Nächste Saison',
+      'Epic has no detailed statistics for this season.':
+        'Epic hat für diese Saison keine detaillierten Statistiken.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Diese Zahlen sind möglicherweise unvollständig. Siege in deinem Epic-Profil: ',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -521,7 +531,6 @@ SOFTWARE.
       'Statistics': 'Estadísticas',
       'Loading statistics…': 'Cargando estadísticas…',
       'Statistics unavailable.': 'Estadísticas no disponibles.',
-      'Account created: ': 'Cuenta creada: ',
       'Wins': 'Victorias',
       'Matches': 'Partidas',
       'Win rate': 'Porcentaje de victorias',
@@ -542,11 +551,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Teclado y ratón',
       'Controller': 'Mando',
       'Touch': 'Táctil',
-      'Levels': 'Niveles',
       'Account level': 'Nivel de cuenta',
-      'Season level': 'Nivel de temporada',
-      'Season wins': 'Victorias de la temporada',
-      'Past seasons': 'Temporadas anteriores',
       'Season': 'Temporada',
       'Level': 'Nivel',
       'Battle Pass': 'Pase de batalla',
@@ -570,9 +575,7 @@ SOFTWARE.
       'Music': 'Música',
       'Contrails': 'Estelas',
       'Ranked': 'Clasificatorias',
-      'Rank': 'Rango',
       'Best rank': 'Mejor rango',
-      'Progress': 'Progreso',
       'Ranked data unavailable.': 'Datos clasificatorios no disponibles.',
       'Bronze': 'Bronce',
       'Silver': 'Plata',
@@ -590,6 +593,18 @@ SOFTWARE.
       'Pass level': 'Nivel del pase',
       'Past passes': 'Pases anteriores',
       'Purchased': 'Comprado',
+      'Most used items': 'Objetos más usados',
+      'Most used items unavailable.': 'Los objetos más usados no están disponibles.',
+      'Your career': 'Tu trayectoria',
+      'Level by season': 'Nivel por temporada',
+      'Playing since: ': 'Juega desde: ',
+      'More data': 'Más datos',
+      'Previous season': 'Temporada anterior',
+      'Next season': 'Temporada siguiente',
+      'Epic has no detailed statistics for this season.':
+        'Epic no tiene estadísticas detalladas de esta temporada.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Estas cifras pueden estar incompletas. Victorias en tu perfil de Epic: ',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -683,7 +698,6 @@ SOFTWARE.
       'Statistics': 'Estadísticas',
       'Loading statistics…': 'Cargando estadísticas…',
       'Statistics unavailable.': 'Estadísticas no disponibles.',
-      'Account created: ': 'Cuenta creada: ',
       'Wins': 'Victorias',
       'Matches': 'Partidas',
       'Win rate': 'Porcentaje de victorias',
@@ -704,11 +718,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Teclado y mouse',
       'Controller': 'Control',
       'Touch': 'Táctil',
-      'Levels': 'Niveles',
       'Account level': 'Nivel de cuenta',
-      'Season level': 'Nivel de temporada',
-      'Season wins': 'Victorias de la temporada',
-      'Past seasons': 'Temporadas anteriores',
       'Season': 'Temporada',
       'Level': 'Nivel',
       'Battle Pass': 'Pase de batalla',
@@ -732,9 +742,7 @@ SOFTWARE.
       'Music': 'Música',
       'Contrails': 'Estelas',
       'Ranked': 'Clasificatorias',
-      'Rank': 'Rango',
       'Best rank': 'Mejor rango',
-      'Progress': 'Progreso',
       'Ranked data unavailable.': 'Datos clasificatorios no disponibles.',
       'Bronze': 'Bronce',
       'Silver': 'Plata',
@@ -752,6 +760,18 @@ SOFTWARE.
       'Pass level': 'Nivel del pase',
       'Past passes': 'Pases anteriores',
       'Purchased': 'Comprado',
+      'Most used items': 'Objetos más usados',
+      'Most used items unavailable.': 'Los objetos más usados no están disponibles.',
+      'Your career': 'Tu trayectoria',
+      'Level by season': 'Nivel por temporada',
+      'Playing since: ': 'Juega desde: ',
+      'More data': 'Más datos',
+      'Previous season': 'Temporada anterior',
+      'Next season': 'Temporada siguiente',
+      'Epic has no detailed statistics for this season.':
+        'Epic no tiene estadísticas detalladas de esta temporada.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Estas cifras pueden estar incompletas. Victorias en tu perfil de Epic: ',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -845,7 +865,6 @@ SOFTWARE.
       'Statistics': 'Statistiques',
       'Loading statistics…': 'Chargement des statistiques…',
       'Statistics unavailable.': 'Statistiques indisponibles.',
-      'Account created: ': 'Compte créé : ',
       'Wins': 'Victoires',
       'Matches': 'Parties',
       'Win rate': 'Taux de victoire',
@@ -866,11 +885,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Clavier et souris',
       'Controller': 'Manette',
       'Touch': 'Tactile',
-      'Levels': 'Niveaux',
       'Account level': 'Niveau du compte',
-      'Season level': 'Niveau de saison',
-      'Season wins': 'Victoires de la saison',
-      'Past seasons': 'Saisons précédentes',
       'Season': 'Saison',
       'Level': 'Niveau',
       'Battle Pass': 'Passe de combat',
@@ -894,9 +909,7 @@ SOFTWARE.
       'Music': 'Musique',
       'Contrails': 'Traînées de condensation',
       'Ranked': 'Mode classé',
-      'Rank': 'Rang',
       'Best rank': 'Meilleur rang',
-      'Progress': 'Progression',
       'Ranked data unavailable.': 'Données classées indisponibles.',
       'Bronze': 'Bronze',
       'Silver': 'Argent',
@@ -914,6 +927,18 @@ SOFTWARE.
       'Pass level': 'Niveau du passe',
       'Past passes': 'Passes précédents',
       'Purchased': 'Acheté',
+      'Most used items': 'Objets les plus utilisés',
+      'Most used items unavailable.': 'Objets les plus utilisés indisponibles.',
+      'Your career': 'Votre carrière',
+      'Level by season': 'Niveau par saison',
+      'Playing since: ': 'Joue depuis : ',
+      'More data': 'Plus de données',
+      'Previous season': 'Saison précédente',
+      'Next season': 'Saison suivante',
+      'Epic has no detailed statistics for this season.':
+        'Epic n’a pas de statistiques détaillées pour cette saison.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Ces chiffres peuvent être incomplets. Victoires dans votre profil Epic : ',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -1007,7 +1032,6 @@ SOFTWARE.
       'Statistics': '戦績',
       'Loading statistics…': '戦績を読み込んでいます…',
       'Statistics unavailable.': '戦績を取得できません。',
-      'Account created: ': 'アカウント作成日: ',
       'Wins': '勝利数',
       'Matches': 'マッチ数',
       'Win rate': '勝率',
@@ -1028,11 +1052,7 @@ SOFTWARE.
       'Keyboard and mouse': 'キーボードとマウス',
       'Controller': 'コントローラー',
       'Touch': 'タッチ',
-      'Levels': 'レベル',
       'Account level': 'アカウントレベル',
-      'Season level': 'シーズンレベル',
-      'Season wins': 'シーズンの勝利数',
-      'Past seasons': '過去のシーズン',
       'Season': 'シーズン',
       'Level': 'レベル',
       'Battle Pass': 'バトルパス',
@@ -1056,9 +1076,7 @@ SOFTWARE.
       'Music': 'ミュージック',
       'Contrails': 'コントレイル',
       'Ranked': 'ランク',
-      'Rank': 'ランク帯',
       'Best rank': '最高ランク',
-      'Progress': '進行度',
       'Ranked data unavailable.': 'ランクのデータを取得できません。',
       'Bronze': 'ブロンズ',
       'Silver': 'シルバー',
@@ -1076,6 +1094,17 @@ SOFTWARE.
       'Pass level': 'パスレベル',
       'Past passes': '過去のパス',
       'Purchased': '購入済み',
+      'Most used items': 'よく使うアイテム',
+      'Most used items unavailable.': 'よく使うアイテムを取得できません。',
+      'Your career': 'これまでの記録',
+      'Level by season': 'シーズン別レベル',
+      'Playing since: ': 'プレイ開始: ',
+      'More data': 'その他のデータ',
+      'Previous season': '前のシーズン',
+      'Next season': '次のシーズン',
+      'Epic has no detailed statistics for this season.': 'このシーズンの詳しい統計はEpicにありません。',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'この数値は不完全な可能性があります。Epicプロフィールの勝利数: ',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -1166,7 +1195,6 @@ SOFTWARE.
       'Statistics': '통계',
       'Loading statistics…': '통계를 불러오는 중…',
       'Statistics unavailable.': '통계를 사용할 수 없습니다.',
-      'Account created: ': '계정 생성일: ',
       'Wins': '승리',
       'Matches': '매치',
       'Win rate': '승률',
@@ -1187,11 +1215,7 @@ SOFTWARE.
       'Keyboard and mouse': '키보드 및 마우스',
       'Controller': '컨트롤러',
       'Touch': '터치',
-      'Levels': '레벨',
       'Account level': '계정 레벨',
-      'Season level': '시즌 레벨',
-      'Season wins': '시즌 승리',
-      'Past seasons': '지난 시즌',
       'Season': '시즌',
       'Level': '레벨',
       'Battle Pass': '배틀패스',
@@ -1215,9 +1239,7 @@ SOFTWARE.
       'Music': '음악',
       'Contrails': '스카이다이빙 트레일',
       'Ranked': '랭크',
-      'Rank': '등급',
       'Best rank': '최고 등급',
-      'Progress': '진행도',
       'Ranked data unavailable.': '랭크 데이터를 사용할 수 없습니다.',
       'Bronze': '브론즈',
       'Silver': '실버',
@@ -1235,6 +1257,17 @@ SOFTWARE.
       'Pass level': '패스 레벨',
       'Past passes': '지난 패스',
       'Purchased': '구매함',
+      'Most used items': '가장 많이 사용한 아이템',
+      'Most used items unavailable.': '가장 많이 사용한 아이템을 불러올 수 없습니다.',
+      'Your career': '나의 커리어',
+      'Level by season': '시즌별 레벨',
+      'Playing since: ': '플레이 시작: ',
+      'More data': '추가 데이터',
+      'Previous season': '이전 시즌',
+      'Next season': '다음 시즌',
+      'Epic has no detailed statistics for this season.': '이 시즌의 상세 통계가 Epic에 없습니다.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        '이 수치는 불완전할 수 있습니다. Epic 프로필의 승리 수: ',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -1325,7 +1358,6 @@ SOFTWARE.
       'Statistics': 'Statystyki',
       'Loading statistics…': 'Wczytywanie statystyk…',
       'Statistics unavailable.': 'Statystyki niedostępne.',
-      'Account created: ': 'Konto utworzone: ',
       'Wins': 'Zwycięstwa',
       'Matches': 'Mecze',
       'Win rate': 'Procent zwycięstw',
@@ -1346,11 +1378,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Klawiatura i mysz',
       'Controller': 'Kontroler',
       'Touch': 'Dotyk',
-      'Levels': 'Poziomy',
       'Account level': 'Poziom konta',
-      'Season level': 'Poziom sezonu',
-      'Season wins': 'Zwycięstwa w sezonie',
-      'Past seasons': 'Poprzednie sezony',
       'Season': 'Sezon',
       'Level': 'Poziom',
       'Battle Pass': 'Karnet bojowy',
@@ -1374,9 +1402,7 @@ SOFTWARE.
       'Music': 'Muzyka',
       'Contrails': 'Smugi',
       'Ranked': 'Tryb rankingowy',
-      'Rank': 'Ranga',
       'Best rank': 'Najlepsza ranga',
-      'Progress': 'Postęp',
       'Ranked data unavailable.': 'Dane rankingowe niedostępne.',
       'Bronze': 'Brąz',
       'Silver': 'Srebro',
@@ -1394,6 +1420,18 @@ SOFTWARE.
       'Pass level': 'Poziom karnetu',
       'Past passes': 'Poprzednie karnety',
       'Purchased': 'Kupiony',
+      'Most used items': 'Najczęściej używane przedmioty',
+      'Most used items unavailable.': 'Najczęściej używane przedmioty są niedostępne.',
+      'Your career': 'Twoja kariera',
+      'Level by season': 'Poziom w sezonach',
+      'Playing since: ': 'Gra od: ',
+      'More data': 'Więcej danych',
+      'Previous season': 'Poprzedni sezon',
+      'Next season': 'Następny sezon',
+      'Epic has no detailed statistics for this season.':
+        'Epic nie ma szczegółowych statystyk z tego sezonu.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Te dane mogą być niepełne. Zwycięstwa w Twoim profilu Epic: ',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -1486,7 +1524,6 @@ SOFTWARE.
       'Statistics': 'Estatísticas',
       'Loading statistics…': 'Carregando estatísticas…',
       'Statistics unavailable.': 'Estatísticas indisponíveis.',
-      'Account created: ': 'Conta criada: ',
       'Wins': 'Vitórias',
       'Matches': 'Partidas',
       'Win rate': 'Taxa de vitórias',
@@ -1507,11 +1544,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Teclado e mouse',
       'Controller': 'Controle',
       'Touch': 'Toque',
-      'Levels': 'Níveis',
       'Account level': 'Nível da conta',
-      'Season level': 'Nível da temporada',
-      'Season wins': 'Vitórias na temporada',
-      'Past seasons': 'Temporadas anteriores',
       'Season': 'Temporada',
       'Level': 'Nível',
       'Battle Pass': 'Passe de Batalha',
@@ -1535,9 +1568,7 @@ SOFTWARE.
       'Music': 'Música',
       'Contrails': 'Rastros de fumaça',
       'Ranked': 'Ranqueado',
-      'Rank': 'Ranque',
       'Best rank': 'Melhor ranque',
-      'Progress': 'Progresso',
       'Ranked data unavailable.': 'Dados ranqueados indisponíveis.',
       'Bronze': 'Bronze',
       'Silver': 'Prata',
@@ -1555,6 +1586,18 @@ SOFTWARE.
       'Pass level': 'Nível do passe',
       'Past passes': 'Passes anteriores',
       'Purchased': 'Comprado',
+      'Most used items': 'Itens mais usados',
+      'Most used items unavailable.': 'Itens mais usados indisponíveis.',
+      'Your career': 'Sua carreira',
+      'Level by season': 'Nível por temporada',
+      'Playing since: ': 'Joga desde: ',
+      'More data': 'Mais dados',
+      'Previous season': 'Temporada anterior',
+      'Next season': 'Próxima temporada',
+      'Epic has no detailed statistics for this season.':
+        'A Epic não tem estatísticas detalhadas desta temporada.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Estes números podem estar incompletos. Vitórias no seu perfil da Epic: ',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -1646,7 +1689,6 @@ SOFTWARE.
       'Statistics': 'Статистика',
       'Loading statistics…': 'Загрузка статистики…',
       'Statistics unavailable.': 'Статистика недоступна.',
-      'Account created: ': 'Учётная запись создана: ',
       'Wins': 'Победы',
       'Matches': 'Матчи',
       'Win rate': 'Процент побед',
@@ -1667,11 +1709,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Клавиатура и мышь',
       'Controller': 'Контроллер',
       'Touch': 'Сенсорный экран',
-      'Levels': 'Уровни',
       'Account level': 'Уровень учётной записи',
-      'Season level': 'Уровень сезона',
-      'Season wins': 'Победы за сезон',
-      'Past seasons': 'Прошлые сезоны',
       'Season': 'Сезон',
       'Level': 'Уровень',
       'Battle Pass': 'Боевой пропуск',
@@ -1695,9 +1733,7 @@ SOFTWARE.
       'Music': 'Музыка',
       'Contrails': 'Воздушные следы',
       'Ranked': 'Рейтинг',
-      'Rank': 'Ранг',
       'Best rank': 'Лучший ранг',
-      'Progress': 'Прогресс',
       'Ranked data unavailable.': 'Данные рейтинга недоступны.',
       'Bronze': 'Бронза',
       'Silver': 'Серебро',
@@ -1715,6 +1751,17 @@ SOFTWARE.
       'Pass level': 'Уровень пропуска',
       'Past passes': 'Прошлые пропуска',
       'Purchased': 'Куплен',
+      'Most used items': 'Самые используемые предметы',
+      'Most used items unavailable.': 'Самые используемые предметы недоступны.',
+      'Your career': 'Ваша карьера',
+      'Level by season': 'Уровень по сезонам',
+      'Playing since: ': 'Играет с: ',
+      'More data': 'Другие данные',
+      'Previous season': 'Предыдущий сезон',
+      'Next season': 'Следующий сезон',
+      'Epic has no detailed statistics for this season.': 'У Epic нет подробной статистики за этот сезон.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Эти данные могут быть неполными. Побед в вашем профиле Epic: ',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -1804,7 +1851,6 @@ SOFTWARE.
       'Statistics': 'İstatistikler',
       'Loading statistics…': 'İstatistikler yükleniyor…',
       'Statistics unavailable.': 'İstatistikler kullanılamıyor.',
-      'Account created: ': 'Hesap oluşturma tarihi: ',
       'Wins': 'Zaferler',
       'Matches': 'Maçlar',
       'Win rate': 'Kazanma oranı',
@@ -1825,11 +1871,7 @@ SOFTWARE.
       'Keyboard and mouse': 'Klavye ve fare',
       'Controller': 'Oyun kumandası',
       'Touch': 'Dokunmatik',
-      'Levels': 'Seviyeler',
       'Account level': 'Hesap seviyesi',
-      'Season level': 'Sezon seviyesi',
-      'Season wins': 'Sezon zaferleri',
-      'Past seasons': 'Geçmiş sezonlar',
       'Season': 'Sezon',
       'Level': 'Seviye',
       'Battle Pass': 'Savaş Bileti',
@@ -1853,9 +1895,7 @@ SOFTWARE.
       'Music': 'Müzik',
       'Contrails': 'Dalış izleri',
       'Ranked': 'Dereceli',
-      'Rank': 'Derece',
       'Best rank': 'En iyi derece',
-      'Progress': 'İlerleme',
       'Ranked data unavailable.': 'Dereceli verileri kullanılamıyor.',
       'Bronze': 'Bronz',
       'Silver': 'Gümüş',
@@ -1873,6 +1913,17 @@ SOFTWARE.
       'Pass level': 'Bilet seviyesi',
       'Past passes': 'Geçmiş biletler',
       'Purchased': 'Satın alındı',
+      'Most used items': 'En çok kullanılan eşyalar',
+      'Most used items unavailable.': 'En çok kullanılan eşyalar kullanılamıyor.',
+      'Your career': 'Kariyerin',
+      'Level by season': 'Sezona göre seviye',
+      'Playing since: ': 'Oyuna başlama: ',
+      'More data': 'Diğer veriler',
+      'Previous season': 'Önceki sezon',
+      'Next season': 'Sonraki sezon',
+      'Epic has no detailed statistics for this season.': 'Epic’te bu sezonun ayrıntılı istatistikleri yok.',
+      'These figures may be incomplete. Wins in your Epic profile: ':
+        'Bu rakamlar eksik olabilir. Epic profilindeki galibiyetler: ',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -2505,18 +2556,24 @@ SOFTWARE.
     return ids;
   }
 
-  function mapped(items, catalog, cosmetics, bundles) {
-    const map = new Map(),
-      result = new Set(),
-      details = new Map(),
-      skipped = new Set(),
-      owned = new Set();
+  // Epic ID to Fortnite.GG ID; null marks an ambiguous one.
+  function siteIds(catalog) {
+    const map = new Map();
     for (const [key, val] of Object.entries(catalog)) {
       const k = key.toLowerCase(),
         n = Number(val);
       if (!Number.isSafeInteger(n) || n <= 0) continue;
       map.set(k, map.has(k) && map.get(k) !== n ? null : n);
     }
+    return map;
+  }
+
+  function mapped(items, catalog, cosmetics, bundles) {
+    const map = siteIds(catalog),
+      result = new Set(),
+      details = new Map(),
+      skipped = new Set(),
+      owned = new Set();
     if (map.size < config.minCatalogEntries) throw Error(tr('Incomplete catalog.', 'Catalogo incompleto.'));
     for (const item of items) {
       if (item.quantity === 0) continue;
@@ -3168,14 +3225,9 @@ SOFTWARE.
     return { incoming, skipped, incomplete };
   }
 
-  async function collectSprites(session, snapshot, signal) {
-    if (!/^[a-f0-9]{32}$/i.test(session.account_id) || !session.access_token?.startsWith('eg1~'))
-      throw spriteError('S14');
-    // Public metadata is anonymous and never receives Epic credentials or IDs.
-    const data = await reach('https://prod.fn-api.cc/v1/sprites', undefined, undefined, signal);
-    assertRunning(signal);
-    const catalog = spriteCatalog(data, snapshot);
-    const auth = await reach(
+  // Exchanges the Epic token for the one that the Sprite and locker services accept.
+  function eosSession(session, signal, waitMs) {
+    return reach(
       'https://api.epicgames.dev/auth/v1/oauth/token',
       'Basic ' + eosClient,
       new URLSearchParams({
@@ -3186,7 +3238,18 @@ SOFTWARE.
         nonce: crypto.randomUUID(),
       }).toString(),
       signal,
+      waitMs,
     );
+  }
+
+  async function collectSprites(session, snapshot, signal) {
+    if (!/^[a-f0-9]{32}$/i.test(session.account_id) || !session.access_token?.startsWith('eg1~'))
+      throw spriteError('S14');
+    // Public metadata is anonymous and never receives Epic credentials or IDs.
+    const data = await reach('https://prod.fn-api.cc/v1/sprites', undefined, undefined, signal);
+    assertRunning(signal);
+    const catalog = spriteCatalog(data, snapshot);
+    const auth = await eosSession(session, signal);
     assertRunning(signal);
     const eosSeconds =
       typeof auth.expires_in === 'number'
@@ -3871,8 +3934,6 @@ p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:a
 .pick{margin:0}
 footer{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:14px 20px;background:rgba(0,0,0,.18)}
 footer span{flex:1;color:#b9bbbe;font-size:14px}
-.periods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.periods [aria-pressed=true]{background:var(--fngg-yellow);color:#111}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .figure{padding:12px 10px;border-radius:12px;background:rgba(0,0,0,.25)}
 .figure b{display:block;font-size:clamp(15px,4.6vw,20px);line-height:1.3;overflow-wrap:anywhere}
@@ -3885,6 +3946,91 @@ footer span{flex:1;color:#b9bbbe;font-size:14px}
 .mode .line small{flex:none;max-width:50%;color:#b9bbbe;font-size:13.5px;text-align:end}
 .mode .figures{padding:0 8px 8px}
 .more{margin-top:8px}
+dialog.stats{width:min(1180px,100% - 24px);max-height:min(1000px,100dvh - 24px)}
+.stats .groups{padding:0 0 20px;container-type:inline-size}
+.st-hero{display:flex;background:radial-gradient(120% 160% at 85% 0,#7a4bff,#3f2f9c 45%,#2b2a4a)}
+.st-skin{position:relative;flex:none;width:220px;min-height:236px;overflow:hidden;background:linear-gradient(200deg,#ff9d4a,#c23a7a 70%,#5b1fa8)}
+.st-skin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.st-who{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:14px;line-height:1.35}
+.st-who b{display:block;font:22px/1.1 fn,sans-serif;overflow-wrap:anywhere}
+.st-who span{display:block}
+.st-sum{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:16px;min-width:0;padding:20px 24px}
+.st-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.st-pick select{min-height:40px;max-width:100%;padding:0 12px;border:0;border-radius:10px;background:rgba(0,0,0,.35);color:#fff;font:bold 16px fn-normal,sans-serif}
+.st-pick option{background:#24262b;color:#fff}
+.st-pick .st-on,.st-tabs [aria-pressed=true]{background:var(--fngg-yellow,#ffe74a);color:#111}
+.st-pick button:disabled{opacity:.4;cursor:default}
+[dir=rtl] .st-step{transform:scaleX(-1)}
+.st-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st-tile{padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.22)}
+.st-tile b{display:block;font:clamp(26px,3.6cqi,42px)/1.05 fn,sans-serif;overflow-wrap:anywhere}
+.st-tile span{display:block;margin-top:4px;font-weight:bold;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.st-tile small{display:block;margin-top:3px;color:#dcd5ff;font-size:13.5px;line-height:1.3}
+.st-hero .note{color:#ffe9a8}
+.st-body{display:grid;gap:16px;padding:18px 18px 0}
+.st-two{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+.st-two>:only-child{grid-column:1/-1}
+.st-card{min-width:0;padding:18px 20px;border-radius:16px;background:#1b1c20}
+.st-card .group,.st-body>.group{margin:0 0 12px}
+.st-body>.group{margin:8px 4px -4px}
+.st-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.st-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.st-item{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:12px;background:linear-gradient(200deg,#4a4e5c,#2b2d35);color:#fff;text-decoration:none}
+.st-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st-item:hover img{transform:scale(1.05)}
+.st-item:focus-visible,.st-bar:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.st-item span{position:absolute;inset:auto 0 0;padding:28px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.st-item small{display:block;margin-top:2px;color:#dcddde;font-size:13px}
+.st-item i{position:absolute;top:7px;inset-inline-start:10px;font:20px/1 fn,sans-serif;text-shadow:0 2px 4px #000}
+.st-card>.mode{margin-bottom:4px}
+.st-mode{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) repeat(3,minmax(0,64px));align-items:center;gap:12px;padding:10px 12px;font-size:15px}
+.st-mode>*{min-width:0;overflow-wrap:anywhere}
+.st-mode>:nth-child(n+3){text-align:end}
+.st-names{padding:0 12px 6px;color:#b9bbbe;font-size:12.5px;line-height:1.15}
+.st-meter{display:block;height:8px;border-radius:4px;background:#3a3c44;overflow:hidden}
+.st-meter i{display:block;height:100%;border-radius:4px;background:var(--fngg-yellow,#ffe74a)}
+.st-rank{display:flex;align-items:center;gap:12px;padding:7px 0}
+.st-rank>div{flex:1;min-width:0}
+.st-rank .line,.st-last .line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.st-rank small,.st-last small{color:#b9bbbe;font-size:13.5px;text-align:end}
+.st-rank .st-meter{margin-top:6px}
+.st-meter+small{display:block;margin-top:5px;text-align:start}
+.st-last{padding:8px 0}
+.st-badge{flex:none;display:grid;place-items:center;width:42px;height:46px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font:16px/1 fn,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.6);background:linear-gradient(#d99a63,#8a5230)}
+.st-r1{background:linear-gradient(#c5cad1,#7d848e)}
+.st-r2{background:linear-gradient(#f2c84b,#a87a13)}
+.st-r3{background:linear-gradient(#7fd0dd,#2f8296)}
+.st-r4{background:linear-gradient(#6f9bff,#2a4fb8)}
+.st-r5{background:linear-gradient(#8b93a1,#3a3f4a)}
+.st-r6{background:linear-gradient(#ff8a4a,#b32d1f)}
+.st-r7{background:linear-gradient(#c77bff,#5f25a8)}
+.st-bars{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:2px solid #4a4c54}
+.st-bar{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
+.st-bar i{display:block;width:100%;min-height:3px;border-radius:4px 4px 0 0;background:#6b6e79}
+.st-bar:hover i{background:#9a9da8}
+.st-bar[aria-pressed=true] i{background:var(--fngg-yellow,#ffe74a)}
+.st-ends{display:flex;justify-content:space-between;margin:4px 0 12px;color:#b9bbbe;font-size:13px}
+.st-more>summary{padding:14px 18px;font:18px/1 fn,sans-serif;text-transform:uppercase;cursor:pointer}
+.st-more>summary::after{content:'▾';float:inline-end}
+.st-more[open]>summary::after{content:'▴'}
+.st-more>div{padding:0 14px 14px}
+.st-more>div>.figures{padding:0}
+@container(max-width:760px){
+ .st-hero,.st-two{display:block}
+ .st-two>*+*{margin-top:16px}
+ .st-skin{width:auto;min-height:190px}
+ .st-skin img{inset:0 0 0 auto;width:152px}
+ [dir=rtl] .st-skin img{inset:0 auto 0 0}
+ .st-who{inset-inline-end:152px;background:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+ .st-sum{padding:16px}
+ .st-body{padding:16px 12px 0}
+ .st-card{padding:16px 14px}
+ .st-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .st-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .st-mode{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,54px));gap:6px;padding:10px 8px}
+ .st-mode .st-meter,.st-names>:nth-child(2){display:none}
+ .st-names{padding:0 8px 6px;hyphens:auto}
+}
 footer .removes{background:#ff6b57;color:#111}
 .unowned{display:flex;flex:none;align-items:center;gap:12px;margin:0 20px 16px;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14.5px}
 .unowned span{flex:1}
@@ -3947,10 +4093,11 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
   function clearList() {
     toggle.hidden = grid.hidden = ok.hidden = meter.hidden = unownedRow.hidden = true;
+    header.hidden = status.hidden = false;
     count.textContent = '';
     grid.replaceChildren();
     unownedRow.replaceChildren();
-    dialog.classList.remove('wide');
+    dialog.classList.remove('wide', 'stats');
     ok.className = 'button';
     ok.onclick = toggle.onclick = goBack = null;
   }
@@ -4391,28 +4538,81 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return ({ playlist }) => names.get(playlist) || playlist.replace(/_/g, ' ');
   }
 
+  function cosmeticKinds() {
+    return [
+      ['athenacharacter', tr('Outfits', 'Costumi')],
+      ['athenabackpack', tr('Back Blings', 'Dorsi decorativi')],
+      ['athenapickaxe', tr('Pickaxes', 'Picconi')],
+      ['athenadance', tr('Emotes', 'Emote')],
+      ['athenaglider', tr('Gliders', 'Deltaplani')],
+      ['athenaitemwrap', tr('Wraps', 'Coperture')],
+      ['athenaloadingscreen', tr('Loading Screens', 'Schermate di caricamento')],
+      ['athenamusicpack', tr('Music', 'Musica')],
+      ['athenaskydivecontrail', tr('Contrails', 'Scie')],
+    ];
+  }
+
   // Emoticons, sprays and toys share the emote type, so they are left out by ID.
+  function cosmeticId(templateId) {
+    const [kind, id] = String(templateId || '')
+      .toLowerCase()
+      .split(':');
+    return id && !/^(emoji|emoticon|spid|spray|toy)/.test(id) ? { kind, id } : null;
+  }
+
   function cosmeticCounts(items) {
-    const kinds = [
-        ['athenacharacter', tr('Outfits', 'Costumi')],
-        ['athenabackpack', tr('Back Blings', 'Dorsi decorativi')],
-        ['athenapickaxe', tr('Pickaxes', 'Picconi')],
-        ['athenadance', tr('Emotes', 'Emote')],
-        ['athenaglider', tr('Gliders', 'Deltaplani')],
-        ['athenaitemwrap', tr('Wraps', 'Coperture')],
-        ['athenaloadingscreen', tr('Loading Screens', 'Schermate di caricamento')],
-        ['athenamusicpack', tr('Music', 'Musica')],
-        ['athenaskydivecontrail', tr('Contrails', 'Scie')],
-      ],
+    const kinds = cosmeticKinds(),
       owned = new Map(kinds.map(([kind]) => [kind, new Set()]));
     for (const item of Object.values(items)) {
-      const [kind, id] = String(item?.templateId || '')
-        .toLowerCase()
-        .split(':');
-      if (!id || item.quantity === 0 || /^(emoji|emoticon|spid|spray|toy)/.test(id)) continue;
-      owned.get(kind)?.add(id);
+      const cosmetic = cosmeticId(item?.templateId);
+      if (cosmetic && item.quantity !== 0) owned.get(cosmetic.kind)?.add(cosmetic.id);
     }
     return kinds.map(([kind, label]) => [owned.get(kind).size, label]).filter(([value]) => value);
+  }
+
+  // What the locker service says is equipped now, and how often each cosmetic was used.
+  // Epic does not say what one use is or since when it counts.
+  function lockerUse(items, usage, account) {
+    const group = items?.activeLoadoutGroup,
+      slots = group?.accountId === account && group.loadouts?.['CosmeticLoadout:LoadoutSchema_Character'],
+      outfit = (Array.isArray(slots?.loadoutSlots) ? slots.loadoutSlots : []).find((x) =>
+        /:LoadoutSlot_Character$/i.test(String(x?.slotTemplate)),
+      ),
+      used = [];
+    for (const [key, value] of Object.entries(object(usage?.cosmeticUsage) ? usage.cosmeticUsage : {})) {
+      const cosmetic = cosmeticId(key),
+        count = value?.usageCounter;
+      if (cosmetic && Number.isSafeInteger(count) && count > 0) used.push({ ...cosmetic, count });
+    }
+    return {
+      outfit: cosmeticId(outfit?.equippedItemId)?.id || null,
+      used: used.sort((a, b) => b.count - a.count || a.id.localeCompare(b.id)),
+    };
+  }
+
+  async function collectLocker(session, signal) {
+    const auth = await eosSession(session, signal, config.optionalWaitMs);
+    assertRunning(signal);
+    if (!auth.access_token || auth.deployment_id !== spriteDeployment)
+      throw Error(tr('Invalid session', 'Sessione non valida'));
+    const read = (path) =>
+      reach(
+        'https://fngw-svc-gc-livefn.ol.epicgames.com/api/locker/v4/' +
+          spriteDeployment +
+          '/account/' +
+          encodeURIComponent(session.account_id) +
+          path,
+        'Bearer ' + auth.access_token,
+        undefined,
+        signal,
+        config.optionalWaitMs,
+      );
+    // One after the other, so that a browser asking for permission asks once.
+    const items = await read('/items');
+    assertRunning(signal);
+    const usage = await read('/cosmetic-usage');
+    assertRunning(signal);
+    return lockerUse(items, usage, session.account_id);
   }
 
   // Epic keeps one entry per mode and ranked season. The latest one played gives
@@ -4514,80 +4714,177 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return [...seasons.values()].sort((a, b) => b.number - a.number);
   }
 
-  const statPeriods = [0, 30, 7, 1];
+  // First day of each season, starting from the first one. Epic's list of ranked
+  // seasons corrects the hour and adds the seasons that began after the last entry.
+  const seasonDays = Object.freeze([
+    ...['2017-10-25', '2017-12-14', '2018-02-22', '2018-05-01', '2018-07-12', '2018-09-27', '2018-12-06'],
+    ...['2019-02-28', '2019-05-09', '2019-08-01', '2019-10-15', '2020-02-20', '2020-06-17', '2020-08-27'],
+    ...['2020-12-02', '2021-03-16', '2021-06-08', '2021-09-13', '2021-12-05', '2022-03-20', '2022-06-05'],
+    ...['2022-09-18', '2022-12-04', '2023-03-10', '2023-06-09', '2023-08-25', '2023-11-03', '2023-12-03'],
+    ...['2024-03-09', '2024-05-24', '2024-08-16', '2024-11-02', '2024-12-01', '2025-02-21', '2025-05-02'],
+    ...['2025-06-07', '2025-08-07', '2025-11-01', '2025-11-30', '2026-03-19', '2026-06-06', '2026-08-20'],
+  ]);
+
+  function seasonStarts(tracks) {
+    const starts = new Map(seasonDays.map((day, index) => [index + 1, Date.parse(day)]));
+    for (const x of Array.isArray(tracks) ? tracks : []) {
+      // The other ranked modes can begin in the middle of a season.
+      if (!/^ranked[-_](br|zb)([-_]combined)?$/i.test(String(x?.rankingType))) continue;
+      const number = Number(String(x.leaderboardTrackingEventId).match(/_season(\d+)$/i)?.[1]),
+        begin = Date.parse(x.beginTime);
+      if (!number || !(begin > 1.5e12)) continue;
+      const known = starts.get(number);
+      if (known === undefined || Math.abs(begin - known) <= 2 * 86400000) starts.set(number, begin);
+    }
+    return starts;
+  }
+
+  // Ranks belong to the season in which they were last played.
+  function seasonRanks(progress, starts, account) {
+    const groups = new Map(),
+      order = [...starts].sort((a, b) => b[1] - a[1]);
+    for (const x of progress) {
+      const played = Date.parse(x?.lastUpdated),
+        season = order.find(([, start]) => start <= played)?.[0];
+      if (!season) continue;
+      if (!groups.has(season)) groups.set(season, []);
+      groups.get(season).push(x);
+    }
+    return new Map([...groups].map(([season, list]) => [season, rankedModes(list, account)]));
+  }
+
+  // Epic compares snapshots of the totals, so asking for one season directly can give
+  // wrong figures. Subtracting two totals that start at the same time does not.
+  function windowRows(later, earlier) {
+    const before = new Map(earlier.map((x) => [x.input + ':' + x.playlist, x.counters]));
+    return later.map(({ input, playlist, counters }) => {
+      const old = before.get(input + ':' + playlist) || {},
+        left = {};
+      for (const [metric, value] of Object.entries(counters))
+        if (metric !== 'lastmodified') left[metric] = Math.max(0, value - (old[metric] || 0));
+      return { input, playlist, counters: left };
+    });
+  }
 
   async function collectStats(session, signal) {
     const profile = await epicProfile(session, 'athena', signal);
     status.textContent = tr('Loading statistics…', 'Carico le statistiche…');
-    const load = async (days) => {
-      const start = days ? Math.floor(Date.now() / 1000) - days * 86400 : 0,
-        data = await reach(
-          'https://statsproxy-public-service-live.ol.epicgames.com/statsproxy/api/statsv2/account/' +
-            encodeURIComponent(session.account_id) +
-            '?startTime=' +
-            start +
-            '&endTime=9223372036854775807',
-          'Bearer ' + session.access_token,
-          undefined,
-          signal,
-        );
+    const load = async (end, waitMs) => {
+      const data = await reach(
+        'https://statsproxy-public-service-live.ol.epicgames.com/statsproxy/api/statsv2/account/' +
+          encodeURIComponent(session.account_id) +
+          (end
+            ? '?startTime=' + Date.parse(seasonDays[0]) / 1000 + '&endTime=' + Math.floor(end / 1000)
+            : '?startTime=0&endTime=9223372036854775807'),
+        'Bearer ' + session.access_token,
+        undefined,
+        signal,
+        waitMs,
+      );
       assertRunning(signal);
       if (data.accountId !== session.account_id || !object(data.stats))
         throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
-      return { days, rows: statRows(data.stats), stats: data.stats };
+      return data.stats;
     };
-    let all;
+    let stats;
     try {
-      all = await load(0);
+      stats = await load();
     } catch (error) {
       if (signal.aborted) throw error;
       // Epic answers 204 when it does not share the statistics.
       if (error.status === 204) throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
       throw error;
     }
-    const loadRanked = reach(
-      'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/trackprogress/' +
-        encodeURIComponent(session.account_id),
-      'Bearer ' + session.access_token,
-      undefined,
-      signal,
-      config.optionalWaitMs,
-    ).then(
-      (tracks) => (Array.isArray(tracks) ? rankedModes(tracks, session.account_id) : null),
-      () => null,
-    );
-    const recent = await Promise.all(
-      statPeriods.slice(1).map((days) =>
-        load(days).catch((error) => {
+    const habanero = (path) =>
+      reach(
+        'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/' + path,
+        'Bearer ' + session.access_token,
+        undefined,
+        signal,
+        config.optionalWaitMs,
+      ).then(
+        (list) => (Array.isArray(list) ? list : null),
+        () => null,
+      );
+    const [progress, tracks, locker] = await Promise.all([
+      habanero('trackprogress/' + encodeURIComponent(session.account_id)),
+      habanero('tracks/query'),
+      collectLocker(session, signal).catch((error) => ({ error: error.message })),
+    ]);
+    assertRunning(signal);
+    const rows = statRows(stats),
+      starts = seasonStarts(tracks),
+      attributes = object(profile.stats?.attributes) ? profile.stats.attributes : {},
+      current = attributes.season_num,
+      seasons = seasonHistory(attributes.past_seasons, stats, current, attributes.past_season_passes);
+    if (Number.isSafeInteger(current) && current > 0)
+      seasons.unshift({
+        number: current,
+        level: attributes.level,
+        wins: attributes.season?.numWins,
+        ...(typeof attributes.book_purchased === 'boolean' && { purchased: attributes.book_purchased }),
+      });
+    // The totals at the start of each season and of the next one.
+    const totals = new Map(),
+      created = Date.parse(profile.created),
+      ends = [
+        ...new Set(
+          seasons.flatMap(({ number }) => [
+            starts.get(number),
+            number === current ? undefined : starts.get(number + 1),
+          ]),
+        ),
+      ].filter(Boolean),
+      queue = ends.filter((end) => !(end <= created));
+    for (const end of ends) if (end <= created) totals.set(end, []);
+    const asked = queue.length;
+    let failures = 0;
+    async function next() {
+      while (queue.length && failures < 3) {
+        const end = queue.shift();
+        try {
+          totals.set(end, statRows(await load(end, config.optionalWaitMs)));
+        } catch (error) {
           if (signal.aborted) throw error;
-          return null;
-        }),
-      ),
-    );
+          failures++;
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: 6 }, next));
     assertRunning(signal);
-    const ranked = await loadRanked;
-    assertRunning(signal);
-    // Totals equal to the all-time ones mean that Epic ignored the period,
-    // unless the account is newer than the period itself.
-    const matches = statTotal(all.rows).matches,
-      created = Date.parse(profile.created);
+    // Past totals that all equal today's mean that Epic ignored the dates.
+    const matches = statTotal(rows).matches,
+      ignored =
+        asked > 1 && matches > 0 && [...totals.values()].every((x) => statTotal(x).matches >= matches);
+    for (const season of seasons) {
+      const later = season.number === current ? rows : totals.get(starts.get(season.number + 1)),
+        earlier = totals.get(starts.get(season.number));
+      season.rows = later && earlier && !ignored ? windowRows(later, earlier) : null;
+    }
     return {
       profile,
-      ranked,
-      periods: [
-        all,
-        ...recent.filter(
-          (x) =>
-            x &&
-            (!matches || statTotal(x.rows).matches < matches || created > Date.now() - x.days * 86400 * 1000),
-        ),
-      ],
+      rows,
+      seasons,
+      current,
+      locker,
+      ranked: progress && {
+        all: rankedModes(progress, session.account_id),
+        seasons: seasonRanks(progress, starts, session.account_id),
+      },
     };
   }
 
-  function showStats({ profile, periods, ranked }, playlists) {
+  // `lists` holds the public data that gives names and links to Epic's IDs.
+  function showStats({ profile, rows, seasons, current, ranked, locker }, name, lists) {
     const attributes = object(profile.stats?.attributes) ? profile.stats.attributes : {},
-      mode = modeNames(playlists),
+      mode = modeNames(lists.playlists),
+      sites = siteIds(object(lists.catalog) ? lists.catalog : {}),
+      names = new Map(
+        (Array.isArray(lists.cosmetics) ? lists.cosmetics : []).map((x) => [
+          String(x?.id || '').toLowerCase(),
+          x?.name,
+        ]),
+      ),
       format = (options) => {
         const formatter = new Intl.NumberFormat(lang, options);
         return (value) => formatter.format(value);
@@ -4602,52 +4899,44 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       unit = (value, name, unitDisplay) =>
         format({ style: 'unit', unit: name, unitDisplay, maximumFractionDigits: 0 })(value),
       played = (minutes) =>
-        minutes < 60 ? unit(minutes, 'minute', 'short') : unit(minutes / 60, 'hour', 'short');
+        minutes < 60 ? unit(minutes, 'minute', 'short') : unit(minutes / 60, 'hour', 'short'),
+      whole = (value) => Number.isSafeInteger(value) && value >= 0,
+      shortDate = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: '2-digit' }),
+      deaths = (x) => ratio(x.kills / Math.max(1, x.matches - x.wins)),
+      seasonName = (x) => tr('Season', 'Stagione') + ' ' + x.number;
 
+    function box(cls, ...nodes) {
+      const node = el('div', '', cls);
+      node.append(...nodes);
+      return node;
+    }
+    function heading(label) {
+      return box('group', el('h3', label));
+    }
     function figures(list) {
-      const box = el('div', '', 'figures');
-      for (const [value, label] of list) {
-        const figure = el('div', '', 'figure');
-        figure.append(el('b', value), el('span', label));
-        box.append(figure);
-      }
-      return box;
+      return box(
+        'figures',
+        ...list.map(([value, label]) => box('figure', el('b', value), el('span', label))),
+      );
     }
-    const summary = (x) => [
-      [number(x.wins), tr('Wins', 'Vittorie')],
-      [number(x.matches), tr('Matches', 'Partite')],
-      [percent(x.matches ? x.wins / x.matches : 0), tr('Win rate', 'Percentuale di vittorie')],
-      [ratio(x.kills / Math.max(1, x.matches - x.wins)), 'K/D'],
-      [number(x.kills), tr('Eliminations', 'Eliminazioni')],
-      [played(x.minutes), tr('Time played', 'Tempo di gioco')],
-    ];
-    // Epic does not document these profile fields, so each one appears only if usable.
-    function details(x, everything) {
-      const list = [
-        [short(x.score), tr('Score', 'Punteggio')],
-        [short(x.outlived), tr('Players outlived', 'Giocatori superati')],
-        [ratio(x.matches ? x.kills / x.matches : 0), tr('Eliminations per match', 'Eliminazioni a partita')],
-        [played(x.matches ? x.minutes / x.matches : 0), tr('Average match', 'Durata media partita')],
-      ];
-      if (x.wins) list.push([number(x.matches / x.wins), tr('Matches per win', 'Partite per vittoria')]);
-      if (!everything) return list;
-      const crowned = Object.values(profile.items).find((item) =>
-          /^victorycrown:/i.test(String(item?.templateId)),
-        )?.attributes?.victory_crown_account_data?.total_royal_royales_achieved_count,
-        last = Date.parse(attributes.last_match_end_datetime),
-        seasons = Array.isArray(attributes.past_seasons) ? attributes.past_seasons.length : 0;
-      if (Number.isSafeInteger(crowned))
-        list.push([number(crowned), tr('Crowned Victories', 'Vittorie coronate')]);
-      if (seasons) list.push([number(seasons), tr('Seasons played', 'Stagioni giocate')]);
-      if (last > 1.5e12) list.push([shortDate.format(last), tr('Last match', 'Ultima partita')]);
-      return list;
+    function line(tag, name, note) {
+      const node = el(tag, '', 'line');
+      node.append(el('span', name), el('small', note));
+      return node;
     }
-    function section(label, nodes, limit = nodes.length) {
-      if (!nodes.length) return;
-      const head = el('div', '', 'group');
-      head.append(el('h3', label));
-      grid.append(head, ...nodes);
-      if (nodes.length <= limit) return;
+    function row(name, note) {
+      return box('mode', line('div', name, note));
+    }
+    function meter(share) {
+      const node = el('span', '', 'st-meter'),
+        fill = el('i');
+      fill.style.width = Math.min(100, Math.max(0, share * 100)) + '%';
+      node.append(fill);
+      return node;
+    }
+    // Rows past the limit stay hidden behind a button.
+    function limited(nodes, limit) {
+      if (nodes.length <= limit) return nodes;
       const hidden = nodes.slice(limit),
         more = el('button', tr('Show all (', 'Mostra tutto (') + nodes.length + ')', 'sprite-chip more');
       for (const node of hidden) node.hidden = true;
@@ -4655,20 +4944,39 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         for (const node of hidden) node.hidden = false;
         more.hidden = true;
       };
-      grid.append(more);
+      return [...nodes, more];
     }
-    function line(tag, name, note) {
-      const node = el(tag, '', 'line');
-      node.append(el('span', name), el('small', note));
-      return node;
-    }
-    function modeRow(x) {
-      const node = el('details', '', 'mode');
+    const summary = (x) => [
+      [number(x.wins), tr('Wins', 'Vittorie reali')],
+      [number(x.matches), tr('Matches', 'Partite')],
+      [percent(x.matches ? x.wins / x.matches : 0), tr('Win rate', 'Percentuale di vittorie')],
+      [deaths(x), 'K/D'],
+      [number(x.kills), tr('Eliminations', 'Eliminazioni')],
+      [played(x.minutes), tr('Time played', 'Tempo di gioco')],
+    ];
+    const averages = (x) => [
+      [short(x.score), tr('Score', 'Punteggio')],
+      [short(x.outlived), tr('Players outlived', 'Giocatori superati')],
+      [ratio(x.matches ? x.kills / x.matches : 0), tr('Eliminations per match', 'Eliminazioni a partita')],
+      [played(x.matches ? x.minutes / x.matches : 0), tr('Average match', 'Durata media partita')],
+      ...(x.wins ? [[number(x.matches / x.wins), tr('Matches per win', 'Partite per vittoria')]] : []),
+    ];
+
+    function modeRow(x, most) {
+      const node = el('details', '', 'mode'),
+        head = el('summary', '', 'st-mode');
+      head.append(
+        el('b', x.name),
+        meter(x.matches / Math.max(1, most)),
+        el('span', number(x.matches)),
+        el('span', number(x.wins)),
+        el('span', deaths(x)),
+      );
       node.append(
-        line('summary', x.name, tr('Matches', 'Partite') + ': ' + number(x.matches)),
+        head,
         figures([
           ...summary(x),
-          ...details(x),
+          ...averages(x),
           ...[...x.places]
             .sort((a, b) => a[0] - b[0])
             .map(([place, value]) => [number(value), 'Top ' + place]),
@@ -4676,7 +4984,124 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       );
       return node;
     }
-    function recentRows(rows) {
+    function modeTable(groups, limit = groups.length) {
+      const most = Math.max(...groups.map((x) => x.matches)),
+        names = box(
+          'st-mode st-names',
+          el('span'),
+          el('span'),
+          el('span', tr('Matches', 'Partite')),
+          el('span', tr('Wins', 'Vittorie reali')),
+          el('span', 'K/D'),
+        );
+      return [
+        names,
+        ...limited(
+          groups.map((x) => modeRow(x, most)),
+          limit,
+        ),
+      ];
+    }
+
+    // A season shows the rank it ended with; all time shows the best one ever reached.
+    function rankRow(x, best) {
+      const division = best ? x.best : x.division,
+        tier = division < 15 ? Math.floor(division / 3) : division - 10,
+        body = box('', line('div', rankName(division), x.name));
+      if (!best && division === 17) {
+        // Unreal has a leaderboard place instead of progress.
+        if (whole(x.place) && x.place) body.children[0].children[0].textContent += ' #' + number(x.place);
+      } else if (!best && x.progress >= 0 && x.progress <= 1) body.append(meter(x.progress));
+      if (!best && x.best > division)
+        body.append(el('small', tr('Best rank', 'Grado migliore') + ': ' + rankName(x.best)));
+      return box(
+        'st-rank',
+        el(
+          'span',
+          division < 15 ? ['I', 'II', 'III'][division % 3] : rankName(division)[0],
+          'st-badge st-r' + tier,
+        ),
+        body,
+      );
+    }
+    function rankCard(season) {
+      const card = box('st-card', heading(tr('Ranked', 'Classificate')));
+      if (!ranked)
+        card.append(
+          el('div', tr('Ranked data unavailable.', 'Dati delle classificate non disponibili.'), 'note'),
+        );
+      else {
+        const list = [...((season ? ranked.seasons.get(season.number) : ranked.all) || [])].sort((a, b) =>
+          season
+            ? b.division - a.division || (b.progress || 0) - (a.progress || 0)
+            : b.best - a.best || b.played - a.played,
+        );
+        if (!list.length) return null;
+        card.append(
+          ...limited(
+            list.map((x) => rankRow(x, !season)),
+            6,
+          ),
+        );
+      }
+      return card;
+    }
+
+    function itemsCard() {
+      const card = box('st-card', heading(tr('Most used items', 'Oggetti più usati')));
+      if (locker.error || !sites.size) {
+        card.append(
+          el(
+            'div',
+            tr('Most used items unavailable.', 'Oggetti più usati non disponibili.') +
+              (locker.error ? ' (' + locker.error + ')' : ''),
+            'note',
+          ),
+        );
+        return card;
+      }
+      // Default items have no page on Fortnite.GG.
+      const kinds = cosmeticKinds()
+        .map(([kind, label]) => ({
+          label,
+          list: locker.used.filter((x) => x.kind === kind && sites.get(x.id)).slice(0, 6),
+        }))
+        .filter((x) => x.list.length)
+        .slice(0, 5);
+      if (!kinds.length) return null;
+      const tabs = el('div', '', 'st-tabs'),
+        list = el('div', '', 'st-items');
+      function show(kind) {
+        for (const [index, tab] of [...tabs.children].entries())
+          tab.setAttribute('aria-pressed', String(kinds[index] === kind));
+        list.replaceChildren(
+          ...kind.list.map((x, index) => {
+            const link = el('a', '', 'st-item'),
+              icon = el('img'),
+              label = el('span', names.get(x.id) || x.id);
+            link.href = '/cosmetics?id=' + sites.get(x.id);
+            link.target = '_blank';
+            link.rel = 'noopener';
+            icon.src = '/img/items/' + sites.get(x.id) + '/icon.jpg';
+            icon.alt = '';
+            icon.loading = 'lazy';
+            label.append(el('small', number(x.count) + '×'));
+            link.append(icon, el('i', String(index + 1)), label);
+            return link;
+          }),
+        );
+      }
+      for (const kind of kinds) {
+        const tab = el('button', kind.label, 'sprite-chip');
+        tab.onclick = () => show(kind);
+        tabs.append(tab);
+      }
+      card.append(tabs, list);
+      show(kinds[0]);
+      return card;
+    }
+
+    function recentRows() {
       const date = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' });
       return (
         statGroups(rows, mode)
@@ -4684,32 +5109,57 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           .filter((x) => x.modified > 1.5e9 && x.modified * 1000 < Date.now() + 86400000)
           .sort((a, b) => b.modified - a.modified)
           .slice(0, 5)
-          .map((x) => {
-            return row(x.name, date.format(x.modified * 1000));
-          })
+          .map((x) => box('st-last', line('div', x.name, date.format(x.modified * 1000))))
       );
     }
-    function row(name, note, list) {
-      const node = el(list ? 'details' : 'div', '', 'mode');
-      node.append(line(list ? 'summary' : 'div', name, note));
-      if (list) node.append(figures(list));
-      return node;
+
+    const levelOf = (x) => (whole(x.level) ? x.level : Math.floor(x.pass || 0));
+    let showLevel = () => {};
+    function levelsCard() {
+      const list = seasons.filter(levelOf).reverse();
+      if (!list.length) return null;
+      const bars = el('div', '', 'st-bars'),
+        details = el('div'),
+        top = Math.max(...list.map(levelOf));
+      const facts = (x) => {
+        const found = [];
+        if (whole(x.level)) found.push([number(x.level), tr('Level', 'Livello')]);
+        if (whole(x.wins)) found.push([number(x.wins), tr('Wins', 'Vittorie reali')]);
+        if (x.purchased !== undefined)
+          found.push([x.purchased ? '✓' : '—', tr('Battle Pass', 'Pass Battaglia')]);
+        if (x.pass) found.push([decimal(x.pass), tr('Pass level', 'Livello del pass')]);
+        if (whole(x.xp)) found.push([short(x.xp), tr('XP in the level', 'XP nel livello')]);
+        return found;
+      };
+      showLevel = (season) => {
+        if (!list.includes(season)) return;
+        for (const [index, bar] of [...bars.children].entries())
+          bar.setAttribute('aria-pressed', String(list[index] === season));
+        details.replaceChildren(heading(seasonName(season)), figures(facts(season)));
+      };
+      for (const x of list) {
+        const bar = el('button', '', 'st-bar'),
+          fill = el('i');
+        fill.style.height = (levelOf(x) / top) * 100 + '%';
+        bar.title = seasonName(x) + ' · ' + tr('Level', 'Livello') + ' ' + number(levelOf(x));
+        bar.setAttribute('aria-label', bar.title);
+        bar.onclick = () => showLevel(x);
+        bar.append(fill);
+        bars.append(bar);
+      }
+      const ends = box('st-ends', el('span', seasonName(list[0])));
+      if (list.length > 1) ends.append(el('span', seasonName(list.at(-1))));
+      const card = box(
+        'st-card',
+        heading(tr('Level by season', 'Livello per stagione')),
+        bars,
+        ends,
+        details,
+      );
+      showLevel(list.at(-1));
+      return card;
     }
-    const whole = (value) => Number.isSafeInteger(value) && value >= 0,
-      shortDate = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: '2-digit' });
-    function rankedRow(x) {
-      const list = [
-        [rankName(x.division), tr('Rank', 'Grado')],
-        [rankName(x.best), tr('Best rank', 'Grado migliore')],
-      ];
-      // Unreal has a leaderboard place instead of progress.
-      if (x.division === 17) {
-        if (whole(x.place) && x.place) list[0][0] += ' #' + number(x.place);
-      } else if (x.progress >= 0 && x.progress <= 1)
-        list.push([percent(x.progress), tr('Progress', 'Avanzamento')]);
-      list.push([shortDate.format(x.played), tr('Last match', 'Ultima partita')]);
-      return row(x.name, rankName(x.division), list);
-    }
+
     function seasonXp() {
       return [
         [attributes.xp, tr('XP in the level', 'XP nel livello')],
@@ -4725,21 +5175,6 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       ]
         .filter(([value]) => whole(value))
         .map(([value, label]) => [short(value), label]);
-    }
-    function seasonRow(x) {
-      const level = whole(x.level) ? x.level : Math.floor(x.pass || 0),
-        list = [];
-      if (whole(x.level)) list.push([number(x.level), tr('Level', 'Livello')]);
-      if (whole(x.wins)) list.push([number(x.wins), tr('Wins', 'Vittorie')]);
-      if (whole(x.xp)) list.push([short(x.xp), tr('XP in the level', 'XP nel livello')]);
-      if (x.pass) list.push([decimal(x.pass), tr('Pass level', 'Livello del pass')]);
-      if (x.purchased !== undefined)
-        list.push([x.purchased ? '✓' : '—', tr('Battle Pass', 'Pass Battaglia')]);
-      return row(
-        tr('Season', 'Stagione') + ' ' + x.number,
-        tr('Level', 'Livello') + ': ' + number(level) + (x.purchased ? ' ✓' : ''),
-        list,
-      );
     }
     // The passes that belong to no numbered season. Their names come from Epic's
     // template IDs, since there is no public name list.
@@ -4768,81 +5203,174 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           ),
         );
     }
-    function render(current) {
-      grid.replaceChildren();
-      if (periods.length > 1) {
-        const bar = el('div', '', 'periods');
-        for (const period of periods) {
-          const button = el(
-            'button',
-            period.days
-              ? period.days === 1
-                ? unit(24, 'hour', 'long')
-                : unit(period.days, 'day', 'long')
-              : tr('All time', 'Sempre'),
-            'sprite-chip',
-          );
-          button.setAttribute('aria-pressed', String(period === current));
-          button.onclick = () => render(period);
-          bar.append(button);
-        }
-        grid.append(bar);
+    // Everything of lesser interest. The first part follows the chosen season.
+    function moreData(season, chosen, total) {
+      const nodes = [],
+        section = (label, list) => {
+          if (list.length) nodes.push(heading(label), ...list);
+        },
+        everything = [];
+      const last = Date.parse(attributes.last_match_end_datetime),
+        past = Array.isArray(attributes.past_seasons) ? attributes.past_seasons.length : 0;
+      if (!season && past) everything.push([number(past), tr('Seasons played', 'Stagioni giocate')]);
+      if (!season && last > 1.5e12)
+        everything.push([shortDate.format(last), tr('Last match', 'Ultima partita')]);
+      if (total.matches) {
+        section(tr('Details', 'Dettagli'), [figures([...averages(total), ...everything])]);
+        section(tr('Team size', 'Dimensione della squadra'), modeTable(statGroups(chosen, teamSize)));
+        section(tr('Device', 'Dispositivo'), modeTable(statGroups(chosen, deviceName)));
       }
-      const { rows } = current,
-        total = statTotal(rows);
-      if (total.matches) grid.append(figures(summary(total)));
-      else
-        grid.append(
-          el('div', tr('No matches in this period.', 'Nessuna partita in questo periodo.'), 'note'),
-        );
-      if (total.matches) section(tr('Details', 'Dettagli'), [figures(details(total, !current.days))]);
-      if (!current.days) section(tr('Recent activity', 'Attività recente'), recentRows(rows));
-      if (!current.days)
-        section(
-          tr('Ranked', 'Classificate'),
-          ranked
-            ? ranked.map(rankedRow)
-            : [el('div', tr('Ranked data unavailable.', 'Dati delle classificate non disponibili.'), 'note')],
-          8,
-        );
-      section(tr('Modes', 'Modalità'), statGroups(rows, mode).map(modeRow), 8);
-      section(tr('Team size', 'Dimensione della squadra'), statGroups(rows, teamSize).map(modeRow));
-      section(tr('Device', 'Dispositivo'), statGroups(rows, deviceName).map(modeRow));
-      if (current.days) return;
-      const levels = [
-        [attributes.accountLevel, tr('Account level', 'Livello account')],
-        [attributes.level, tr('Season level', 'Livello stagione')],
-        [attributes.season?.numWins, tr('Season wins', 'Vittorie stagione')],
-      ].filter(([value]) => Number.isSafeInteger(value));
-      if (levels.length)
-        section(tr('Levels', 'Livelli'), [figures(levels.map(([value, label]) => [number(value), label]))]);
       const xp = seasonXp();
-      if (xp.length) section(tr('Season XP', 'XP della stagione'), [figures(xp)]);
-      section(
-        tr('Past seasons', 'Stagioni passate'),
-        seasonHistory(
-          attributes.past_seasons,
-          current.stats,
-          attributes.season_num,
-          attributes.past_season_passes,
-        ).map(seasonRow),
-        8,
-      );
-      section(tr('Past passes', 'Pass passati'), passRows(), 8);
-      const cosmetics = cosmeticCounts(profile.items);
-      if (cosmetics.length)
-        section(tr('Cosmetics owned', 'Cosmetici posseduti'), [
-          figures(cosmetics.map(([value, label]) => [number(value), label])),
-        ]);
+      if (xp.length && (!season || season.number === current))
+        section(tr('Season XP', 'XP della stagione'), [figures(xp)]);
+      if (!season) {
+        section(tr('Past passes', 'Pass passati'), limited(passRows(), 8));
+        const cosmetics = cosmeticCounts(profile.items);
+        if (cosmetics.length)
+          section(tr('Cosmetics owned', 'Cosmetici posseduti'), [
+            figures(cosmetics.map(([value, label]) => [number(value), label])),
+          ]);
+      }
+      return nodes;
     }
-    dialog.classList.add('wide');
+
+    const skin = el('div', '', 'st-skin'),
+      who = box('st-who', el('b', name)),
+      created = Date.parse(profile.created),
+      outfit = sites.get(locker.outfit);
+    if (outfit) {
+      const icon = el('img');
+      icon.src = '/img/items/' + outfit + '/icon.jpg';
+      icon.alt = names.get(locker.outfit) || '';
+      skin.append(icon);
+    }
+    if (whole(attributes.accountLevel))
+      who.append(el('span', tr('Account level', 'Livello account') + ': ' + number(attributes.accountLevel)));
+    if (created)
+      who.append(el('span', tr('Playing since: ', 'Gioca dal ') + new Date(created).getUTCFullYear()));
+    skin.append(who);
+
+    const picker = el('div', '', 'st-pick'),
+      select = el('select'),
+      older = el('button', '‹', 'sprite-chip st-step'),
+      newer = el('button', '›', 'sprite-chip st-step'),
+      always = el('button', tr('All time', 'Sempre'), 'sprite-chip'),
+      tiles = el('div', '', 'st-tiles'),
+      warning = el('div', '', 'note'),
+      scoped = el('div', '', 'st-two'),
+      more = el('details', '', 'mode st-more'),
+      rest = el('div');
+    let position = 0;
+    older.setAttribute('aria-label', tr('Previous season', 'Stagione precedente'));
+    newer.setAttribute('aria-label', tr('Next season', 'Stagione successiva'));
+    select.setAttribute('aria-label', tr('Season', 'Stagione'));
+    for (const [index, x] of seasons.entries()) {
+      const option = el('option', seasonName(x));
+      option.value = String(index);
+      select.append(option);
+    }
+    if (seasons.length) picker.append(older, select, newer);
+    picker.append(always);
+
+    function tile(value, label, ...notes) {
+      return box('st-tile', el('b', value), el('span', label), ...notes.map((x) => el('small', x)));
+    }
+    // `season` is null for the all-time view.
+    function render(season) {
+      const chosen = season ? season.rows : rows,
+        total = statTotal(chosen || []),
+        known = !!total.matches,
+        wins = known || !season ? total.wins : season.wins,
+        notes = [];
+      select.value = String(position);
+      select.className = season ? 'st-on' : '';
+      always.className = 'sprite-chip' + (season ? '' : ' st-on');
+      always.setAttribute('aria-pressed', String(!season));
+      older.disabled = position >= seasons.length - 1;
+      newer.disabled = position <= 0;
+      if (known)
+        notes.push(
+          percent(total.wins / total.matches) +
+            ' · ' +
+            tr('Matches', 'Partite') +
+            ': ' +
+            number(total.matches),
+        );
+      if (!season) {
+        // Epic counts crowned wins only in total.
+        const crowned = Object.values(profile.items).find((item) =>
+          /^victorycrown:/i.test(String(item?.templateId)),
+        )?.attributes?.victory_crown_account_data?.total_royal_royales_achieved_count;
+        if (whole(crowned)) notes.push(tr('Crowned Victories', 'Vittorie coronate') + ': ' + number(crowned));
+      }
+      tiles.replaceChildren(
+        tile(whole(wins) ? number(wins) : '—', tr('Wins', 'Vittorie reali'), ...notes),
+        tile(known ? deaths(total) : '—', 'K/D'),
+        tile(known ? number(total.kills) : '—', tr('Eliminations', 'Eliminazioni')),
+        tile(known ? played(total.minutes) : '—', tr('Time played', 'Tempo di gioco')),
+      );
+      warning.textContent = known
+        ? season && whole(season.wins) && season.wins !== total.wins
+          ? tr(
+              'These figures may be incomplete. Wins in your Epic profile: ',
+              'Questi numeri potrebbero essere incompleti. Vittorie nel tuo profilo Epic: ',
+            ) + number(season.wins)
+          : ''
+        : season && !chosen
+          ? tr(
+              'Epic has no detailed statistics for this season.',
+              'Epic non ha statistiche dettagliate per questa stagione.',
+            )
+          : tr('No matches in this period.', 'Nessuna partita in questo periodo.');
+      warning.hidden = !warning.textContent;
+      const cards = [];
+      if (known)
+        cards.push(
+          box('st-card', heading(tr('Modes', 'Modalità')), ...modeTable(statGroups(chosen, mode), 8)),
+        );
+      const ranks = rankCard(season);
+      if (ranks) cards.push(ranks);
+      scoped.replaceChildren(...cards);
+      scoped.hidden = !cards.length;
+      const extra = moreData(season, chosen, total);
+      rest.replaceChildren(...extra);
+      more.hidden = !extra.length;
+      if (season) showLevel(season);
+    }
+    const pick = (index) => {
+      if (!seasons[index]) return;
+      position = index;
+      render(seasons[index]);
+    };
+    select.onchange = () => pick(Number(select.value));
+    older.onclick = () => pick(position + 1);
+    newer.onclick = () => pick(position - 1);
+    always.onclick = () => render(null);
+    more.append(el('summary', tr('More data', 'Altri dati')), rest);
+
+    const body = el('div', '', 'st-body'),
+      used = itemsCard(),
+      levels = levelsCard(),
+      recent = recentRows(),
+      career = [];
+    if (levels) career.push(levels);
+    if (recent.length)
+      career.push(box('st-card', heading(tr('Recent activity', 'Giocate di recente')), ...recent));
+    if (used) body.append(used);
+    body.append(scoped);
+    if (career.length) body.append(heading(tr('Your career', 'La tua carriera')), box('st-two', ...career));
+    body.append(more);
+    grid.append(box('st-hero', skin, box('st-sum', picker, tiles, warning)), body);
+    header.hidden = status.hidden = true;
+    dialog.classList.add('stats');
     grid.hidden = false;
-    render(periods[0]);
+    render(seasons[0]?.number === current ? seasons[0] : null);
   }
 
   async function onceStats(signal) {
     status.textContent = tr('Connecting to Epic Games…', 'Connessione a Epic Games…');
-    const session = await login(signal);
+    // The locker service accepts only the token type that the Sprites use.
+    const session = await login(signal, true);
     let data;
     try {
       assertRunning(signal);
@@ -4852,25 +5380,29 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       endSession(session.access_token);
     }
     assertRunning(signal);
-    let playlists;
-    try {
-      playlists = (
-        await reach(cosmeticsURL('v1/playlists'), undefined, undefined, signal, config.optionalWaitMs)
-      ).data;
-    } catch (error) {
-      if (signal.aborted) throw error;
-    }
+    // Public lists for names and pictures. They are downloaded whole, so nobody learns
+    // which items this account uses.
+    const optional = (load) =>
+        load.catch((error) => {
+          if (signal.aborted) throw error;
+          return null;
+        }),
+      open = (path) =>
+        optional(reach(cosmeticsURL(path), undefined, undefined, signal, config.optionalWaitMs)),
+      wanted = !data.locker.error;
+    const [playlists, cosmetics, catalog] = await Promise.all([
+      open('v1/playlists'),
+      wanted ? open('v2/cosmetics/br') : null,
+      wanted
+        ? optional(fetchData('/api/items.json', { cache: 'no-store', credentials: 'omit' }, 'json', signal))
+        : null,
+    ]);
     assertRunning(signal);
-    const created = Date.parse(data.profile.created);
-    status.textContent =
-      tr('Epic account: ', 'Account Epic: ') +
-      (session.displayName || session.account_id) +
-      (created
-        ? ' · ' +
-          tr('Account created: ', 'Account creato: ') +
-          new Intl.DateTimeFormat(lang, { dateStyle: 'medium' }).format(created)
-        : '');
-    showStats(data, playlists);
+    showStats(data, session.displayName || session.account_id, {
+      playlists: playlists?.data,
+      cosmetics: cosmetics?.data,
+      catalog,
+    });
     close.textContent = tr('Close', 'Chiudi');
     // Keep the results on screen: finishing the run would clear the dialog.
     await new Promise((resolve) => signal.addEventListener('abort', resolve, { once: true }));
@@ -4894,6 +5426,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       : isSprites
         ? st('title')
         : tr('Import from Epic Games', 'Importa da Epic Games');
+    dialog.setAttribute('aria-label', title.textContent);
     try {
       attach();
       dialog.showModal();
