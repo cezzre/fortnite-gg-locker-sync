@@ -54,10 +54,12 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
 - Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
 
-**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, no Web Lock. `placeStatistics` adds a link right before Notifications in both site menus (`nav.header-menu` on wide screens, `nav#menu` on phones; markup seen live 2026-12-28), else before the Locker or Shop link. Links are matched by address because the site translates their text. The locker page gets a button only if no menu is found.
+**Statistics flow (`onceStats`)**: `login` with an EG1 token → `collectStats` (`athena` attributes, Statsproxy counters, ranks and `collectLocker`) → `endSession` → public names and Fortnite.GG IDs → `showStats`. Read-only, no Web Lock. `placeStatistics` adds a link right before Notifications in both site menus (`nav.header-menu` on wide screens, `nav#menu` on phones; markup seen live 2026-12-28), else before the Locker or Shop link. Links are matched by address because the site translates their text. The locker page gets a button only if no menu is found.
 - Counters look like `br_<metric>_<input>_m0_playlist_<name>`; `placetop1` is wins. Epic has no match history. K/D is computed as kills / (matches - wins).
-- A signed-in owner can read them while private (checked live 2026-12-28). A period whose totals equal the all-time ones is dropped, because Epic then ignored it; whether periods work has not been checked live.
-- Ranked progress comes from the Habanero service and is optional: `rankedModes` keeps the latest rank and the best across seasons. Divisions 0-14 are Bronze to Diamond in threes, then Elite, Champion and Unreal.
+- A signed-in owner can read them while private (checked live 2026-12-28). Season figures are the difference between two totals counted from the first season (`windowRows`): other projects report that asking for one season directly gives plausible but wrong numbers. They are dropped if every past total equals today's, because Epic then ignored the dates. The view warns when the wins differ from the profile's. None of this has been checked live yet.
+- `seasonStarts` takes the dates from `seasonDays` and adds newer seasons from Epic's list of ranked tracks.
+- `collectLocker` reads the equipped outfit and the usage counters from the locker service with an EOS token. It is optional, documented by third parties only and not checked live. What one use means is unknown. The public lists are downloaded whole, because asking for single items would reveal what the account uses.
+- Ranked progress comes from the Habanero service and is optional: `rankedModes` keeps the latest rank and the best across seasons, and `seasonRanks` assigns each entry to the season of its last match. Divisions 0-14 are Bronze to Diamond in threes, then Elite, Champion and Unreal.
 - `seasonHistory` merges a past pass into its season only when `passSeason` can read the season number (`AthenaSeason:athenaseason<N>`, a format seen in documentation, not on a live account). Other passes stay in their own section.
 - `seasonXp` and `xp` appear to be progress within the level, not season totals. `s<N>_social_bp_level` is assumed to be the pass level in hundredths. Neither has been checked against the game.
 - The `common_core` profile also holds purchases, receipts and gift recipients. Never show them.
@@ -92,6 +94,7 @@ These protect users' collections and credentials. Do not relax them for convenie
 ## Hardcoded values that go stale
 
 - `spriteModules`: one ID per season. A module missing here is never requested.
+- `seasonDays`: the first day of each season, used when Epic's ranked list lacks it.
 - XP thresholds in `spriteLevel`, and the style aliases in `spriteCatalog`.
 - Fortnite.GG selectors (`#change-privacy`, `#js-locker-count`, `.sprite-card` and its data attributes).
 

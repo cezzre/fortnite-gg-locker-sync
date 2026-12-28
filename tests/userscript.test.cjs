@@ -78,7 +78,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      statRows, statTotal, statGroups, modeNames, teamSize, rankedModes, rankName, seasonHistory, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, teamSize, rankedModes, rankName, seasonHistory, seasonStarts, seasonRanks, windowRows, lockerUse, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -723,13 +723,22 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     inventory: [{ moduleId: api.spriteModules.C8S1, counts, entitlementMetadata: metadata }]
   });
 
-  const statsHarness = ({ stats, windows = {}, ranked, failure, created = '1960-01-01T00:00:00.000Z' }) => {
+  const statsHarness = ({ stats, past, usage, ranked, tracks, failure, created = '1960-01-01T00:00:00.000Z' }) => {
     const h = harness(), calls = [];
-    h.replace('login', async () => ({ account_id: 'test', access_token: 'test', displayName: 'Example player' }));
+    h.replace('login', async () => ({ account_id: 'test', access_token: 'eg1~test', displayName: 'Example player' }));
+    h.replace('fetchData', async url => { assert.equal(url, '/api/items.json'); return { ...catalog, cid_1: 501, cid_2: 502, bid_1: 601 }; });
     h.replace('request', async (url, auth, body, signal, method) => {
       calls.push({ url, auth, body, method });
       if (method === 'DELETE') return;
-      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, xp: 4500, creative_dynamic_xp: { currentWeekXp: 120 }, season_num: 45, past_season_passes: [{ seasonTemplateId: 'AthenaSeason:athenaseason31', level: 100, purchased: true }, { seasonTemplateId: 'Sparks:MusicPass12', level: 88, purchased: true }, null], season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
+      if (url.startsWith('https://api.epicgames.dev/')) { assert.equal(new URLSearchParams(body).get('external_auth_token'), 'eg1~test'); return { access_token: 'synthetic-eos', deployment_id: h.api.spriteDeployment }; }
+      if (url.startsWith('https://fngw-svc-gc-livefn.ol.epicgames.com/')) {
+        assert.equal(auth, 'Bearer synthetic-eos');
+        if (!usage) throw Object.assign(Error('locker refused'), { status: 403 });
+        return url.endsWith('/items') ? equipped('test') : { cosmeticUsage: usage };
+      }
+      if (url.includes('v2/cosmetics/br')) { assert.equal(auth, undefined); return { data: [{ id: 'CID_1', name: 'Example Outfit' }] }; }
+      if (url.endsWith('/tracks/query')) { if (!tracks) throw Error('unavailable'); return tracks; }
+      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, xp: 4500, creative_dynamic_xp: { currentWeekXp: 120 }, season_num: 5, book_purchased: true, past_season_passes: [{ seasonTemplateId: 'AthenaSeason:athenaseason31', level: 100, purchased: true }, { seasonTemplateId: 'Sparks:MusicPass12', level: 88, purchased: true }, null], season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
       if (url.startsWith('https://fortnite-api.com/')) return { data: [{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo', subName: 'Solo' }] };
       if (url === 'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/trackprogress/test') {
         if (!ranked) throw Object.assign(Error('refused'), { status: 403 });
@@ -737,13 +746,15 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
       }
       assert.equal(new URL(url).hostname, 'statsproxy-public-service-live.ol.epicgames.com');
       if (failure) throw Object.assign(Error('failed'), failure);
-      const days = Math.round((Math.floor(h.context.Date.now() / 1000) - Number(new URL(url).searchParams.get('startTime'))) / 86400);
-      const found = days in windows ? windows[days] : stats;
+      const query = new URL(url).searchParams, end = Number(query.get('endTime'));
+      assert.equal(query.get('startTime'), end > 1e11 ? '0' : '1508889600');
+      const found = end > 1e11 ? stats : past?.(end);
       if (!found) throw Error('unavailable');
       return { accountId: 'test', stats: found };
     });
     return { h, calls };
   };
+  const equipped = accountId => ({ activeLoadoutGroup: { accountId, loadouts: { 'CosmeticLoadout:LoadoutSchema_Character': { loadoutSlots: [{ slotTemplate: 'CosmeticLoadoutSlotTemplate:LoadoutSlot_Backpack', equippedItemId: 'AthenaBackpack:bid_1' }, { slotTemplate: 'CosmeticLoadoutSlotTemplate:LoadoutSlot_Character', equippedItemId: 'AthenaCharacter:CID_2' }] } } } });
   const exampleStats = {
     br_kills_keyboardmouse_m0_playlist_defaultsolo: 30, br_matchesplayed_keyboardmouse_m0_playlist_defaultsolo: 20, br_placetop1_keyboardmouse_m0_playlist_defaultsolo: 5,
     br_placetop10_keyboardmouse_m0_playlist_defaultsolo: 9, br_minutesplayed_keyboardmouse_m0_playlist_defaultsolo: 240,
@@ -762,26 +773,59 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.deepEqual(Array.from(statGroups(rows, teamSize), x => x.name), ['Solo', 'Duos']);
     for (const bad of [null, [], { br_kills_gamepad_m0_playlist_x: '3' }, { br_kills_gamepad_m0_playlist_x: 1.5 }]) assert.equal(statRows(bad).length, 0);
   });
-  await check('statistics render without touching the locker, drop unusable periods, and end the session first', async () => {
-    const week = { br_matchesplayed_gamepad_m0_playlist_other_solo: 2 };
-    // 30 days repeats the all-time totals and 24 hours fails, so only 7 days stays.
-    const { h, calls } = statsHarness({ stats: exampleStats, windows: { 7: week, 1: null } }), { api } = h;
+  await check('statistics open on the current season, subtract totals, and end the session first', async () => {
+    // Season 5 begins with 15 of the 25 matches, 3 of the 5 wins and 30 of the 36 eliminations.
+    const before = { br_matchesplayed_keyboardmouse_m0_playlist_defaultsolo: 15, br_placetop1_keyboardmouse_m0_playlist_defaultsolo: 3, br_kills_keyboardmouse_m0_playlist_defaultsolo: 30 };
+    const usage = { 'AthenaCharacter:cid_1': { usageCounter: 20 }, 'AthenaCharacter:CID_2': { usageCounter: 1032 }, 'AthenaCharacter:unlisted': { usageCounter: 50 }, 'AthenaDance:emoji_1': { usageCounter: 9 }, 'AthenaBackpack:bid_1': { usageCounter: 7 }, 'AthenaPickaxe:cosmetic1': { usageCounter: 0 } };
+    const { h, calls } = statsHarness({ stats: exampleStats, usage, past: end => (end === Date.parse('2018-07-12') / 1000 ? before : {}) }), { api } = h;
     h.replace('fresh', async () => { throw Error('Unexpected locker read'); });
     await api.statsLauncher.onclick({ isTrusted: false }); assert.equal(calls.length, 0);
-    const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 5; i++) await flush();
-    assert.equal(api.title.textContent, 'Statistics'); assert.match(api.status.textContent, /Example player · Account created: /);
-    assert.equal(api.launcher.disabled, true); assert.equal(api.ok.hidden, true); assert.equal(api.close.textContent, 'Close');
-    const bar = () => api.grid.children[0].children;
-    assert.deepEqual(bar().map(node => node.textContent), ['All time', '7 days']);
-    assert.match(api.grid.textContent, /Win rate/); assert.match(api.grid.textContent, /Past seasons/); assert.match(api.grid.textContent, /321Account level/);
-    assert.equal(api.grid.children[1].children[3].textContent, '1.80K/D');
-    for (const text of [/77Crowned Victories/, /2Seasons played/, /5Matches per win/, /1Outfits1Emotes/]) assert.match(api.grid.textContent, text);
-    assert.doesNotMatch(api.grid.textContent, /Last match|Pickaxes/);
-    bar()[1].onclick(); assert.equal(bar()[1]['aria-pressed'], 'true'); assert.equal(api.grid.children[1].children[1].textContent, '2Matches'); assert.doesNotMatch(api.grid.textContent, /Past seasons/);
-    const kill = calls.findIndex(call => call.method === 'DELETE'), names = calls.findIndex(call => call.url.startsWith('https://fortnite-api.com/'));
-    assert(kill > 0 && names > kill); assert.equal(calls[names].auth, undefined);
+    const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
+    assert.equal(api.title.textContent, 'Statistics'); assert.equal(api.close.textContent, 'Close');
+    assert.equal(api.launcher.disabled, true); assert.equal(api.ok.hidden, true); assert.equal(api.status.hidden, true);
+    const [hero, body] = api.grid.children, [skin, sum] = hero.children, [picker, tiles, warning] = sum.children, [older, select, newer, always] = picker.children;
+    assert.equal(skin.children[0].src, '/img/items/502/icon.jpg'); assert.match(skin.textContent, /Example player.*Account level: 321Playing since: 1960/);
+    const values = () => tiles.children.map(node => node.children[0].textContent);
+    assert.deepEqual(values(), ['2', '0.75', '6', '4 hr']); assert.match(tiles.textContent, /20% · Matches: 10/); assert.equal(warning.hidden, true);
+    assert.doesNotMatch(tiles.textContent, /Crowned/); assert.equal(newer.disabled, true);
+    const links = body.children[0].children[2].children;
+    assert.deepEqual(links.map(link => [link.href, link.target, link.rel, link.textContent]), [['/cosmetics?id=502', '_blank', 'noopener', '1cid_21,032×'], ['/cosmetics?id=501', '_blank', 'noopener', '2Example Outfit20×']]);
+    // Season 4 ran between two known totals, but the profile lists other wins.
+    assert.deepEqual(select.children.map(option => option.textContent), ['Season 5', 'Season 31', 'Season 11', 'Season 4', 'Season 3']);
+    older.onclick(); assert.equal(select.value, '1'); assert.equal(newer.disabled, false);
+    select.value = '4'; select.onchange(); assert.equal(older.disabled, true); select.value = '3'; select.onchange(); assert.deepEqual(values().slice(0, 1), ['3']); assert.match(warning.textContent, /Wins in your Epic profile: 5/); assert.equal(warning.hidden, false);
+    always.onclick(); assert.deepEqual(values(), ['5', '1.80', '36', '4 hr']); assert.match(tiles.textContent, /Crowned Victories: 77/);
+    for (const text of [/2Seasons played/, /5Matches per win/, /1Outfits1Emotes/]) assert.match(api.grid.textContent, text);
+    const kill = calls.findIndex(call => call.method === 'DELETE'), names = calls.filter(call => call.url.startsWith('https://fortnite-api.com/'));
+    assert(kill > 0 && names.length === 2); for (const call of names) { assert(calls.indexOf(call) > kill); assert.equal(call.auth, undefined); assert.doesNotMatch(call.url, /cid_/i); }
     api.close.onclick(); await run;
-    assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.statsLauncher.disabled, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
+    assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.status.hidden, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
+  });
+  await check('season figures are left out when Epic ignores the dates or refuses them', async () => {
+    for (const past of [() => exampleStats, undefined]) {
+      const { h, calls } = statsHarness({ stats: exampleStats, past }), { api } = h;
+      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
+      const sum = api.grid.children[0].children[1];
+      assert.deepEqual(sum.children[1].children.map(node => node.children[0].textContent), ['2', '—', '—', '—']);
+      assert.equal(sum.children[2].textContent, 'Epic has no detailed statistics for this season.');
+      assert.match(api.grid.textContent, /Most used items unavailable\. \(locker refused\)/);
+      assert(calls.filter(call => call.url.includes('statsproxy')).length <= 9);
+      api.close.onclick(); await run; assert.equal(h.timers.size, 0);
+    }
+  });
+  await check('season dates, season differences and locker data reject unusable input', () => {
+    const { seasonStarts, seasonRanks, windowRows, statRows, statTotal, lockerUse } = harness().api;
+    const track = (rankingType, id, beginTime) => ({ rankingType, leaderboardTrackingEventId: id, beginTime });
+    const starts = seasonStarts([track('ranked-br-combined', 'epicgames_ranked_br_season40', '2026-03-19T06:00:01Z'), track('ranked-br', 'epicgames_ranked_br_season24', '2023-04-01T00:00:00Z'), track('ranked_blastberry_build', 'x_season60', '2026-02-19T09:00:01Z'), track('ranked-zb', 'x_season43', '2026-11-12T08:00:00Z'), track('ranked-zb', 'x_season44', 'never'), null]);
+    assert.equal(starts.get(40), Date.parse('2026-03-19T06:00:01Z')); assert.equal(starts.get(24), Date.parse('2023-03-10')); assert.equal(starts.get(43), Date.parse('2026-11-12T08:00:00Z'));
+    assert(!starts.has(60) && !starts.has(44)); assert.equal(seasonStarts(null).size, 42);
+    const order = [...seasonStarts(null).values()]; assert(order.every((start, index) => !index || start > order[index - 1]));
+    const ranks = seasonRanks([['2026-04-01T00:00:00Z', 5], ['2026-01-01T00:00:00Z', 9], ['1970-01-01T00:00:00Z', 0]].map(([lastUpdated, division]) => ({ accountId: 'test', rankingType: 'ranked-br', lastUpdated, currentDivision: division, highestDivision: division })), starts, 'test');
+    assert.deepEqual(Array.from(ranks, ([season, list]) => [season, list[0].division]), [[40, 5], [39, 9]]);
+    const rows = windowRows(statRows({ ...exampleStats, br_lastmodified_gamepad_m0_playlist_other_solo: 9 }), statRows({ br_matchesplayed_gamepad_m0_playlist_other_solo: 9, br_kills_keyboardmouse_m0_playlist_defaultsolo: 10 })), total = statTotal(rows);
+    assert.deepEqual([total.matches, total.kills, total.modified], [21, 26, 0]);
+    assert.equal(lockerUse(equipped('test'), null, 'test').outfit, 'cid_2'); assert.equal(lockerUse(equipped('other'), null, 'test').outfit, null);
+    for (const bad of [null, {}, { cosmeticUsage: [] }, { cosmeticUsage: { 'AthenaCharacter:x': { usageCounter: '3' }, 'AthenaCharacter:': { usageCounter: 3 }, y: null } }]) assert.equal(JSON.stringify(lockerUse(bad, bad, 'test')), '{"outfit":null,"used":[]}');
   });
   await check('ranked modes keep the latest rank and the best one, and seasons join both sources', async () => {
     const { rankedModes, rankName, seasonHistory } = harness().api;
@@ -802,14 +846,19 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.equal(JSON.stringify(history), JSON.stringify([{ number: 21, pass: 22.74 }, { number: 20, level: 70, wins: 1, xp: 5, purchased: true, pass: 70.5 }, { number: 19, purchased: true, pass: 33 }]));
     for (const ranked of [tracks, [], undefined]) {
       const { h, calls } = statsHarness({ stats: { ...exampleStats, s4_social_bp_level: 8050 }, ranked }), { api } = h;
-      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 6; i++) await flush();
+      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 12; i++) await flush();
+      api.grid.children[0].children[1].children[0].children.at(-1).onclick();
       const text = api.grid.textContent;
       if (!ranked) assert.match(text, /Ranked data unavailable\./);
-      else if (ranked.length) for (const part of [/Reload · Zero BuildUnreal/, /Unreal #1,234Rank/, /Silver IIRankChampionBest rank50%Progress/]) assert.match(text, part);
+      else if (ranked.length) assert.match(text, /UUnrealReload · Zero BuildCChampionBattle RoyaleIBronze Inew mode/);
       else assert.doesNotMatch(text, /Ranked/);
-      for (const part of [/4.5KXP in the level|4,500XP in the level/, /120Creative XP this week/, /Season 4Level: 80/, /80\.5Pass level/, /Season 31Level: 100 ✓100Pass level✓Battle Pass/, /Past passesMusic Pass 12Level: 88 · Purchased/]) assert.match(text, part);
+      for (const part of [/4,500XP in the level/, /120Creative XP this week/, /Past passesMusic Pass 12Level: 88 · Purchased/]) assert.match(text, part);
+      const bars = h.document.nodes.filter(node => node.className === 'st-bar' && node.title);
+      assert.deepEqual(bars.map(bar => bar.title), ['Season 3 · Level 70', 'Season 4 · Level 80', 'Season 11 · Level 1', 'Season 31 · Level 100', 'Season 5 · Level 45']);
+      bars[1].onclick(); assert.equal(bars[1]['aria-pressed'], 'true'); assert.match(api.grid.textContent, /Season 480Level5Wins—Battle Pass80\.5Pass level/);
+      bars[3].onclick(); assert.match(api.grid.textContent, /Season 31✓Battle Pass100Pass level/);
       const at = calls.findIndex(call => call.url.includes('trackprogress'));
-      assert(at < calls.findIndex(call => call.method === 'DELETE')); assert.equal(calls[at].auth, 'Bearer test'); assert.equal(calls[at].body, undefined);
+      assert(at < calls.findIndex(call => call.method === 'DELETE')); assert.equal(calls[at].auth, 'Bearer eg1~test'); assert.equal(calls[at].body, undefined);
       api.close.onclick(); await run; assert.equal(h.timers.size, 0);
     }
   });
