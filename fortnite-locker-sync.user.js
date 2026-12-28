@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.6
+// @version      1.15.0.7
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -3680,115 +3680,53 @@ SOFTWARE.
     return node;
   }
 
-  // The entry can be any element, so it is found by its text rather than its markup.
-  function notificationItems() {
-    const only = (node) => /^[\W\d]*notifications?[\W\d]*$/i.test(node.textContent || ''),
-      walker = document.createTreeWalker(document.body, 4),
-      items = new Set();
-    while (walker.nextNode()) {
-      let item = walker.currentNode.parentElement;
-      if (!/notification/i.test(walker.currentNode.data) || !only(item)) continue;
-      if (item.closest('h1, h2, h3, script, style, option, label')) continue;
-      // Take the whole menu row, but never its list or a neighbouring link.
-      for (let row = item.parentElement; row && only(row); row = row.parentElement) {
-        if (/^(UL|OL|NAV|HEADER|BODY)$/.test(row.tagName)) break;
-        if (row.querySelectorAll('a, button').length > 1) break;
-        item = row;
-      }
-      items.add(item);
-    }
-    return [...items];
-  }
-
-  // Used when there is no Notifications entry. A page can have several menus, such
-  // as a desktop and a mobile one.
-  function menuLinks() {
-    const links = [
-        ...document.querySelectorAll(
-          [
-            'nav',
-            'header',
-            '[role=navigation]',
-            '[class*=nav i]',
-            '[class*=menu i]',
-            '[id*=nav i]',
-            '[id*=menu i]',
-          ]
-            .map((area) => area + ' a[href]')
-            .join(),
-        ),
-      ],
-      leadsTo = (path, plain) =>
+  // The site has two menus, .header-menu on wide screens and #menu on phones. Links
+  // are matched by address, because the site translates their text. Signed-out
+  // visitors have no Notifications entry, so the locker or shop one is used instead.
+  function menuItems() {
+    const links = [...document.querySelectorAll('nav a[href]')],
+      leadsTo = (path) =>
         links.filter((link) => {
-          // "#" links resolve to the current page, which may be the locker itself.
+          // "#" links, ours included, resolve to the current page.
           if (link.getAttribute('href').startsWith('#')) return false;
           try {
             const url = new URL(link.href, siteBase);
-            return (
-              url.origin === siteBase && url.pathname.replace(/\/$/, '') === path && !(plain && url.search)
-            );
+            return url.origin === siteBase && url.pathname.replace(/\/$/, '') === path;
           } catch {
             return false;
           }
         });
-    // Links with parameters are usually part of the page rather than the menu.
-    const found = [leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
-      (x) => x.length,
-    );
-    return (found || []).map((link) => {
-      const row = link.closest('li');
-      return row && row.querySelectorAll('a, button').length === 1 ? row : link;
-    });
+    for (const path of ['/notifications', '/locker', '/shop']) {
+      const found = leadsTo(path);
+      if (found.length) return found;
+    }
+    return [];
   }
 
-  // Copies a menu row, so the new one follows the site's style.
+  // Copies a menu link, so the new one follows the site's style.
   function addMenuEntry(item, label, open) {
-    const copy = item.cloneNode(true),
-      entry = copy.querySelector('a, button') || copy;
-    for (const node of [copy, ...copy.querySelectorAll('*')]) {
-      node.classList.remove('active', 'current', 'selected');
-      for (const name of node.getAttributeNames())
-        if (/^(id|aria-current|on.*|data-.*)$/.test(name)) node.removeAttribute(name);
-    }
-    // The copied icon would be the original entry's.
-    for (const icon of copy.querySelectorAll('svg, img, picture')) icon.remove();
-    const texts = [],
-      walk = (node) => {
-        for (const child of node.childNodes)
-          if (child.nodeType === 3) texts.push(child);
-          else walk(child);
-      };
-    walk(entry);
-    const text = texts.find((x) => /\p{L}/u.test(x.data));
-    if (text) {
-      for (const x of texts) {
-        x.data = '';
-        // Drop leftovers such as an unread counter.
-        const parent = x.parentNode;
-        if (x !== text && parent !== entry && !parent.contains(text)) parent.remove();
-      }
-      text.data = label;
-    } else entry.textContent = label;
-    if (entry.hasAttribute('href')) entry.setAttribute('href', '#');
-    for (const name of ['target', 'title', 'aria-label']) entry.removeAttribute(name);
-    copy.addEventListener('click', (e) => {
+    const entry = item.cloneNode(false);
+    entry.classList.remove('active');
+    for (const name of ['id', 'title', 'target']) entry.removeAttribute(name);
+    entry.setAttribute('href', '#');
+    // The phone menu starts each entry with an emoji.
+    entry.textContent = (/\p{Extended_Pictographic}/u.test(item.textContent) ? '🎯\u00a0 ' : '') + label;
+    entry.addEventListener('click', (e) => {
       e.preventDefault();
       // The site may handle clicks by class name, which the copy shares.
       e.stopPropagation();
       open(e);
     });
-    item.after(copy);
-    return copy;
+    item.after(entry);
+    return entry;
   }
 
   const statsEntries = new Map();
   function placeStatistics() {
-    const inbox = notificationItems(),
-      connected = [...statsEntries.values()].some((copy) => copy.isConnected),
-      items = inbox.length ? inbox : connected ? [] : menuLinks();
-    for (const [item, copy] of statsEntries)
-      if (!copy.isConnected || (inbox.length && !inbox.includes(item))) {
-        copy.remove();
+    const items = menuItems();
+    for (const [item, entry] of statsEntries)
+      if (!entry.isConnected || !items.includes(item)) {
+        entry.remove();
         statsEntries.delete(item);
       }
     for (const item of items)
