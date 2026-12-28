@@ -49,7 +49,11 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       if (selector === '#change-privacy') return owns ? {} : null;
       return null;
     },
-    querySelectorAll(selector) { return selector.startsWith('nav a[href]') ? menu : selector.startsWith('nav ') ? menu.filter(link => link.textContent) : links.map(href => ({ href })); },
+    querySelectorAll(selector) { return selector.startsWith('nav a[href]') ? menu : links.map(href => ({ href })); },
+    createTreeWalker() {
+      const nodes = menu.filter(link => link.textContent).map(link => ({ data: link.textContent, parentElement: link }));
+      return { nextNode() { return this.currentNode = nodes.shift(); } };
+    },
     addEventListener(name, fn) { listeners.set(name, fn); },
     removeEventListener(name) { listeners.delete(name); }
   };
@@ -78,7 +82,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, statsLinks, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -104,8 +108,11 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
     };
   `;
   vm.runInContext(source.replace(/\}\)\(\);\s*$/, exports + '\n})();'), context);
+  // These two stay for the life of the page; everything else must be cleaned up.
+  const pageEvents = { click: listeners.get('click'), load: listeners.get('load') };
+  listeners.delete('click'); listeners.delete('load');
   return {
-    context, api: context.test, document, timers, listeners,
+    context, api: context.test, document, timers, listeners, pageEvents,
     replace(name, fn) {
       context.test.replace(name, fn);
     },
@@ -779,23 +786,26 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
   await check('the menu entry copies the plain locker link, replaces the fallback button, and opens statistics', async () => {
     const menuLink = (href, raw = href) => {
       const link = { href, copies: [], getAttribute: () => raw, closest: () => null, after(copy) { this.copies.push(copy); } };
-      link.cloneNode = () => { const copy = harness().document.createElement('a'); return Object.assign(copy, { childNodes: [], querySelectorAll: () => [], getAttributeNames: () => ['id', 'class', 'data-x'], removeAttribute(name) { (this.dropped ||= []).push(name); }, addEventListener(name, fn) { this[name] = fn; } }); };
+      link.cloneNode = () => { const copy = harness().document.createElement('a'); return Object.assign(copy, { childNodes: [], isConnected: true, querySelector: () => null, querySelectorAll: () => [], hasAttribute: () => true, getAttributeNames: () => ['id', 'class', 'data-x'], removeAttribute(name) { (this.dropped ||= []).push(name); }, addEventListener(name, fn) { this[name] = fn; } }); };
       return link;
     };
     const plain = menuLink('https://fortnite.gg/locker'), personal = menuLink('https://fortnite.gg/locker?id=424242'), shop = menuLink('https://fortnite.gg/shop'), foreign = menuLink('https://attacker.invalid/locker'), toggle = menuLink('https://fortnite.gg/locker#', '#');
     const h = harness({ url: 'https://fortnite.gg/shop', menu: [toggle, foreign, shop, personal, plain] });
     assert.deepEqual([toggle, foreign, shop, personal, plain].map(link => link.copies.length), [0, 0, 0, 0, 1]);
     const [entry] = plain.copies; assert.equal(entry.textContent, 'Statistics'); assert.equal(entry.href, '#'); assert(entry.dropped.includes('id') && entry.dropped.includes('data-x') && !entry.dropped.includes('class'));
-    let prevented = 0; const event = isTrusted => ({ isTrusted, preventDefault() { prevented++; } });
+    let prevented = 0; const event = isTrusted => ({ isTrusted, preventDefault() { prevented++; }, stopPropagation() {} });
     entry.click(event(false)); assert.equal(h.api.dialog.open, false); assert.equal(h.document.body.children.length, 0);
     h.replace('login', async signal => pendingUntilAbort(signal));
     entry.click(event(true)); await flush(); assert.equal(h.api.dialog.open, true); assert.equal(h.api.title.textContent, 'Statistics'); assert.equal(prevented, 2);
     h.api.close.onclick(); await flush(); await flush(); assert.equal(h.api.dialog.open, false);
     entry.click(event(true)); await flush(); assert.equal(h.document.body.children.length, 1); h.api.close.onclick(); await flush();
-    assert(!harness({ menu: [menuLink('https://fortnite.gg/shop')] }).api.statsLauncher);
+    assert.equal(harness({ menu: [menuLink('https://fortnite.gg/shop')] }).api.statsLauncher.removed, true); assert(!harness().api.statsLauncher.removed);
     const inbox = Object.assign(menuLink('https://fortnite.gg/inbox'), { textContent: ' Notifications 3 ' }), news = Object.assign(menuLink('https://fortnite.gg/news'), { textContent: 'News on notifications' }), again = menuLink('https://fortnite.gg/locker');
-    harness({ url: 'https://fortnite.gg/', menu: [again, news, inbox] });
-    assert.deepEqual([again, news, inbox].map(link => link.copies.length), [0, 0, 1]);
+    // The menu gains Notifications only after a tap: the entry moves there, once.
+    const menu = [again, news], late = harness({ url: 'https://fortnite.gg/', menu });
+    assert.equal(again.copies.length, 1); menu.push(inbox);
+    late.pageEvents.click(); await late.fireNext(); await late.fireNext(); late.pageEvents.load();
+    assert.deepEqual([again, news, inbox].map(link => link.copies.length), [1, 0, 1]); assert.equal(again.copies[0].removed, true); assert(!inbox.copies[0].removed); assert.equal(late.timers.size, 0);
   });
   await check('unshared statistics are reported plainly, and Sprites pages have no statistics button', async () => {
     const { h, calls } = statsHarness({ failure: { status: 204 } });

@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.3
+// @version      1.15.0.4
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -3448,13 +3448,29 @@ SOFTWARE.
     return node;
   }
 
-  // Goes right after Notifications in the account menu, or else after a link to the
-  // locker or shop. It copies that entry to follow the site's style. A page can have
-  // several menus, such as a desktop and a mobile one.
-  function menuEntries(label) {
-    const notifications = [
-      ...document.querySelectorAll('nav a, header a, a, nav button, header button'),
-    ].filter((node) => /^notifications?(?=\W|\d|$)/i.test((node.textContent || '').trim()));
+  // The entry can be any element, so it is found by its text rather than its markup.
+  function notificationItems() {
+    const only = (node) => /^[\W\d]*notifications?[\W\d]*$/i.test(node.textContent || ''),
+      walker = document.createTreeWalker(document.body, 4),
+      items = new Set();
+    while (walker.nextNode()) {
+      let item = walker.currentNode.parentElement;
+      if (!/notification/i.test(walker.currentNode.data) || !only(item)) continue;
+      if (item.closest('h1, h2, h3, script, style, option, label')) continue;
+      // Take the whole menu row, but never its list or a neighbouring link.
+      for (let row = item.parentElement; row && only(row); row = row.parentElement) {
+        if (/^(UL|OL|NAV|HEADER|BODY)$/.test(row.tagName)) break;
+        if (row.querySelectorAll('a, button').length > 1) break;
+        item = row;
+      }
+      items.add(item);
+    }
+    return [...items];
+  }
+
+  // Used when there is no Notifications entry. A page can have several menus, such
+  // as a desktop and a mobile one.
+  function menuLinks() {
     const links = [
         ...document.querySelectorAll(
           [
@@ -3484,53 +3500,77 @@ SOFTWARE.
           }
         });
     // Links with parameters are usually part of the page rather than the menu.
-    const found = [notifications, leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
+    const found = [leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
       (x) => x.length,
     );
-    const entries = [];
-    for (const link of found || []) {
-      const row = link.closest('li'),
-        item = row && row.querySelectorAll('a, button').length === 1 ? row : link,
-        copy = item.cloneNode(true),
-        entry = item === link ? copy : copy.querySelector('a, button');
-      for (const node of [copy, ...copy.querySelectorAll('*')]) {
-        node.classList.remove('active', 'current', 'selected');
-        for (const name of node.getAttributeNames())
-          if (/^(id|aria-current|on.*|data-.*)$/.test(name)) node.removeAttribute(name);
-      }
-      // The copied icon would be the original entry's.
-      for (const icon of copy.querySelectorAll('svg, img, picture')) icon.remove();
-      const texts = [],
-        walk = (node) => {
-          for (const child of node.childNodes)
-            if (child.nodeType === 3) texts.push(child);
-            else walk(child);
-        };
-      walk(entry);
-      const text = texts.find((x) => x.data.trim());
-      if (text) {
-        for (const x of texts) {
-          x.data = '';
-          // Drop leftovers such as an unread counter.
-          const parent = x.parentNode;
-          if (x !== text && parent !== entry && !parent.contains(text)) parent.remove();
-        }
-        text.data = label;
-      } else entry.textContent = label;
-      entry.setAttribute('href', '#');
-      entry.removeAttribute('target');
-      entry.removeAttribute('title');
-      item.after(copy);
-      entries.push(entry);
+    return (found || []).map((link) => {
+      const row = link.closest('li');
+      return row && row.querySelectorAll('a, button').length === 1 ? row : link;
+    });
+  }
+
+  // Copies a menu row, so the new one follows the site's style.
+  function addMenuEntry(item, label, open) {
+    const copy = item.cloneNode(true),
+      entry = copy.querySelector('a, button') || copy;
+    for (const node of [copy, ...copy.querySelectorAll('*')]) {
+      node.classList.remove('active', 'current', 'selected');
+      for (const name of node.getAttributeNames())
+        if (/^(id|aria-current|on.*|data-.*)$/.test(name)) node.removeAttribute(name);
     }
-    return entries;
+    // The copied icon would be the original entry's.
+    for (const icon of copy.querySelectorAll('svg, img, picture')) icon.remove();
+    const texts = [],
+      walk = (node) => {
+        for (const child of node.childNodes)
+          if (child.nodeType === 3) texts.push(child);
+          else walk(child);
+      };
+    walk(entry);
+    const text = texts.find((x) => /\p{L}/u.test(x.data));
+    if (text) {
+      for (const x of texts) {
+        x.data = '';
+        // Drop leftovers such as an unread counter.
+        const parent = x.parentNode;
+        if (x !== text && parent !== entry && !parent.contains(text)) parent.remove();
+      }
+      text.data = label;
+    } else entry.textContent = label;
+    if (entry.hasAttribute('href')) entry.setAttribute('href', '#');
+    for (const name of ['target', 'title', 'aria-label']) entry.removeAttribute(name);
+    copy.addEventListener('click', (e) => {
+      e.preventDefault();
+      // The site may handle clicks by class name, which the copy shares.
+      e.stopPropagation();
+      open(e);
+    });
+    item.after(copy);
+    return copy;
+  }
+
+  const statsEntries = new Map();
+  function placeStatistics() {
+    const inbox = notificationItems(),
+      connected = [...statsEntries.values()].some((copy) => copy.isConnected),
+      items = inbox.length ? inbox : connected ? [] : menuLinks();
+    for (const [item, copy] of statsEntries)
+      if (!copy.isConnected || (inbox.length && !inbox.includes(item))) {
+        copy.remove();
+        statsEntries.delete(item);
+      }
+    for (const item of items)
+      if (!statsEntries.has(item))
+        statsEntries.set(
+          item,
+          addMenuEntry(item, tr('Statistics', 'Statistiche'), (e) => launch(e, true)),
+        );
+    if (statsEntries.size) statsLauncher?.remove();
   }
 
   const launcher = el('button', tr('Import', 'Importa'), 'button');
-  const statsLinks = menuEntries(tr('Statistics', 'Statistiche'));
-  // Without a recognizable menu, statistics stay reachable from the locker page.
-  const statsLauncher =
-    isLocker && !statsLinks.length ? el('button', tr('Statistics', 'Statistiche'), 'button') : null;
+  // Removed once a menu is found; otherwise it keeps statistics reachable.
+  const statsLauncher = isLocker ? el('button', tr('Statistics', 'Statistiche'), 'button') : null;
   const reorder = document.querySelector(isSprites ? '#sprites-save-image' : 'a[href*="custom-sort"]');
   // Epic Games mark via Simple Icons v14 (https://simpleicons.org/).
   const ns = 'http://www.w3.org/2000/svg';
@@ -4558,9 +4598,14 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   }
   launcher.onclick = (e) => launch(e, false);
   if (statsLauncher) statsLauncher.onclick = (e) => launch(e, true);
-  for (const entry of statsLinks)
-    entry.addEventListener('click', (e) => {
-      e.preventDefault();
-      launch(e, true);
-    });
+  placeStatistics();
+  // The site may build its menu late, or only when it is opened.
+  window.addEventListener('load', placeStatistics);
+  document.addEventListener(
+    'click',
+    () => {
+      for (const delay of [0, 400]) setTimeout(placeStatistics, delay);
+    },
+    true,
+  );
 })();
