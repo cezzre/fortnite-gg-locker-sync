@@ -91,7 +91,7 @@ If your locker has items that aren't on your Epic account, the preview shows **N
 
 ### Your statistics
 
-Choose **Statistics** in the Fortnite.GG menu, on any page, and sign in to see your wins, matches, K/D, eliminations and time played. You can open each mode for details, and switch to recent periods when Epic provides them. It works even if your statistics are private, because you are signed in as yourself.
+Choose **Statistics** in the Fortnite.GG menu, on any page, and sign in to see your wins, matches, K/D, eliminations, time played, ranks, season XP and past seasons. You can open each mode for details, and switch to recent periods when Epic provides them. It works even if your statistics are private, because you are signed in as yourself.
 
 Only you see this entry: the script adds it to your browser. If the script doesn't recognize the menu, look for the button on your locker page.
 
@@ -281,7 +281,7 @@ node --check fortnite-locker-sync.user.js
 node tests/userscript.test.cjs
 ```
 
-The suite has 58 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suite has 59 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
 
