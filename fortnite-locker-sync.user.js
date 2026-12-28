@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.4
+// @version      1.15.0.5
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -38,6 +38,7 @@
 // @connect      account-public-service-prod.ol.epicgames.com
 // @connect      fortnite-public-service-prod11.ol.epicgames.com
 // @connect      statsproxy-public-service-live.ol.epicgames.com
+// @connect      fn-service-habanero-live-public.ogs.live.on.epicgames.com
 // @connect      api.epicgames.dev
 // @connect      gc.svc.live.fngw.ol.epicgames.com
 // @connect      prod.fn-api.cc
@@ -244,6 +245,27 @@ SOFTWARE.
       'Loading Screens': 'شاشات التحميل',
       'Music': 'الموسيقى',
       'Contrails': 'آثار الهبوط',
+      'Ranked': 'التصنيف',
+      'Rank': 'الرتبة',
+      'Best rank': 'أفضل رتبة',
+      'Progress': 'التقدم',
+      'Ranked data unavailable.': 'بيانات التصنيف غير متاحة.',
+      'Bronze': 'برونزي',
+      'Silver': 'فضي',
+      'Gold': 'ذهبي',
+      'Platinum': 'بلاتيني',
+      'Diamond': 'ماسي',
+      'Elite': 'نخبة',
+      'Champion': 'بطل',
+      'Combined': 'مدمج',
+      'Season XP': 'نقاط خبرة الموسم',
+      'XP in the level': 'XP ضمن المستوى',
+      'Rested XP': 'XP الراحة',
+      'Creative XP this week': 'XP الإبداعي هذا الأسبوع',
+      'Playtime XP this week': 'XP وقت اللعب هذا الأسبوع',
+      'Pass level': 'مستوى الباس',
+      'Past passes': 'الباسات السابقة',
+      'Purchased': 'تم شراؤه',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -385,6 +407,27 @@ SOFTWARE.
       'Loading Screens': 'Ladebildschirme',
       'Music': 'Musik',
       'Contrails': 'Flugspuren',
+      'Ranked': 'Rangliste',
+      'Rank': 'Rang',
+      'Best rank': 'Bester Rang',
+      'Progress': 'Fortschritt',
+      'Ranked data unavailable.': 'Ranglistendaten nicht verfügbar.',
+      'Bronze': 'Bronze',
+      'Silver': 'Silber',
+      'Gold': 'Gold',
+      'Platinum': 'Platin',
+      'Diamond': 'Diamant',
+      'Elite': 'Elite',
+      'Champion': 'Champion',
+      'Combined': 'Kombiniert',
+      'Season XP': 'Saison-EP',
+      'XP in the level': 'EP im Level',
+      'Rested XP': 'Erholungs-EP',
+      'Creative XP this week': 'Kreativ-EP diese Woche',
+      'Playtime XP this week': 'Spielzeit-EP diese Woche',
+      'Pass level': 'Pass-Level',
+      'Past passes': 'Vergangene Pässe',
+      'Purchased': 'Gekauft',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -526,6 +569,27 @@ SOFTWARE.
       'Loading Screens': 'Pantallas de carga',
       'Music': 'Música',
       'Contrails': 'Estelas',
+      'Ranked': 'Clasificatorias',
+      'Rank': 'Rango',
+      'Best rank': 'Mejor rango',
+      'Progress': 'Progreso',
+      'Ranked data unavailable.': 'Datos clasificatorios no disponibles.',
+      'Bronze': 'Bronce',
+      'Silver': 'Plata',
+      'Gold': 'Oro',
+      'Platinum': 'Platino',
+      'Diamond': 'Diamante',
+      'Elite': 'Élite',
+      'Champion': 'Campeón',
+      'Combined': 'Combinado',
+      'Season XP': 'PE de la temporada',
+      'XP in the level': 'PE en el nivel',
+      'Rested XP': 'PE de descanso',
+      'Creative XP this week': 'PE de Creativo esta semana',
+      'Playtime XP this week': 'PE por tiempo de juego esta semana',
+      'Pass level': 'Nivel del pase',
+      'Past passes': 'Pases anteriores',
+      'Purchased': 'Comprado',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -667,6 +731,27 @@ SOFTWARE.
       'Loading Screens': 'Pantallas de carga',
       'Music': 'Música',
       'Contrails': 'Estelas',
+      'Ranked': 'Clasificatorias',
+      'Rank': 'Rango',
+      'Best rank': 'Mejor rango',
+      'Progress': 'Progreso',
+      'Ranked data unavailable.': 'Datos clasificatorios no disponibles.',
+      'Bronze': 'Bronce',
+      'Silver': 'Plata',
+      'Gold': 'Oro',
+      'Platinum': 'Platino',
+      'Diamond': 'Diamante',
+      'Elite': 'Élite',
+      'Champion': 'Campeón',
+      'Combined': 'Combinado',
+      'Season XP': 'EXP de la temporada',
+      'XP in the level': 'EXP en el nivel',
+      'Rested XP': 'EXP de descanso',
+      'Creative XP this week': 'EXP de Creativo esta semana',
+      'Playtime XP this week': 'EXP por tiempo de juego esta semana',
+      'Pass level': 'Nivel del pase',
+      'Past passes': 'Pases anteriores',
+      'Purchased': 'Comprado',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -808,6 +893,27 @@ SOFTWARE.
       'Loading Screens': 'Écrans de chargement',
       'Music': 'Musique',
       'Contrails': 'Traînées de condensation',
+      'Ranked': 'Mode classé',
+      'Rank': 'Rang',
+      'Best rank': 'Meilleur rang',
+      'Progress': 'Progression',
+      'Ranked data unavailable.': 'Données classées indisponibles.',
+      'Bronze': 'Bronze',
+      'Silver': 'Argent',
+      'Gold': 'Or',
+      'Platinum': 'Platine',
+      'Diamond': 'Diamant',
+      'Elite': 'Élite',
+      'Champion': 'Champion',
+      'Combined': 'Combiné',
+      'Season XP': 'EXP de la saison',
+      'XP in the level': 'EXP dans le niveau',
+      'Rested XP': 'EXP de repos',
+      'Creative XP this week': 'EXP Créatif cette semaine',
+      'Playtime XP this week': 'EXP de temps de jeu cette semaine',
+      'Pass level': 'Niveau du passe',
+      'Past passes': 'Passes précédents',
+      'Purchased': 'Acheté',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -949,6 +1055,27 @@ SOFTWARE.
       'Loading Screens': 'ロード画面',
       'Music': 'ミュージック',
       'Contrails': 'コントレイル',
+      'Ranked': 'ランク',
+      'Rank': 'ランク帯',
+      'Best rank': '最高ランク',
+      'Progress': '進行度',
+      'Ranked data unavailable.': 'ランクのデータを取得できません。',
+      'Bronze': 'ブロンズ',
+      'Silver': 'シルバー',
+      'Gold': 'ゴールド',
+      'Platinum': 'プラチナ',
+      'Diamond': 'ダイヤモンド',
+      'Elite': 'エリート',
+      'Champion': 'チャンピオン',
+      'Combined': '統合',
+      'Season XP': 'シーズンXP',
+      'XP in the level': 'レベル内のXP',
+      'Rested XP': '休憩XP',
+      'Creative XP this week': '今週のクリエイティブXP',
+      'Playtime XP this week': '今週のプレイ時間XP',
+      'Pass level': 'パスレベル',
+      'Past passes': '過去のパス',
+      'Purchased': '購入済み',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -1087,6 +1214,27 @@ SOFTWARE.
       'Loading Screens': '로딩 화면',
       'Music': '음악',
       'Contrails': '스카이다이빙 트레일',
+      'Ranked': '랭크',
+      'Rank': '등급',
+      'Best rank': '최고 등급',
+      'Progress': '진행도',
+      'Ranked data unavailable.': '랭크 데이터를 사용할 수 없습니다.',
+      'Bronze': '브론즈',
+      'Silver': '실버',
+      'Gold': '골드',
+      'Platinum': '플래티넘',
+      'Diamond': '다이아몬드',
+      'Elite': '엘리트',
+      'Champion': '챔피언',
+      'Combined': '통합',
+      'Season XP': '시즌 XP',
+      'XP in the level': '레벨 내 XP',
+      'Rested XP': '휴식 XP',
+      'Creative XP this week': '이번 주 포크리 XP',
+      'Playtime XP this week': '이번 주 플레이 시간 XP',
+      'Pass level': '패스 레벨',
+      'Past passes': '지난 패스',
+      'Purchased': '구매함',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -1225,6 +1373,27 @@ SOFTWARE.
       'Loading Screens': 'Ekrany wczytywania',
       'Music': 'Muzyka',
       'Contrails': 'Smugi',
+      'Ranked': 'Tryb rankingowy',
+      'Rank': 'Ranga',
+      'Best rank': 'Najlepsza ranga',
+      'Progress': 'Postęp',
+      'Ranked data unavailable.': 'Dane rankingowe niedostępne.',
+      'Bronze': 'Brąz',
+      'Silver': 'Srebro',
+      'Gold': 'Złoto',
+      'Platinum': 'Platyna',
+      'Diamond': 'Diament',
+      'Elite': 'Elita',
+      'Champion': 'Mistrz',
+      'Combined': 'Łączone',
+      'Season XP': 'PD sezonu',
+      'XP in the level': 'PD na poziomie',
+      'Rested XP': 'PD za odpoczynek',
+      'Creative XP this week': 'PD z Trybu kreatywnego w tym tygodniu',
+      'Playtime XP this week': 'PD za czas gry w tym tygodniu',
+      'Pass level': 'Poziom karnetu',
+      'Past passes': 'Poprzednie karnety',
+      'Purchased': 'Kupiony',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -1365,6 +1534,27 @@ SOFTWARE.
       'Loading Screens': 'Telas de carregamento',
       'Music': 'Música',
       'Contrails': 'Rastros de fumaça',
+      'Ranked': 'Ranqueado',
+      'Rank': 'Ranque',
+      'Best rank': 'Melhor ranque',
+      'Progress': 'Progresso',
+      'Ranked data unavailable.': 'Dados ranqueados indisponíveis.',
+      'Bronze': 'Bronze',
+      'Silver': 'Prata',
+      'Gold': 'Ouro',
+      'Platinum': 'Platina',
+      'Diamond': 'Diamante',
+      'Elite': 'Elite',
+      'Champion': 'Campeão',
+      'Combined': 'Combinado',
+      'Season XP': 'EXP da temporada',
+      'XP in the level': 'EXP no nível',
+      'Rested XP': 'EXP de descanso',
+      'Creative XP this week': 'EXP do Criativo nesta semana',
+      'Playtime XP this week': 'EXP por tempo de jogo nesta semana',
+      'Pass level': 'Nível do passe',
+      'Past passes': 'Passes anteriores',
+      'Purchased': 'Comprado',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -1504,6 +1694,27 @@ SOFTWARE.
       'Loading Screens': 'Экраны загрузки',
       'Music': 'Музыка',
       'Contrails': 'Воздушные следы',
+      'Ranked': 'Рейтинг',
+      'Rank': 'Ранг',
+      'Best rank': 'Лучший ранг',
+      'Progress': 'Прогресс',
+      'Ranked data unavailable.': 'Данные рейтинга недоступны.',
+      'Bronze': 'Бронза',
+      'Silver': 'Серебро',
+      'Gold': 'Золото',
+      'Platinum': 'Платина',
+      'Diamond': 'Алмаз',
+      'Elite': 'Элита',
+      'Champion': 'Чемпион',
+      'Combined': 'Общий',
+      'Season XP': 'Опыт сезона',
+      'XP in the level': 'Опыт на уровне',
+      'Rested XP': 'Опыт за отдых',
+      'Creative XP this week': 'Опыт из творческого режима за неделю',
+      'Playtime XP this week': 'Опыт за время игры за неделю',
+      'Pass level': 'Уровень пропуска',
+      'Past passes': 'Прошлые пропуска',
+      'Purchased': 'Куплен',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -1641,6 +1852,27 @@ SOFTWARE.
       'Loading Screens': 'Yükleme ekranları',
       'Music': 'Müzik',
       'Contrails': 'Dalış izleri',
+      'Ranked': 'Dereceli',
+      'Rank': 'Derece',
+      'Best rank': 'En iyi derece',
+      'Progress': 'İlerleme',
+      'Ranked data unavailable.': 'Dereceli verileri kullanılamıyor.',
+      'Bronze': 'Bronz',
+      'Silver': 'Gümüş',
+      'Gold': 'Altın',
+      'Platinum': 'Platin',
+      'Diamond': 'Elmas',
+      'Elite': 'Elit',
+      'Champion': 'Şampiyon',
+      'Combined': 'Birleşik',
+      'Season XP': 'Sezon TP',
+      'XP in the level': 'Seviyedeki TP',
+      'Rested XP': 'Dinlenme TP',
+      'Creative XP this week': 'Bu haftaki Kreatif TP',
+      'Playtime XP this week': 'Bu haftaki oyun süresi TP',
+      'Pass level': 'Bilet seviyesi',
+      'Past passes': 'Geçmiş biletler',
+      'Purchased': 'Satın alındı',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -3714,10 +3946,6 @@ footer span{flex:1;color:#b9bbbe;font-size:14px}
 .mode .line span{min-width:0;overflow-wrap:anywhere}
 .mode .line small{flex:none;max-width:50%;color:#b9bbbe;font-size:13.5px;text-align:end}
 .mode .figures{padding:0 8px 8px}
-.seasons{color:#fff;width:100%;border-collapse:collapse;border-radius:12px;background:rgba(0,0,0,.25);font-size:14px}
-.seasons th{color:#b9bbbe;font-weight:normal}
-.seasons th,.seasons td{padding:9px 12px;text-align:end}
-.seasons th:first-child,.seasons td:first-child{text-align:start}
 .more{margin-top:8px}
 footer .removes{background:#ff6b57;color:#111}
 .unowned{display:flex;flex:none;align-items:center;gap:12px;margin:0 20px 16px;padding:10px 10px 10px 16px;border-radius:12px;background:rgba(0,0,0,.25);font-size:14.5px}
@@ -4249,6 +4477,89 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     return kinds.map(([kind, label]) => [owned.get(kind).size, label]).filter(([value]) => value);
   }
 
+  // Epic keeps one entry per mode and ranked season. The latest one played gives
+  // the current rank, and all of them together the best.
+  function rankedModes(tracks, account) {
+    const combined = ' · ' + tr('Combined', 'Unificata'),
+      build = 'Battle Royale',
+      zero = ' · Zero Build',
+      names = {
+        'ranked-br': build,
+        'ranked-br-combined': build + combined,
+        'ranked-zb': 'Zero Build',
+        'delmar-competitive': 'Rocket Racing',
+        'ranked-blastberry-build': 'Reload',
+        'ranked-blastberry-nobuild': 'Reload' + zero,
+        'ranked-blastberry-combined': 'Reload' + combined,
+        'ranked-figment-build': 'OG',
+        'ranked-figment-nobuild': 'OG' + zero,
+        'ranked-bling': 'Getaway',
+        'ranked-bling-nobuild': 'Getaway' + zero,
+        'ranked-feral': 'Ballistic',
+        'ranked-pimlico': 'Crown Jam',
+        'ranked-squareclub': 'Arenas',
+      },
+      modes = new Map(),
+      division = (value) => Number.isSafeInteger(value) && value >= 0 && value <= 17;
+    for (const x of Array.isArray(tracks) ? tracks : []) {
+      const played = Date.parse(x?.lastUpdated);
+      // Modes never played are dated 1970.
+      if (x?.accountId !== account || !(played > 1.5e12)) continue;
+      if (!division(x.currentDivision) || !division(x.highestDivision)) continue;
+      const type = String(x.rankingType).toLowerCase().replaceAll('_', '-'),
+        old = modes.get(type),
+        best = Math.max(x.highestDivision, x.currentDivision, old?.best ?? 0);
+      if (old && old.played >= played) old.best = best;
+      else
+        modes.set(type, {
+          name: names[type] || type.replace(/^ranked-/, '').replaceAll('-', ' '),
+          played,
+          best,
+          division: x.currentDivision,
+          progress: x.promotionProgress,
+          place: x.currentPlayerRanking,
+        });
+    }
+    return [...modes.values()].sort((a, b) => b.played - a.played);
+  }
+
+  function rankName(division) {
+    const steps = [
+      tr('Bronze', 'Bronzo'),
+      tr('Silver', 'Argento'),
+      tr('Gold', 'Oro'),
+      tr('Platinum', 'Platino'),
+      tr('Diamond', 'Diamante'),
+    ];
+    if (division >= 15) return [tr('Elite', 'Elite'), tr('Champion', 'Campione'), 'Unreal'][division - 15];
+    return steps[Math.floor(division / 3)] + ' ' + ['I', 'II', 'III'][division % 3];
+  }
+
+  // Joins the profile's past seasons with the pass level kept in the statistics,
+  // which is stored in hundredths and also covers seasons the profile lacks.
+  function seasonHistory(past, stats, current) {
+    const seasons = new Map(),
+      entry = (number) => {
+        if (!seasons.has(number)) seasons.set(number, { number });
+        return seasons.get(number);
+      };
+    for (const x of Array.isArray(past) ? past : [])
+      if (Number.isSafeInteger(x?.seasonNumber) && x.seasonNumber > 0)
+        Object.assign(entry(x.seasonNumber), {
+          level: x.seasonLevel,
+          wins: x.numWins,
+          xp: x.seasonXp,
+          purchased: x.purchasedVIP === true,
+        });
+    for (const [key, value] of Object.entries(stats)) {
+      const match = key.match(/^s(\d+)_social_bp_level$/i),
+        season = Number(match?.[1]);
+      if (season && season !== current && Number.isSafeInteger(value) && value > 0)
+        entry(season).pass = value / 100;
+    }
+    return [...seasons.values()].sort((a, b) => b.number - a.number);
+  }
+
   const statPeriods = [0, 30, 7, 1];
 
   async function collectStats(session, signal) {
@@ -4269,7 +4580,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       assertRunning(signal);
       if (data.accountId !== session.account_id || !object(data.stats))
         throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
-      return { days, rows: statRows(data.stats) };
+      return { days, rows: statRows(data.stats), stats: data.stats };
     };
     let all;
     try {
@@ -4280,6 +4591,17 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (error.status === 204) throw Error(tr('Statistics unavailable.', 'Statistiche non disponibili.'));
       throw error;
     }
+    const loadRanked = reach(
+      'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/trackprogress/' +
+        encodeURIComponent(session.account_id),
+      'Bearer ' + session.access_token,
+      undefined,
+      signal,
+      config.optionalWaitMs,
+    ).then(
+      (tracks) => (Array.isArray(tracks) ? rankedModes(tracks, session.account_id) : null),
+      () => null,
+    );
     const recent = await Promise.all(
       statPeriods.slice(1).map((days) =>
         load(days).catch((error) => {
@@ -4289,12 +4611,15 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       ),
     );
     assertRunning(signal);
+    const ranked = await loadRanked;
+    assertRunning(signal);
     // Totals equal to the all-time ones mean that Epic ignored the period,
     // unless the account is newer than the period itself.
     const matches = statTotal(all.rows).matches,
       created = Date.parse(profile.created);
     return {
       profile,
+      ranked,
       periods: [
         all,
         ...recent.filter(
@@ -4306,7 +4631,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     };
   }
 
-  function showStats({ profile, periods }, playlists) {
+  function showStats({ profile, periods, ranked }, playlists) {
     const attributes = object(profile.stats?.attributes) ? profile.stats.attributes : {},
       mode = modeNames(playlists),
       format = (options) => {
@@ -4359,11 +4684,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (Number.isSafeInteger(crowned))
         list.push([number(crowned), tr('Crowned Victories', 'Vittorie coronate')]);
       if (seasons) list.push([number(seasons), tr('Seasons played', 'Stagioni giocate')]);
-      if (last > 1.5e12)
-        list.push([
-          new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: '2-digit' }).format(last),
-          tr('Last match', 'Ultima partita'),
-        ]);
+      if (last > 1.5e12) list.push([shortDate.format(last), tr('Last match', 'Ultima partita')]);
       return list;
     }
     function section(label, nodes, limit = nodes.length) {
@@ -4409,37 +4730,87 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           .sort((a, b) => b.modified - a.modified)
           .slice(0, 5)
           .map((x) => {
-            const node = el('div', '', 'mode');
-            node.append(line('div', x.name, date.format(x.modified * 1000)));
-            return node;
+            return row(x.name, date.format(x.modified * 1000));
           })
       );
     }
-    function seasonTable() {
-      const seasons = (Array.isArray(attributes.past_seasons) ? attributes.past_seasons : [])
-        .filter((x) => Number.isSafeInteger(x?.seasonNumber) && x.seasonNumber > 0)
-        .sort((a, b) => b.seasonNumber - a.seasonNumber);
-      if (!seasons.length) return [];
-      const table = el('table', '', 'seasons'),
-        row = (tag, cells) => {
-          const node = el('tr');
-          node.append(...cells.map((text) => el(tag, text)));
-          table.append(node);
-        };
-      row('th', [
-        tr('Season', 'Stagione'),
-        tr('Level', 'Livello'),
-        tr('Wins', 'Vittorie'),
-        tr('Battle Pass', 'Pass Battaglia'),
-      ]);
-      for (const x of seasons)
-        row('td', [
-          String(x.seasonNumber),
-          number(Number(x.seasonLevel) || 0),
-          number(Number(x.numWins) || 0),
-          x.purchasedVIP ? '✓' : '—',
-        ]);
-      return [table];
+    function row(name, note, list) {
+      const node = el(list ? 'details' : 'div', '', 'mode');
+      node.append(line(list ? 'summary' : 'div', name, note));
+      if (list) node.append(figures(list));
+      return node;
+    }
+    const whole = (value) => Number.isSafeInteger(value) && value >= 0,
+      shortDate = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: '2-digit' });
+    function rankedRow(x) {
+      const list = [
+        [rankName(x.division), tr('Rank', 'Grado')],
+        [rankName(x.best), tr('Best rank', 'Grado migliore')],
+      ];
+      // Unreal has a leaderboard place instead of progress.
+      if (x.division === 17) {
+        if (whole(x.place) && x.place) list[0][0] += ' #' + number(x.place);
+      } else if (x.progress >= 0 && x.progress <= 1)
+        list.push([percent(x.progress), tr('Progress', 'Avanzamento')]);
+      list.push([shortDate.format(x.played), tr('Last match', 'Ultima partita')]);
+      return row(x.name, rankName(x.division), list);
+    }
+    function seasonXp() {
+      return [
+        [attributes.xp, tr('XP in the level', 'XP nel livello')],
+        [attributes.rested_xp ?? attributes.rested_xp_overflow, tr('Rested XP', 'XP riposo')],
+        [
+          attributes.creative_dynamic_xp?.currentWeekXp,
+          tr('Creative XP this week', 'XP creativa della settimana'),
+        ],
+        [
+          attributes.playtime_xp?.currentWeekXp,
+          tr('Playtime XP this week', 'XP tempo di gioco della settimana'),
+        ],
+      ]
+        .filter(([value]) => whole(value))
+        .map(([value, label]) => [short(value), label]);
+    }
+    function seasonRow(x) {
+      const level = whole(x.level) ? x.level : Math.floor(x.pass || 0),
+        list = [];
+      if (whole(x.level)) list.push([number(x.level), tr('Level', 'Livello')]);
+      if (whole(x.wins)) list.push([number(x.wins), tr('Wins', 'Vittorie')]);
+      if (whole(x.xp)) list.push([short(x.xp), tr('XP in the level', 'XP nel livello')]);
+      if (x.pass) list.push([ratio(x.pass), tr('Pass level', 'Livello del pass')]);
+      if (x.purchased !== undefined)
+        list.push([x.purchased ? '✓' : '—', tr('Battle Pass', 'Pass Battaglia')]);
+      return row(
+        tr('Season', 'Stagione') + ' ' + x.number,
+        tr('Level', 'Livello') + ': ' + number(level) + (x.purchased ? ' ✓' : ''),
+        list,
+      );
+    }
+    // Pass names come from Epic's template IDs, since there is no public name list.
+    function passRows() {
+      return (Array.isArray(attributes.past_season_passes) ? attributes.past_season_passes : [])
+        .filter((x) => typeof x?.seasonTemplateId === 'string' && whole(x.level))
+        .map((x) => {
+          const name = x.seasonTemplateId
+            .split(':')
+            .pop()
+            .replace(/^athena(?=.)/i, '')
+            .replace(/([a-z])([A-Z])/g, '$1 $2')
+            .replace(/([a-z])(\d)/gi, '$1 $2')
+            .replace(/[_-]+/g, ' ')
+            .trim();
+          return { name, level: x.level, bought: x.purchased === true || x.purchasedAtLeastOnce === true };
+        })
+        .sort((a, b) => b.name.localeCompare(a.name, 'en', { numeric: true }))
+        .map((x) =>
+          row(
+            x.name.charAt(0).toUpperCase() + x.name.slice(1),
+            tr('Level', 'Livello') +
+              ': ' +
+              number(x.level) +
+              (x.bought ? ' · ' + tr('Purchased', 'Acquistato') : ''),
+          ),
+        );
     }
     function render(current) {
       grid.replaceChildren();
@@ -4470,6 +4841,14 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         );
       if (total.matches) section(tr('Details', 'Dettagli'), [figures(details(total, !current.days))]);
       if (!current.days) section(tr('Recent activity', 'Attività recente'), recentRows(rows));
+      if (!current.days)
+        section(
+          tr('Ranked', 'Classificate'),
+          ranked
+            ? ranked.map(rankedRow)
+            : [el('div', tr('Ranked data unavailable.', 'Dati delle classificate non disponibili.'), 'note')],
+          8,
+        );
       section(tr('Modes', 'Modalità'), statGroups(rows, mode).map(modeRow), 8);
       section(tr('Team size', 'Dimensione della squadra'), statGroups(rows, teamSize).map(modeRow));
       section(tr('Device', 'Dispositivo'), statGroups(rows, deviceName).map(modeRow));
@@ -4481,7 +4860,14 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       ].filter(([value]) => Number.isSafeInteger(value));
       if (levels.length)
         section(tr('Levels', 'Livelli'), [figures(levels.map(([value, label]) => [number(value), label]))]);
-      section(tr('Past seasons', 'Stagioni passate'), seasonTable());
+      const xp = seasonXp();
+      if (xp.length) section(tr('Season XP', 'XP della stagione'), [figures(xp)]);
+      section(
+        tr('Past seasons', 'Stagioni passate'),
+        seasonHistory(attributes.past_seasons, current.stats, attributes.season_num).map(seasonRow),
+        8,
+      );
+      section(tr('Past passes', 'Pass passati'), passRows(), 8);
       const cosmetics = cosmeticCounts(profile.items);
       if (cosmetics.length)
         section(tr('Cosmetics owned', 'Cosmetici posseduti'), [

@@ -82,7 +82,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
-      statRows, statTotal, statGroups, modeNames, teamSize, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
+      statRows, statTotal, statGroups, modeNames, teamSize, rankedModes, rankName, seasonHistory, collectStats, onceStats, statsLauncher, host, launcher, close, dialog, ok, toggle, grid, title, status, count,
       start(controller) { active=true; runController=controller; },
       replace(name, fn) {
         switch(name) {
@@ -727,14 +727,18 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     inventory: [{ moduleId: api.spriteModules.C8S1, counts, entitlementMetadata: metadata }]
   });
 
-  const statsHarness = ({ stats, windows = {}, failure, created = '1960-01-01T00:00:00.000Z' }) => {
+  const statsHarness = ({ stats, windows = {}, ranked, failure, created = '1960-01-01T00:00:00.000Z' }) => {
     const h = harness(), calls = [];
     h.replace('login', async () => ({ account_id: 'test', access_token: 'test', displayName: 'Example player' }));
     h.replace('request', async (url, auth, body, signal, method) => {
       calls.push({ url, auth, body, method });
       if (method === 'DELETE') return;
-      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
+      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, xp: 4500, creative_dynamic_xp: { currentWeekXp: 120 }, season_num: 45, past_season_passes: [{ seasonTemplateId: 'AthenaSeason:athenaseason31', level: 100, purchased: true }, null], season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
       if (url.startsWith('https://fortnite-api.com/')) return { data: [{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo', subName: 'Solo' }] };
+      if (url === 'https://fn-service-habanero-live-public.ogs.live.on.epicgames.com/api/v1/games/fortnite/trackprogress/test') {
+        if (!ranked) throw Object.assign(Error('refused'), { status: 403 });
+        return ranked;
+      }
       assert.equal(new URL(url).hostname, 'statsproxy-public-service-live.ol.epicgames.com');
       if (failure) throw Object.assign(Error('failed'), failure);
       const days = Math.round((Math.floor(h.context.Date.now() / 1000) - Number(new URL(url).searchParams.get('startTime'))) / 86400);
@@ -782,6 +786,33 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert(kill > 0 && names > kill); assert.equal(calls[names].auth, undefined);
     api.close.onclick(); await run;
     assert.equal(api.dialog.open, false); assert.equal(api.launcher.disabled, false); assert.equal(api.statsLauncher.disabled, false); assert.equal(h.document.frames.length, 0); assert.equal(h.timers.size, 0);
+  });
+  await check('ranked modes keep the latest rank and the best one, and seasons join both sources', async () => {
+    const { rankedModes, rankName, seasonHistory } = harness().api;
+    const track = (rankingType, lastUpdated, currentDivision, highestDivision, more) => ({ accountId: 'test', rankingType, lastUpdated, currentDivision, highestDivision, promotionProgress: 0.5, currentPlayerRanking: null, ...more });
+    const tracks = [
+      track('ranked-br', '2025-01-01T00:00:00Z', 12, 16), track('ranked-br', '2026-01-01T00:00:00Z', 4, 5), track('ranked-zb', '1970-01-01T00:00:00Z', 0, 0),
+      track('ranked_blastberry_nobuild', '2026-02-01T00:00:00Z', 17, 17, { currentPlayerRanking: 1234 }), track('ranked-new_mode', '2024-01-01T00:00:00Z', 0, 0),
+      track('ranked-br', '2026-03-01T00:00:00Z', 9, 9, { accountId: 'other' }), track('ranked-br', '2026-03-01T00:00:00Z', 18, 18), null
+    ];
+    const modes = rankedModes(tracks, 'test');
+    assert.equal(JSON.stringify(modes.map(x => [x.name, x.division, x.best])), JSON.stringify([['Reload · Zero Build', 17, 17], ['Battle Royale', 4, 16], ['new mode', 0, 0]]));
+    assert.equal(rankedModes(tracks.toReversed(), 'test')[1].best, 16);
+    assert.deepEqual([0, 4, 14, 15, 16, 17].map(rankName), ['Bronze I', 'Silver II', 'Diamond III', 'Elite', 'Champion', 'Unreal']);
+    const history = seasonHistory([{ seasonNumber: 20, seasonLevel: 70, seasonXp: 5, numWins: 1, purchasedVIP: true }, null], { s20_social_bp_level: 7050, s21_social_bp_level: 2274, s22_social_bp_level: 300, s23_social_other: 9 }, 22);
+    assert.equal(JSON.stringify(history), JSON.stringify([{ number: 21, pass: 22.74 }, { number: 20, level: 70, wins: 1, xp: 5, purchased: true, pass: 70.5 }]));
+    for (const ranked of [tracks, [], undefined]) {
+      const { h, calls } = statsHarness({ stats: { ...exampleStats, s4_social_bp_level: 8050 }, ranked }), { api } = h;
+      const run = api.statsLauncher.onclick({ isTrusted: true }); for (let i = 0; i < 6; i++) await flush();
+      const text = api.grid.textContent;
+      if (!ranked) assert.match(text, /Ranked data unavailable\./);
+      else if (ranked.length) for (const part of [/Reload · Zero BuildUnreal/, /Unreal #1,234Rank/, /Silver IIRankChampionBest rank50%Progress/]) assert.match(text, part);
+      else assert.doesNotMatch(text, /Ranked/);
+      for (const part of [/4.5KXP in the level|4,500XP in the level/, /120Creative XP this week/, /Season 4Level: 80/, /80\.50Pass level/, /Season 31Level: 100 · Purchased/]) assert.match(text, part);
+      const at = calls.findIndex(call => call.url.includes('trackprogress'));
+      assert(at < calls.findIndex(call => call.method === 'DELETE')); assert.equal(calls[at].auth, 'Bearer test'); assert.equal(calls[at].body, undefined);
+      api.close.onclick(); await run; assert.equal(h.timers.size, 0);
+    }
   });
   await check('the menu entry copies the plain locker link, replaces the fallback button, and opens statistics', async () => {
     const menuLink = (href, raw = href) => {
