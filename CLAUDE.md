@@ -30,6 +30,14 @@ sed '/^\/\/ ==\/UserScript==$/q' fortnite-locker-sync.user.js > fortnite-locker-
 3. Update the version badge in `README.md`, and its check-group count under "Development". No test covers these.
 4. Commit messages follow `Release vX.Y.Z: summary`.
 
+## Pre-releases
+
+The `beta` branch serves test versions from its own raw link. It differs from `main` only in `@updateURL`/`@downloadURL` (and the test that checks them), so beta installs keep updating from `beta`.
+
+- Merge the development branch into `beta`, keep the `/beta/` URLs, regenerate the meta file and run the tests.
+- Number test versions with a fourth part (`1.15.0.1`), so the next release is always higher.
+- Release to `main` from the development branch, then bring `beta` to the same version. Never merge `beta` into `main`: its URLs would move every user to test versions.
+
 ## Architecture
 
 Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so managers list the script on every page. The IIFE returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
