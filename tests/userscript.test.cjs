@@ -49,7 +49,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
       if (selector === '#change-privacy') return owns ? {} : null;
       return null;
     },
-    querySelectorAll(selector) { return selector.startsWith('nav ') ? menu : links.map(href => ({ href })); },
+    querySelectorAll(selector) { return selector.startsWith('nav a[href]') ? menu : selector.startsWith('nav ') ? menu.filter(link => link.textContent) : links.map(href => ({ href })); },
     addEventListener(name, fn) { listeners.set(name, fn); },
     removeEventListener(name) { listeners.delete(name); }
   };
@@ -726,7 +726,7 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     h.replace('request', async (url, auth, body, signal, method) => {
       calls.push({ url, auth, body, method });
       if (method === 'DELETE') return;
-      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: {}, stats: { attributes: { accountLevel: 321, level: 45, season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
+      if (url.includes('QueryProfile')) return { profileChanges: [{ changeType: 'fullProfileUpdate', profile: { profileId: 'athena', accountId: 'test', created, items: { a: { templateId: 'AthenaCharacter:cid_1', quantity: 1 }, b: { templateId: 'AthenaCharacter:CID_1', quantity: 1 }, c: { templateId: 'AthenaDance:eid_1' }, d: { templateId: 'AthenaDance:emoji_1' }, e: { templateId: 'VictoryCrown:default', attributes: { victory_crown_account_data: { total_royal_royales_achieved_count: 77 } } } }, stats: { attributes: { accountLevel: 321, level: 45, season: { numWins: 2 }, past_seasons: [{ seasonNumber: 3, seasonLevel: 70, numWins: 4, purchasedVIP: true }, { seasonNumber: 4, seasonLevel: 80, numWins: 5 }] } } } }] };
       if (url.startsWith('https://fortnite-api.com/')) return { data: [{ id: 'Playlist_DefaultSolo', name: 'Solo' }, { id: 'Playlist_Other_Solo', name: 'Solo', subName: 'Solo' }] };
       assert.equal(new URL(url).hostname, 'statsproxy-public-service-live.ol.epicgames.com');
       if (failure) throw Object.assign(Error('failed'), failure);
@@ -768,6 +768,8 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.deepEqual(bar().map(node => node.textContent), ['All time', '7 days']);
     assert.match(api.grid.textContent, /Win rate/); assert.match(api.grid.textContent, /Past seasons/); assert.match(api.grid.textContent, /321Account level/);
     assert.equal(api.grid.children[1].children[3].textContent, '1.80K/D');
+    for (const text of [/77Crowned Victories/, /2Seasons played/, /5Matches per win/, /1Outfits1Emotes/]) assert.match(api.grid.textContent, text);
+    assert.doesNotMatch(api.grid.textContent, /Last match|Pickaxes/);
     bar()[1].onclick(); assert.equal(bar()[1]['aria-pressed'], 'true'); assert.equal(api.grid.children[1].children[1].textContent, '2Matches'); assert.doesNotMatch(api.grid.textContent, /Past seasons/);
     const kill = calls.findIndex(call => call.method === 'DELETE'), names = calls.findIndex(call => call.url.startsWith('https://fortnite-api.com/'));
     assert(kill > 0 && names > kill); assert.equal(calls[names].auth, undefined);
@@ -791,6 +793,9 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     h.api.close.onclick(); await flush(); await flush(); assert.equal(h.api.dialog.open, false);
     entry.click(event(true)); await flush(); assert.equal(h.document.body.children.length, 1); h.api.close.onclick(); await flush();
     assert(!harness({ menu: [menuLink('https://fortnite.gg/shop')] }).api.statsLauncher);
+    const inbox = Object.assign(menuLink('https://fortnite.gg/inbox'), { textContent: ' Notifications 3 ' }), news = Object.assign(menuLink('https://fortnite.gg/news'), { textContent: 'News on notifications' }), again = menuLink('https://fortnite.gg/locker');
+    harness({ url: 'https://fortnite.gg/', menu: [again, news, inbox] });
+    assert.deepEqual([again, news, inbox].map(link => link.copies.length), [0, 0, 1]);
   });
   await check('unshared statistics are reported plainly, and Sprites pages have no statistics button', async () => {
     const { h, calls } = statsHarness({ failure: { status: 204 } });
