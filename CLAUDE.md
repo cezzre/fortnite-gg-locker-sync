@@ -54,7 +54,7 @@ Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so manager
 - Fortnite.GG encodes mastery as level 5 and not owned as -1. An unmastered Epic level 5 is therefore written as 4.
 - Stamps are a bitmask: 1 First Edition, 2 Victory Royale.
 
-**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, no Web Lock. `menuEntries` copies the site menu's Locker link on every page; the locker page gets a button only if no menu is found. The real menu markup has not been seen, so the selectors are a guess.
+**Statistics flow (`onceStats`)**: `login` → `collectStats` (`athena` attributes, then the Statsproxy counters for all time and three periods) → `endSession` → playlist names from Fortnite-API → `showStats`. Read-only, no Web Lock. `menuEntries` adds a copy right after the account menu's Notifications entry (else the Locker or Shop link) on every page; the locker page gets a button only if no menu is found. The real menu markup has not been seen, so the selectors are a guess.
 - Counters look like `br_<metric>_<input>_m0_playlist_<name>`; `placetop1` is wins. Epic has no match history. K/D is computed as kills / (matches - wins).
 - A signed-in owner can read them while private (checked live 2026-12-28). A period whose totals equal the all-time ones is dropped, because Epic then ignored it; whether periods work has not been checked live.
 - The `common_core` profile also holds purchases, receipts and gift recipients. Never show them.

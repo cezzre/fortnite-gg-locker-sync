@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.2
+// @version      1.15.0.3
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -226,6 +226,24 @@ SOFTWARE.
       'Level': 'المستوى',
       'Battle Pass': 'باتل باس',
       'No matches in this period.': 'لا توجد مباريات في هذه الفترة.',
+      'Details': 'التفاصيل',
+      'Score': 'النقاط',
+      'Players outlived': 'اللاعبون الذين تفوقت عليهم',
+      'Average match': 'متوسط مدة المباراة',
+      'Matches per win': 'المباريات لكل فوز',
+      'Crowned Victories': 'الانتصارات المتوجة',
+      'Last match': 'آخر مباراة',
+      'Seasons played': 'المواسم التي لعبتها',
+      'Cosmetics owned': 'العناصر التجميلية المملوكة',
+      'Outfits': 'الأزياء',
+      'Back Blings': 'حقائب الظهر',
+      'Pickaxes': 'المعاول',
+      'Emotes': 'الرقصات',
+      'Gliders': 'الطائرات الشراعية',
+      'Wraps': 'الأغلفة',
+      'Loading Screens': 'شاشات التحميل',
+      'Music': 'الموسيقى',
+      'Contrails': 'آثار الهبوط',
     },
     'de': {
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
@@ -349,6 +367,24 @@ SOFTWARE.
       'Level': 'Level',
       'Battle Pass': 'Battle Pass',
       'No matches in this period.': 'Keine Partien in diesem Zeitraum.',
+      'Details': 'Details',
+      'Score': 'Punkte',
+      'Players outlived': 'Überlebte Spieler',
+      'Average match': 'Durchschnittliche Partie',
+      'Matches per win': 'Partien pro Sieg',
+      'Crowned Victories': 'Gekrönte Siege',
+      'Last match': 'Letzte Partie',
+      'Seasons played': 'Gespielte Saisons',
+      'Cosmetics owned': 'Kosmetische Gegenstände',
+      'Outfits': 'Outfits',
+      'Back Blings': 'Rücken-Accessoires',
+      'Pickaxes': 'Erntewerkzeuge',
+      'Emotes': 'Emotes',
+      'Gliders': 'Hängegleiter',
+      'Wraps': 'Lackierungen',
+      'Loading Screens': 'Ladebildschirme',
+      'Music': 'Musik',
+      'Contrails': 'Flugspuren',
     },
     'es': {
       'Bundles you may own': 'Lotes que quizá tengas',
@@ -472,6 +508,24 @@ SOFTWARE.
       'Level': 'Nivel',
       'Battle Pass': 'Pase de batalla',
       'No matches in this period.': 'No hay partidas en este periodo.',
+      'Details': 'Detalles',
+      'Score': 'Puntuación',
+      'Players outlived': 'Jugadores superados',
+      'Average match': 'Partida media',
+      'Matches per win': 'Partidas por victoria',
+      'Crowned Victories': 'Victorias coronadas',
+      'Last match': 'Última partida',
+      'Seasons played': 'Temporadas jugadas',
+      'Cosmetics owned': 'Cosméticos que tienes',
+      'Outfits': 'Trajes',
+      'Back Blings': 'Mochilas retro',
+      'Pickaxes': 'Picos',
+      'Emotes': 'Gestos',
+      'Gliders': 'Alas delta',
+      'Wraps': 'Envoltorios',
+      'Loading Screens': 'Pantallas de carga',
+      'Music': 'Música',
+      'Contrails': 'Estelas',
     },
     'es-419': {
       'Bundles you may own': 'Lotes que quizás tengas',
@@ -595,6 +649,24 @@ SOFTWARE.
       'Level': 'Nivel',
       'Battle Pass': 'Pase de batalla',
       'No matches in this period.': 'No hay partidas en este período.',
+      'Details': 'Detalles',
+      'Score': 'Puntuación',
+      'Players outlived': 'Jugadores superados',
+      'Average match': 'Partida promedio',
+      'Matches per win': 'Partidas por victoria',
+      'Crowned Victories': 'Victorias coronadas',
+      'Last match': 'Última partida',
+      'Seasons played': 'Temporadas jugadas',
+      'Cosmetics owned': 'Cosméticos que tienes',
+      'Outfits': 'Atuendos',
+      'Back Blings': 'Mochilas retro',
+      'Pickaxes': 'Picos',
+      'Emotes': 'Gestos',
+      'Gliders': 'Planeadores',
+      'Wraps': 'Envoltorios',
+      'Loading Screens': 'Pantallas de carga',
+      'Music': 'Música',
+      'Contrails': 'Estelas',
     },
     'fr': {
       'Bundles you may own': 'Packs que vous avez peut-être',
@@ -718,6 +790,24 @@ SOFTWARE.
       'Level': 'Niveau',
       'Battle Pass': 'Passe de combat',
       'No matches in this period.': 'Aucune partie sur cette période.',
+      'Details': 'Détails',
+      'Score': 'Score',
+      'Players outlived': 'Joueurs dépassés',
+      'Average match': 'Partie moyenne',
+      'Matches per win': 'Parties par victoire',
+      'Crowned Victories': 'Victoires couronnées',
+      'Last match': 'Dernière partie',
+      'Seasons played': 'Saisons jouées',
+      'Cosmetics owned': 'Cosmétiques possédés',
+      'Outfits': 'Tenues',
+      'Back Blings': 'Accessoires de dos',
+      'Pickaxes': 'Pioches',
+      'Emotes': 'Emotes',
+      'Gliders': 'Planeurs',
+      'Wraps': 'Revêtements',
+      'Loading Screens': 'Écrans de chargement',
+      'Music': 'Musique',
+      'Contrails': 'Traînées de condensation',
     },
     'ja': {
       'Bundles you may own': '所有している可能性のあるバンドル',
@@ -841,6 +931,24 @@ SOFTWARE.
       'Level': 'レベル',
       'Battle Pass': 'バトルパス',
       'No matches in this period.': 'この期間のマッチはありません。',
+      'Details': '詳細',
+      'Score': 'スコア',
+      'Players outlived': '生き残りで上回った人数',
+      'Average match': '平均マッチ時間',
+      'Matches per win': '1勝あたりのマッチ数',
+      'Crowned Victories': 'クラウン勝利数',
+      'Last match': '最後のマッチ',
+      'Seasons played': 'プレイしたシーズン数',
+      'Cosmetics owned': '所有コスメティック',
+      'Outfits': 'コスチューム',
+      'Back Blings': 'バックアクセサリー',
+      'Pickaxes': 'ツルハシ',
+      'Emotes': 'エモート',
+      'Gliders': 'グライダー',
+      'Wraps': 'ラップ',
+      'Loading Screens': 'ロード画面',
+      'Music': 'ミュージック',
+      'Contrails': 'コントレイル',
     },
     'ko': {
       'Bundles you may own': '보유 중일 수 있는 번들',
@@ -961,6 +1069,24 @@ SOFTWARE.
       'Level': '레벨',
       'Battle Pass': '배틀패스',
       'No matches in this period.': '이 기간에 플레이한 매치가 없습니다.',
+      'Details': '상세 정보',
+      'Score': '점수',
+      'Players outlived': '앞선 플레이어 수',
+      'Average match': '평균 매치 시간',
+      'Matches per win': '승리당 매치',
+      'Crowned Victories': '왕관 승리',
+      'Last match': '마지막 매치',
+      'Seasons played': '플레이한 시즌',
+      'Cosmetics owned': '보유한 꾸미기 아이템',
+      'Outfits': '의상',
+      'Back Blings': '등 장신구',
+      'Pickaxes': '수확 도구',
+      'Emotes': '이모트',
+      'Gliders': '글라이더',
+      'Wraps': '외관',
+      'Loading Screens': '로딩 화면',
+      'Music': '음악',
+      'Contrails': '스카이다이빙 트레일',
     },
     'pl': {
       'Bundles you may own': 'Pakiety, które możesz mieć',
@@ -1081,6 +1207,24 @@ SOFTWARE.
       'Level': 'Poziom',
       'Battle Pass': 'Karnet bojowy',
       'No matches in this period.': 'Brak meczów w tym okresie.',
+      'Details': 'Szczegóły',
+      'Score': 'Punkty',
+      'Players outlived': 'Pokonani przetrwaniem gracze',
+      'Average match': 'Średni mecz',
+      'Matches per win': 'Mecze na zwycięstwo',
+      'Crowned Victories': 'Zwycięstwa w koronie',
+      'Last match': 'Ostatni mecz',
+      'Seasons played': 'Rozegrane sezony',
+      'Cosmetics owned': 'Posiadane przedmioty kosmetyczne',
+      'Outfits': 'Stroje',
+      'Back Blings': 'Plecaki',
+      'Pickaxes': 'Zbieraki',
+      'Emotes': 'Emotki',
+      'Gliders': 'Lotnie',
+      'Wraps': 'Malowania',
+      'Loading Screens': 'Ekrany wczytywania',
+      'Music': 'Muzyka',
+      'Contrails': 'Smugi',
     },
     'pt-BR': {
       'Bundles you may own': 'Pacotões que você talvez tenha',
@@ -1203,6 +1347,24 @@ SOFTWARE.
       'Level': 'Nível',
       'Battle Pass': 'Passe de Batalha',
       'No matches in this period.': 'Nenhuma partida neste período.',
+      'Details': 'Detalhes',
+      'Score': 'Pontuação',
+      'Players outlived': 'Jogadores superados',
+      'Average match': 'Partida média',
+      'Matches per win': 'Partidas por vitória',
+      'Crowned Victories': 'Vitórias coroadas',
+      'Last match': 'Última partida',
+      'Seasons played': 'Temporadas jogadas',
+      'Cosmetics owned': 'Cosméticos que você tem',
+      'Outfits': 'Trajes',
+      'Back Blings': 'Acessórios para as costas',
+      'Pickaxes': 'Picaretas',
+      'Emotes': 'Gestos',
+      'Gliders': 'Asas-deltas',
+      'Wraps': 'Envelopamentos',
+      'Loading Screens': 'Telas de carregamento',
+      'Music': 'Música',
+      'Contrails': 'Rastros de fumaça',
     },
     'ru': {
       'Bundles you may own': 'Наборы, которые могут у вас быть',
@@ -1324,6 +1486,24 @@ SOFTWARE.
       'Level': 'Уровень',
       'Battle Pass': 'Боевой пропуск',
       'No matches in this period.': 'За этот период матчей нет.',
+      'Details': 'Подробности',
+      'Score': 'Очки',
+      'Players outlived': 'Игроков пережито',
+      'Average match': 'Средний матч',
+      'Matches per win': 'Матчей на победу',
+      'Crowned Victories': 'Победы с короной',
+      'Last match': 'Последний матч',
+      'Seasons played': 'Сыграно сезонов',
+      'Cosmetics owned': 'Косметические предметы',
+      'Outfits': 'Экипировка',
+      'Back Blings': 'Украшения на спину',
+      'Pickaxes': 'Кирки',
+      'Emotes': 'Эмоции',
+      'Gliders': 'Дельтапланы',
+      'Wraps': 'Обёртки',
+      'Loading Screens': 'Экраны загрузки',
+      'Music': 'Музыка',
+      'Contrails': 'Воздушные следы',
     },
     'tr': {
       'Bundles you may own': 'Sahip olabileceğin paketler',
@@ -1443,6 +1623,24 @@ SOFTWARE.
       'Level': 'Seviye',
       'Battle Pass': 'Savaş Bileti',
       'No matches in this period.': 'Bu dönemde maç yok.',
+      'Details': 'Ayrıntılar',
+      'Score': 'Puan',
+      'Players outlived': 'Geride bırakılan oyuncular',
+      'Average match': 'Ortalama maç',
+      'Matches per win': 'Zafer başına maç',
+      'Crowned Victories': 'Taçlı zaferler',
+      'Last match': 'Son maç',
+      'Seasons played': 'Oynanan sezonlar',
+      'Cosmetics owned': 'Sahip olunan kozmetikler',
+      'Outfits': 'Kıyafetler',
+      'Back Blings': 'Sırt süsleri',
+      'Pickaxes': 'Kazmalar',
+      'Emotes': 'İfadeler',
+      'Gliders': 'Planörler',
+      'Wraps': 'Kaplamalar',
+      'Loading Screens': 'Yükleme ekranları',
+      'Music': 'Müzik',
+      'Contrails': 'Dalış izleri',
     },
   };
   const tr = (en, it) => (lang === 'it' ? it : translations[lang]?.[en]) ?? en;
@@ -3250,9 +3448,13 @@ SOFTWARE.
     return node;
   }
 
-  // Copies the menu's own Locker entry, so ours follows the site's style. A page
-  // can have several menus, such as a desktop and a mobile one.
+  // Goes right after Notifications in the account menu, or else after a link to the
+  // locker or shop. It copies that entry to follow the site's style. A page can have
+  // several menus, such as a desktop and a mobile one.
   function menuEntries(label) {
+    const notifications = [
+      ...document.querySelectorAll('nav a, header a, a, nav button, header button'),
+    ].filter((node) => /^notifications?(?=\W|\d|$)/i.test((node.textContent || '').trim()));
     const links = [
         ...document.querySelectorAll(
           [
@@ -3282,21 +3484,21 @@ SOFTWARE.
           }
         });
     // Links with parameters are usually part of the page rather than the menu.
-    const found = [leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
+    const found = [notifications, leadsTo('/locker', true), leadsTo('/locker'), leadsTo('/shop', true)].find(
       (x) => x.length,
     );
     const entries = [];
     for (const link of found || []) {
       const row = link.closest('li'),
-        item = row && row.querySelectorAll('a').length === 1 ? row : link,
+        item = row && row.querySelectorAll('a, button').length === 1 ? row : link,
         copy = item.cloneNode(true),
-        entry = item === link ? copy : copy.querySelector('a');
+        entry = item === link ? copy : copy.querySelector('a, button');
       for (const node of [copy, ...copy.querySelectorAll('*')]) {
         node.classList.remove('active', 'current', 'selected');
         for (const name of node.getAttributeNames())
           if (/^(id|aria-current|on.*|data-.*)$/.test(name)) node.removeAttribute(name);
       }
-      // The copied icon would be the locker's.
+      // The copied icon would be the original entry's.
       for (const icon of copy.querySelectorAll('svg, img, picture')) icon.remove();
       const texts = [],
         walk = (node) => {
@@ -3307,7 +3509,12 @@ SOFTWARE.
       walk(entry);
       const text = texts.find((x) => x.data.trim());
       if (text) {
-        for (const x of texts) x.data = '';
+        for (const x of texts) {
+          x.data = '';
+          // Drop leftovers such as an unread counter.
+          const parent = x.parentNode;
+          if (x !== text && parent !== entry && !parent.contains(text)) parent.remove();
+        }
         text.data = label;
       } else entry.textContent = label;
       entry.setAttribute('href', '#');
@@ -3458,8 +3665,8 @@ footer span{flex:1;color:#b9bbbe;font-size:14px}
 .periods [aria-pressed=true]{background:var(--fngg-yellow);color:#111}
 .figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .figure{padding:12px 10px;border-radius:12px;background:rgba(0,0,0,.25)}
-.figure b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
-.figure span{display:block;margin-top:3px;color:#b9bbbe;font-size:13px;line-height:1.2}
+.figure b{display:block;font-size:clamp(15px,4.6vw,20px);line-height:1.3;overflow-wrap:anywhere}
+.figure span{display:block;margin-top:3px;color:#b9bbbe;font-size:13px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
 .mode{margin-bottom:8px;border-radius:12px;background:rgba(0,0,0,.25);font-size:15px}
 .mode .line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px}
 .mode summary{cursor:pointer;list-style:none}
@@ -3897,7 +4104,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const match = key
         .toLowerCase()
         .match(
-          /^br_(kills|matchesplayed|minutesplayed|lastmodified|placetop\d+)_(keyboardmouse|gamepad|touch)_m0_playlist_(.+)$/,
+          /^br_(kills|matchesplayed|minutesplayed|score|playersoutlived|lastmodified|placetop\d+)_(keyboardmouse|gamepad|touch)_m0_playlist_(.+)$/,
         );
       if (!match || !Number.isSafeInteger(value) || value < 0) continue;
       const [, metric, input, playlist] = match,
@@ -3909,11 +4116,22 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   }
 
   function statTotal(rows) {
-    const total = { kills: 0, matches: 0, wins: 0, minutes: 0, modified: 0, places: new Map() };
+    const total = {
+      kills: 0,
+      matches: 0,
+      wins: 0,
+      minutes: 0,
+      score: 0,
+      outlived: 0,
+      modified: 0,
+      places: new Map(),
+    };
     for (const { counters } of rows) {
       total.kills += counters.kills || 0;
       total.matches += counters.matchesplayed || 0;
       total.minutes += counters.minutesplayed || 0;
+      total.score += counters.score || 0;
+      total.outlived += counters.playersoutlived || 0;
       total.modified = Math.max(total.modified, counters.lastmodified || 0);
       for (const [metric, value] of Object.entries(counters)) {
         if (!metric.startsWith('placetop')) continue;
@@ -3965,6 +4183,30 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       names.set(id, x.name.trim() + (extra ? ' · ' + extra : ''));
     }
     return ({ playlist }) => names.get(playlist) || playlist.replace(/_/g, ' ');
+  }
+
+  // Emoticons, sprays and toys share the emote type, so they are left out by ID.
+  function cosmeticCounts(items) {
+    const kinds = [
+        ['athenacharacter', tr('Outfits', 'Costumi')],
+        ['athenabackpack', tr('Back Blings', 'Dorsi decorativi')],
+        ['athenapickaxe', tr('Pickaxes', 'Picconi')],
+        ['athenadance', tr('Emotes', 'Emote')],
+        ['athenaglider', tr('Gliders', 'Deltaplani')],
+        ['athenaitemwrap', tr('Wraps', 'Coperture')],
+        ['athenaloadingscreen', tr('Loading Screens', 'Schermate di caricamento')],
+        ['athenamusicpack', tr('Music', 'Musica')],
+        ['athenaskydivecontrail', tr('Contrails', 'Scie')],
+      ],
+      owned = new Map(kinds.map(([kind]) => [kind, new Set()]));
+    for (const item of Object.values(items)) {
+      const [kind, id] = String(item?.templateId || '')
+        .toLowerCase()
+        .split(':');
+      if (!id || item.quantity === 0 || /^(emoji|emoticon|spid|spray|toy)/.test(id)) continue;
+      owned.get(kind)?.add(id);
+    }
+    return kinds.map(([kind, label]) => [owned.get(kind).size, label]).filter(([value]) => value);
   }
 
   const statPeriods = [0, 30, 7, 1];
@@ -4032,6 +4274,9 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         return (value) => formatter.format(value);
       },
       number = format({ maximumFractionDigits: 0 }),
+      // Lifetime scores reach millions and would not fit a phone.
+      compact = format({ notation: 'compact', maximumFractionDigits: 1 }),
+      short = (value) => (value < 1e6 ? number : compact)(value),
       ratio = format({ minimumFractionDigits: 2, maximumFractionDigits: 2 }),
       percent = format({ style: 'percent', maximumFractionDigits: 1 }),
       unit = (value, name, unitDisplay) =>
@@ -4056,6 +4301,31 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       [number(x.kills), tr('Eliminations', 'Eliminazioni')],
       [played(x.minutes), tr('Time played', 'Tempo di gioco')],
     ];
+    // Epic does not document these profile fields, so each one appears only if usable.
+    function details(x, everything) {
+      const list = [
+        [short(x.score), tr('Score', 'Punteggio')],
+        [short(x.outlived), tr('Players outlived', 'Giocatori superati')],
+        [ratio(x.matches ? x.kills / x.matches : 0), tr('Eliminations per match', 'Eliminazioni a partita')],
+        [played(x.matches ? x.minutes / x.matches : 0), tr('Average match', 'Durata media partita')],
+      ];
+      if (x.wins) list.push([number(x.matches / x.wins), tr('Matches per win', 'Partite per vittoria')]);
+      if (!everything) return list;
+      const crowned = Object.values(profile.items).find((item) =>
+          /^victorycrown:/i.test(String(item?.templateId)),
+        )?.attributes?.victory_crown_account_data?.total_royal_royales_achieved_count,
+        last = Date.parse(attributes.last_match_end_datetime),
+        seasons = Array.isArray(attributes.past_seasons) ? attributes.past_seasons.length : 0;
+      if (Number.isSafeInteger(crowned))
+        list.push([number(crowned), tr('Crowned Victories', 'Vittorie coronate')]);
+      if (seasons) list.push([number(seasons), tr('Seasons played', 'Stagioni giocate')]);
+      if (last > 1.5e12)
+        list.push([
+          new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'numeric', year: '2-digit' }).format(last),
+          tr('Last match', 'Ultima partita'),
+        ]);
+      return list;
+    }
     function section(label, nodes, limit = nodes.length) {
       if (!nodes.length) return;
       const head = el('div', '', 'group');
@@ -4082,10 +4352,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         line('summary', x.name, tr('Matches', 'Partite') + ': ' + number(x.matches)),
         figures([
           ...summary(x),
-          [
-            ratio(x.matches ? x.kills / x.matches : 0),
-            tr('Eliminations per match', 'Eliminazioni a partita'),
-          ],
+          ...details(x),
           ...[...x.places]
             .sort((a, b) => a[0] - b[0])
             .map(([place, value]) => [number(value), 'Top ' + place]),
@@ -4161,6 +4428,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         grid.append(
           el('div', tr('No matches in this period.', 'Nessuna partita in questo periodo.'), 'note'),
         );
+      if (total.matches) section(tr('Details', 'Dettagli'), [figures(details(total, !current.days))]);
       if (!current.days) section(tr('Recent activity', 'Attività recente'), recentRows(rows));
       section(tr('Modes', 'Modalità'), statGroups(rows, mode).map(modeRow), 8);
       section(tr('Team size', 'Dimensione della squadra'), statGroups(rows, teamSize).map(modeRow));
@@ -4174,6 +4442,11 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       if (levels.length)
         section(tr('Levels', 'Livelli'), [figures(levels.map(([value, label]) => [number(value), label]))]);
       section(tr('Past seasons', 'Stagioni passate'), seasonTable());
+      const cosmetics = cosmeticCounts(profile.items);
+      if (cosmetics.length)
+        section(tr('Cosmetics owned', 'Cosmetici posseduti'), [
+          figures(cosmetics.map(([value, label]) => [number(value), label])),
+        ]);
     }
     dialog.classList.add('wide');
     grid.hidden = false;
