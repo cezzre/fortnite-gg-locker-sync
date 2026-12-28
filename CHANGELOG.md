@@ -2,7 +2,7 @@
 
 ## 1.16.0 (in testing)
 
-- Add a **Statistics** button to the locker page. It shows your own wins, matches, K/D, eliminations and time played, by mode, team size and device, with recent activity, levels and past seasons. It also works when your statistics are private, and nothing is stored.
+- Add **Statistics** to the Fortnite.GG menu, on every page. It shows your own wins, matches, K/D, eliminations and time played, by mode, team size and device, with recent activity, levels and past seasons. It also works when your statistics are private, and nothing is stored.
 
 ## 1.15.0
 
