@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.16.0 (in testing)
+## Statistics 1.0.0 (in testing)
 
-- Add **Statistics** to the Fortnite.GG menu, on every page. It shows your own wins, K/D, eliminations, time played, modes and ranks, with one page per season and one for all time. The current season adds the items you used and what you played recently, and with whom; all time adds your best seasons, most used items and most frequent teammates. It also works when your statistics are private, and nothing is stored.
+- New, separate script: **Statistics** in the Fortnite.GG menu, on every page. The locker script does not change and does not need it. It shows your own wins, K/D, eliminations, time played, modes and ranks, with one page per season and one for all time. The current season adds the items you used and what you played recently, and with whom; all time adds your best seasons, most used items and most frequent teammates. It also works when your statistics are private, and nothing is stored.
 - Compare Epic's figures for each season with the wins in your profile, and leave out the ones that don't match.
 
 ## 1.15.0

@@ -89,7 +89,28 @@ Emotes built into cosmetics you own are included. **Bundles you may own** lists 
 
 If your locker has items that aren't on your Epic account, the preview shows **Not owned on Epic**. Click **Show**, select the ones you want to take off your page and click **Remove**. They start unselected, so check first that you signed in to the right Epic account.
 
-### Your statistics
+### Your Sprites
+
+The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
+
+| Group | What it means | Selected? |
+| :--- | :--- | :---: |
+| **New** | Sprites that aren't in your collection yet. | Yes |
+| **Improved** | Sprites that gain a level, mastery or a stamp. | Yes |
+| **Going down** | Sprites that would lose a level, mastery or a stamp, because Epic reports less than Fortnite.GG. | No |
+
+Hover over a Sprite to see its exact Epic level and XP, with the values before and after.
+
+> [!TIP]
+> You can cancel at any point before saving starts. After that, let it finish: the script is checking that everything arrived.
+
+## Statistics, a separate script
+
+[fortnite-stats.user.js](fortnite-stats.user.js) shows your own Fortnite statistics on Fortnite.GG. It is optional and works on its own, with or without the locker script. Install it the same way, from this link:
+
+```text
+https://raw.githubusercontent.com/cezzre/fortnite-gg-locker-sync/main/fortnite-stats.user.js
+```
 
 Choose **Statistics** in the Fortnite.GG menu, on any page, and sign in. It works even if your statistics are private, because you are signed in as yourself.
 
@@ -107,32 +128,19 @@ Only you see this entry: the script adds it to your browser. If the script doesn
 
 Epic reports totals, not individual matches, so there is no match list. The totals add up every mode, so they can differ from the ones shown in game.
 
-### Your Sprites
-
-The steps are the same, starting from your Sprites collection page. The preview sorts the changes into three groups:
-
-| Group | What it means | Selected? |
-| :--- | :--- | :---: |
-| **New** | Sprites that aren't in your collection yet. | Yes |
-| **Improved** | Sprites that gain a level, mastery or a stamp. | Yes |
-| **Going down** | Sprites that would lose a level, mastery or a stamp, because Epic reports less than Fortnite.GG. | No |
-
-Hover over a Sprite to see its exact Epic level and XP, with the values before and after.
-
-> [!TIP]
-> You can cancel at any point before saving starts. After that, let it finish: the script is checking that everything arrived.
+It only reads: it never changes anything on Fortnite.GG or Epic Games. It asks for its own sign-in each time, and ends that session as soon as your data has been read.
 
 ## Privacy
 
 - **Your password stays with Epic.** You type it on Epic's website, never in this script.
 - **Your sign-in isn't stored.** The access token stays in memory and is only ever sent to Epic. As soon as your data has been read, the script asks Epic to end that session. If the request fails, the token expires on its own.
-- **Your data goes where you'd expect.** The script talks only to the services below.
+- **Your data goes where you'd expect.** The scripts talk only to the services below.
 
 | Service | What it's for | What it receives |
 | :--- | :--- | :--- |
-| **Epic Games** | Sign-in, locker, Sprites and statistics | Your Epic sign-in and, for statistics, the account IDs of the teammates it shows, to get their names |
+| **Epic Games** | Sign-in, locker and Sprites; statistics in the separate script | Your Epic sign-in. The statistics script also sends the account IDs of the teammates it shows, to get their names |
 | **Fortnite.GG** | Reading and updating your collection | Your Fortnite.GG session, the items you import and, for the locker, your Epic profile's creation date |
-| **Fortnite-API** | Item and mode names, categories and built-in emotes | Nothing about your account |
+| **Fortnite-API** | Item names, categories and built-in emotes; mode names in the statistics script | Nothing about your account |
 | **FN Api** (`prod.fn-api.cc`) | The public list of Sprites | Nothing about your account |
 
 ## FAQ
@@ -222,7 +230,7 @@ Something not working? [Open an issue](https://github.com/cezzre/fortnite-gg-loc
 
 ## Under the hood
 
-For the curious, and for anyone who wants to check the code. Everything is in one file: [fortnite-locker-sync.user.js](fortnite-locker-sync.user.js).
+For the curious, and for anyone who wants to check the code. Each script is a single file: [fortnite-locker-sync.user.js](fortnite-locker-sync.user.js) and [fortnite-stats.user.js](fortnite-stats.user.js).
 
 <details>
 <summary><strong>How a locker import works</strong></summary>
@@ -288,12 +296,14 @@ You only need Node.js. There is nothing to install or build.
 
 ```sh
 node --check fortnite-locker-sync.user.js
+node --check fortnite-stats.user.js
 node tests/userscript.test.cjs
+node tests/stats.test.cjs
 ```
 
-The suite has 63 check groups and also runs on GitHub for every push to `main` and every pull request. It uses synthetic accounts and never signs in or performs a live import, so layout and userscript manager behavior need testing in a real browser.
+The suites have 54 and 14 check groups and also run on GitHub for every push to `main` and every pull request. They use synthetic accounts and never sign in or perform a live import, so layout and userscript manager behavior need testing in a real browser.
 
-For a release, increase `@version` and copy the complete userscript header into [fortnite-locker-sync.meta.js](fortnite-locker-sync.meta.js). The tests reject a mismatch.
+For a release, increase `@version` and copy the complete userscript header into the script's `.meta.js` file. The tests reject a mismatch.
 
 </details>
 
