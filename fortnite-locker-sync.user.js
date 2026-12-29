@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.12
+// @version      1.15.0.13
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -109,6 +109,12 @@ SOFTWARE.
     normalizeLanguage(document.documentElement.lang) || normalizeLanguage(navigator.language) || 'en';
   const translations = {
     'ar': {
+      'Already in your locker': 'موجودة بالفعل في خزانتك',
+      'In your wishlist: will be removed': 'في قائمة أمنياتك: سيُزال منها',
+      ' In your wishlist but already in your locker: ': ' في قائمة أمنياتك لكنها موجودة بالفعل في خزانتك: ',
+      'Update wishlist (': 'تحديث قائمة الأمنيات (',
+      'Wishlist updated': 'تم تحديث قائمة الأمنيات',
+      'Not owned on Epic': 'غير مملوك على Epic',
       'In your wishlist: removed once added': 'في قائمة أمنياتك: سيُزال منها بعد إضافته',
       ' In your wishlist, removed once added: ': ' في قائمة أمنياتك وستُزال منها بعد إضافتها: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -202,6 +208,13 @@ SOFTWARE.
         '. إذا طلب المتصفح إذنًا، فاسمح به: سيستمر الاستيراد تلقائيًا.',
     },
     'de': {
+      'Already in your locker': 'Bereits in deinem Spind',
+      'In your wishlist: will be removed': 'Auf deiner Wunschliste: wird entfernt',
+      ' In your wishlist but already in your locker: ':
+        ' Auf deiner Wunschliste, aber bereits in deinem Spind: ',
+      'Update wishlist (': 'Wunschliste aktualisieren (',
+      'Wishlist updated': 'Wunschliste aktualisiert',
+      'Not owned on Epic': 'Nicht im Besitz bei Epic',
       'In your wishlist: removed once added': 'Auf deiner Wunschliste: wird nach dem Hinzufügen entfernt',
       ' In your wishlist, removed once added: ': ' Auf deiner Wunschliste, nach dem Hinzufügen entfernt: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -301,6 +314,12 @@ SOFTWARE.
         '. Falls dein Browser um Erlaubnis bittet, stimme zu: Der Import läuft dann von selbst weiter.',
     },
     'es': {
+      'Already in your locker': 'Ya en tu taquilla',
+      'In your wishlist: will be removed': 'En tu lista de deseos: se quitará',
+      ' In your wishlist but already in your locker: ': ' En tu lista de deseos, pero ya en tu taquilla: ',
+      'Update wishlist (': 'Actualizar lista de deseos (',
+      'Wishlist updated': 'Lista de deseos actualizada',
+      'Not owned on Epic': 'No lo tienes en Epic',
       'In your wishlist: removed once added': 'En tu lista de deseos: se quitará al añadirlo',
       ' In your wishlist, removed once added: ': ' En tu lista de deseos, se quitarán al añadirlos: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -400,6 +419,12 @@ SOFTWARE.
         '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'es-419': {
+      'Already in your locker': 'Ya en tu casillero',
+      'In your wishlist: will be removed': 'En tu lista de deseos: se quitará',
+      ' In your wishlist but already in your locker: ': ' En tu lista de deseos, pero ya en tu casillero: ',
+      'Update wishlist (': 'Actualizar lista de deseos (',
+      'Wishlist updated': 'Lista de deseos actualizada',
+      'Not owned on Epic': 'No lo tienes en Epic',
       'In your wishlist: removed once added': 'En tu lista de deseos: se quitará al agregarlo',
       ' In your wishlist, removed once added: ': ' En tu lista de deseos, se quitarán al agregarlos: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -499,6 +524,13 @@ SOFTWARE.
         '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'fr': {
+      'Already in your locker': 'Déjà dans votre casier',
+      'In your wishlist: will be removed': 'Dans votre liste de souhaits : sera retiré',
+      ' In your wishlist but already in your locker: ':
+        ' Dans votre liste de souhaits, mais déjà dans votre casier : ',
+      'Update wishlist (': 'Mettre à jour la liste de souhaits (',
+      'Wishlist updated': 'Liste de souhaits mise à jour',
+      'Not owned on Epic': 'Non possédé sur Epic',
       'In your wishlist: removed once added': 'Dans votre liste de souhaits : retiré après l’ajout',
       ' In your wishlist, removed once added: ': ' Dans votre liste de souhaits, retirés après l’ajout : ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -598,6 +630,13 @@ SOFTWARE.
         '. Si votre navigateur demande une autorisation, acceptez-la : l’importation continuera toute seule.',
     },
     'ja': {
+      'Already in your locker': 'すでにロッカーにあるアイテム',
+      'In your wishlist: will be removed': 'ウィッシュリストに登録済み：削除されます',
+      ' In your wishlist but already in your locker: ':
+        ' ウィッシュリストにあり、すでにロッカーにあるアイテム: ',
+      'Update wishlist (': 'ウィッシュリストを更新 (',
+      'Wishlist updated': 'ウィッシュリストを更新しました',
+      'Not owned on Epic': 'Epicでは未所有',
       'In your wishlist: removed once added': 'ウィッシュリストに登録済み：追加後に削除されます',
       ' In your wishlist, removed once added: ': ' ウィッシュリストに登録済み（追加後に削除）: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -696,6 +735,12 @@ SOFTWARE.
         '。ブラウザーに許可を求められたら、許可してください。インポートは自動的に続行されます。',
     },
     'ko': {
+      'Already in your locker': '이미 보관함에 있음',
+      'In your wishlist: will be removed': '위시리스트에 있음: 삭제됩니다',
+      ' In your wishlist but already in your locker: ': ' 위시리스트에 있지만 이미 보관함에 있는 아이템: ',
+      'Update wishlist (': '위시리스트 업데이트 (',
+      'Wishlist updated': '위시리스트 업데이트됨',
+      'Not owned on Epic': 'Epic에서 보유하지 않음',
       'In your wishlist: removed once added': '위시리스트에 있음: 추가 후 삭제됩니다',
       ' In your wishlist, removed once added: ': ' 위시리스트에 있으며 추가 후 삭제될 아이템: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -791,6 +836,12 @@ SOFTWARE.
         '. 브라우저에서 권한을 요청하면 허용해 주세요. 가져오기가 자동으로 계속됩니다.',
     },
     'pl': {
+      'Already in your locker': 'Już w twojej szafce',
+      'In your wishlist: will be removed': 'Na twojej liście życzeń: zostanie usunięte',
+      ' In your wishlist but already in your locker: ': ' Na liście życzeń, ale już w twojej szafce: ',
+      'Update wishlist (': 'Zaktualizuj listę życzeń (',
+      'Wishlist updated': 'Zaktualizowano listę życzeń',
+      'Not owned on Epic': 'Nieposiadane na Epic',
       'In your wishlist: removed once added': 'Na twojej liście życzeń: zniknie z niej po dodaniu',
       ' In your wishlist, removed once added: ': ' Na twojej liście życzeń, do usunięcia po dodaniu: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -886,6 +937,12 @@ SOFTWARE.
         '. Jeśli przeglądarka poprosi o zgodę, zezwól: import będzie kontynuowany automatycznie.',
     },
     'pt-BR': {
+      'Already in your locker': 'Já no seu vestiário',
+      'In your wishlist: will be removed': 'Na sua lista de desejos: será removido',
+      ' In your wishlist but already in your locker: ': ' Na sua lista de desejos, mas já no seu vestiário: ',
+      'Update wishlist (': 'Atualizar lista de desejos (',
+      'Wishlist updated': 'Lista de desejos atualizada',
+      'Not owned on Epic': 'Você não tem na Epic',
       'In your wishlist: removed once added': 'Na sua lista de desejos: será removido ao ser adicionado',
       ' In your wishlist, removed once added: ': ' Na sua lista de desejos, removidos ao serem adicionados: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -984,6 +1041,12 @@ SOFTWARE.
         '. Se o navegador pedir permissão, permita: a importação continuará sozinha.',
     },
     'ru': {
+      'Already in your locker': 'Уже в вашем шкафчике',
+      'In your wishlist: will be removed': 'В списке желаний: будет удалено',
+      ' In your wishlist but already in your locker: ': ' В списке желаний, но уже в вашем шкафчике: ',
+      'Update wishlist (': 'Обновить список желаний (',
+      'Wishlist updated': 'Список желаний обновлён',
+      'Not owned on Epic': 'Нет в наличии в Epic',
       'In your wishlist: removed once added': 'В списке желаний: будет удалено из него после добавления',
       ' In your wishlist, removed once added: ': ' В списке желаний, будут удалены после добавления: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -1080,6 +1143,12 @@ SOFTWARE.
         '. Если браузер запросит разрешение, предоставьте его: импорт продолжится автоматически.',
     },
     'tr': {
+      'Already in your locker': 'Zaten dolabında',
+      'In your wishlist: will be removed': 'İstek listende: kaldırılacak',
+      ' In your wishlist but already in your locker: ': ' İstek listende ama zaten dolabında: ',
+      'Update wishlist (': 'İstek listesini güncelle (',
+      'Wishlist updated': 'İstek listesi güncellendi',
+      'Not owned on Epic': 'Epic’te sahip değilsin',
       'In your wishlist: removed once added': 'İstek listende: eklendikten sonra listeden kaldırılır',
       ' In your wishlist, removed once added: ': ' İstek listende olup eklendikten sonra kaldırılacaklar: ',
       ' Your wishlist could not be checked, so it will not change.':
@@ -1872,7 +1941,11 @@ SOFTWARE.
       result.add(id);
       details.set(id, detail);
     }
-    return { result, skipped, details, unowned: unownedItems(map, result, cosmetics, bundles) };
+    // Lets the preview name locker items that Epic did not report.
+    const named = new Map([...map].filter(([, id]) => id).map(([key, id]) => [id, { key, prefix: '' }]));
+    for (const [key, bundle] of Object.entries(bundles || {}))
+      named.set(map.get(key.toLowerCase()), { key, prefix: 'Bundle', parts: bundle?.items?.length || 1 });
+    return { result, skipped, details, named, unowned: unownedItems(map, result, cosmetics, bundles) };
   }
 
   // Cosmetics that Epic would have reported by this exact ID if the account had
@@ -3265,8 +3338,16 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       const chosen = options.chosen || new Set(rows.filter((r) => r.known).map((r) => r.id)),
         groups = [];
       function update() {
+        // Without a new item selected, only the wishlist changes.
+        const adding = rows.some((r) => !r.tidy && (!chosen.size || chosen.has(r.id)));
         ok.textContent =
-          (removing ? tr('Remove (', 'Rimuovi (') : tr('Import (', 'Importa (')) + chosen.size + ')';
+          (removing
+            ? tr('Remove (', 'Rimuovi (')
+            : adding || !rows.length
+              ? tr('Import (', 'Importa (')
+              : tr('Update wishlist (', 'Aggiorna wishlist (')) +
+          chosen.size +
+          ')';
         ok.disabled = locked || !chosen.size;
         toggle.textContent =
           chosen.size === rows.length
@@ -3344,10 +3425,12 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         return node;
       }
       // A star for wishlist items, struck through while the card is selected.
-      function wishBadge() {
+      function wishBadge(tidy) {
         const badge = el('span', '', 'wish-badge'),
           svg = document.createElementNS(ns, 'svg'),
-          label = tr('In your wishlist: removed once added', 'Nella tua wishlist: rimosso dopo l’aggiunta');
+          label = tidy
+            ? tr('In your wishlist: will be removed', 'Nella tua wishlist: verrà rimosso')
+            : tr('In your wishlist: removed once added', 'Nella tua wishlist: rimosso dopo l’aggiunta');
         svg.setAttribute('viewBox', '0 0 24 24');
         svg.setAttribute('aria-hidden', 'true');
         for (const [d, color, width] of [
@@ -3373,24 +3456,30 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         return badge;
       }
       function itemCard(r) {
-        const g = r.parts
-          ? group('bundle', r.type, 'group', 'items')
-          : r.known
-            ? group('type:' + r.type, r.type, 'group', 'items')
-            : group('unknown', tr('ID only', 'Solo ID'), 'group', 'items');
+        const g = r.tidy
+          ? group('tidy', tr('Already in your locker', 'Già nell’armadietto'), 'group', 'items')
+          : r.parts
+            ? group('bundle', r.type, 'group', 'items')
+            : r.known
+              ? group('type:' + r.type, r.type, 'group', 'items')
+              : group('unknown', tr('ID only', 'Solo ID'), 'group', 'items');
         card(
           g,
           r,
           '/img/items/' + r.id + '/icon.jpg',
           '/cosmetics?id=' + r.id,
-          r.parts
-            ? tr('Items owned: ', 'Oggetti posseduti: ') + r.parts
-            : r.known
-              ? ''
-              : r.type + ' · #' + r.id,
+          r.tidy
+            ? r.unowned
+              ? tr('Not owned on Epic', 'Non posseduto su Epic')
+              : ''
+            : r.parts
+              ? tr('Items owned: ', 'Oggetti posseduti: ') + r.parts
+              : r.known
+                ? ''
+                : r.type + ' · #' + r.id,
           '',
           '',
-          ...(r.wished ? [wishBadge()] : []),
+          ...(r.wished ? [wishBadge(r.tidy)] : []),
         ).title = r.name + ' · ' + r.type + ' · #' + r.id;
       }
       function spriteCard(r) {
@@ -3416,11 +3505,12 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         card(g, r, r.img, r.href, r.notes.join(' · '), down ? ' down-row' : '', r.theme || '', result).title =
           r.type;
       }
-      // Items without a name, then possible bundles, come last in their own groups.
+      // Wishlist items already in the locker come first. Items without a name, then
+      // possible bundles, come last in their own groups.
       if (isSprites) rows.forEach(spriteCard);
       else
-        for (const rank of [0, 1, 2])
-          rows.filter((r) => (r.parts ? 2 : r.known ? 0 : 1) === rank).forEach(itemCard);
+        for (const rank of [0, 1, 2, 3])
+          rows.filter((r) => (r.tidy ? 0 : r.parts ? 3 : r.known ? 1 : 2) === rank).forEach(itemCard);
       let settled = false;
       function finish(ids) {
         if (settled) return;
@@ -3478,12 +3568,30 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     } finally {
       endSession(session.access_token);
     }
-    const { result, skipped, details, createdDay, cosmetics, partial, unowned = new Map() } = collected;
+    const {
+      result,
+      skipped,
+      details,
+      createdDay,
+      cosmetics,
+      partial,
+      unowned = new Map(),
+      named = new Map(),
+    } = collected;
     assertRunning(signal);
     const current = await fresh(lockerId, signal);
     assertRunning(signal);
     const ids = compare(current, result),
       extra = current.filter((id) => unowned.has(id));
+    // The import does not depend on the wishlist: if it is unreadable, leave it alone.
+    let wished = null;
+    try {
+      wished = await readWishlist(lockerId, signal);
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+    assertRunning(signal);
+    const tidy = current.filter((id) => wished?.has(id));
     const note =
       (skipped.size
         ? tr(' Unmatched IDs skipped: ', ' ID non riconosciuti saltati: ') + skipped.size + '.'
@@ -3493,25 +3601,31 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             ' Bundles or built-in emotes could not be checked.',
             ' Non è stato possibile controllare bundle o emote integrate.',
           )
-        : '');
-    if (!ids.length && !extra.length) {
+        : '') +
+      (wished
+        ? ''
+        : tr(
+            ' Your wishlist could not be checked, so it will not change.',
+            ' Non è stato possibile controllare la wishlist, quindi non cambierà.',
+          ));
+    if (!ids.length && !extra.length && !tidy.length) {
       status.textContent = tr('No new items found.', 'Nessun nuovo oggetto trovato.') + note;
       return;
     }
     status.textContent = tr('Loading item names and types…', 'Caricamento di nomi e categorie…');
     const rows = ids.length ? await descriptions(ids, details, signal, cosmetics) : [];
     assertRunning(signal);
-    // The import does not depend on the wishlist: if it is unreadable, leave it alone.
-    let wished = null;
-    if (ids.length) {
-      try {
-        wished = await readWishlist(lockerId, signal);
-      } catch (error) {
-        if (signal.aborted) throw error;
-      }
-      assertRunning(signal);
-    }
     for (const row of rows) row.wished = !!wished?.has(row.id);
+    const tidyDetails = new Map(
+        tidy.map((id) => [
+          id,
+          details.get(id) || unowned.get(id) || named.get(id) || { key: '#' + id, prefix: '' },
+        ]),
+      ),
+      tidyRows = tidy.length ? await descriptions(tidy, tidyDetails, signal, cosmetics) : [];
+    assertRunning(signal);
+    for (const row of tidyRows)
+      Object.assign(row, { tidy: true, wished: true, unowned: unowned.has(row.id) });
     const wishedCount = rows.filter((row) => row.wished).length;
     const extraRows = extra.length ? await descriptions(extra, unowned, signal, cosmetics) : [];
     assertRunning(signal);
@@ -3521,7 +3635,10 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         tr(' · Fortnite.GG locker #', ' · Armadietto Fortnite.GG #') +
         lockerId +
         '. ',
-      additions = new Set(rows.filter((r) => r.known).map((r) => r.id)),
+      // An item missing on Epic may still be wanted, so its wish starts unselected.
+      additions = new Set(
+        [...rows.filter((r) => r.known), ...tidyRows.filter((r) => !r.unowned)].map((r) => r.id),
+      ),
       // Removals always start unselected: signing in to the wrong Epic account
       // would otherwise offer to empty the locker.
       removals = new Set(),
@@ -3562,14 +3679,19 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               wishedCount +
               '.'
             : '') +
-          (ids.length && !wished
+          (tidy.length
             ? tr(
-                ' Your wishlist could not be checked, so it will not change.',
-                ' Non è stato possibile controllare la wishlist, quindi non cambierà.',
-              )
+                ' In your wishlist but already in your locker: ',
+                ' Nella tua wishlist, ma già nell’armadietto: ',
+              ) +
+              tidy.length +
+              '.'
             : '') +
           note;
-        selected = await preview(rows, expires, signal, { unowned: extra.length, chosen: additions });
+        selected = await preview([...tidyRows, ...rows], expires, signal, {
+          unowned: extra.length,
+          chosen: additions,
+        });
       }
       assertRunning(signal);
       if (!selected) removing = !removing;
@@ -3581,59 +3703,75 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     status.textContent = tr('Checking the latest locker…', 'Ricontrollo l’armadietto…');
     const latest = await fresh(lockerId, signal);
     assertRunning(signal);
-    const next = removing ? remaining(latest, unowned, selected) : approved(latest, result, selected);
+    // Leftover wishes never add anything, even if the item has left the locker since.
+    const leftover = new Set(removing ? [] : tidy),
+      next = removing
+        ? remaining(latest, unowned, selected)
+        : approved(
+            latest,
+            result,
+            selected.filter((id) => !leftover.has(id)),
+          );
     if (Date.now() >= expires)
       throw Error(
         tr('Session expired. Start a new import.', 'Sessione scaduta. Avvia una nuova importazione.'),
       );
-    if (next.length === latest.length) {
+    // Only wishes marked in the preview, for items the locker has or is about to have.
+    const importing = next.length !== latest.length,
+      final = new Set(next),
+      unwish = removing ? [] : selected.filter((id) => wished?.has(id) && final.has(id));
+    if (!importing && !unwish.length) {
       status.textContent = removing
         ? tr(
             'Selected items are no longer in your locker.',
             'Gli oggetti selezionati non sono più nel tuo armadietto.',
           )
-        : tr(
-            'Selected items are already in your locker.',
-            'Gli oggetti selezionati sono già nel tuo armadietto.',
-          );
+        : selected.some((id) => leftover.has(id))
+          ? tr('Locker changed. Reload and try again.', 'L’armadietto è cambiato. Ricarica e riprova.')
+          : tr(
+              'Selected items are already in your locker.',
+              'Gli oggetti selezionati sono già nel tuo armadietto.',
+            );
       return;
     }
-    status.textContent = tr('Preparing import link…', 'Preparazione del link di importazione…');
-    const url = importLink(next, createdDay, lockerId);
-    assertRunning(signal);
-    if (Date.now() >= expires)
-      throw Error(
-        tr('Session expired. Start a new import.', 'Sessione scaduta. Avvia una nuova importazione.'),
-      );
-    committed = true;
-    close.disabled = true;
-    title.textContent = removing
-      ? tr('Removing', 'Rimozione in corso')
-      : tr('Importing', 'Importazione in corso');
-    status.textContent = tr('Waiting for Fortnite.GG to confirm…', 'Attendo la conferma da Fortnite.GG…');
-    // Submit exactly once. Only the read-only confirmation may be retried.
-    const frame = document.createElement('iframe');
-    frame.setAttribute('aria-hidden', 'true');
-    frame.tabIndex = -1;
-    frame.style.cssText =
-      'position:fixed;left:-2000px;top:0;width:1024px;height:720px;opacity:0;pointer-events:none;border:0';
-    frame.referrerPolicy = 'no-referrer';
-    let actual;
-    try {
-      frame.src = url;
-      document.body.append(frame);
-      actual = await confirmImport(next, lockerId, signal, removing ? selected : []);
-    } finally {
-      frame.remove();
+    let actual = latest;
+    if (importing) {
+      status.textContent = tr('Preparing import link…', 'Preparazione del link di importazione…');
+      const url = importLink(next, createdDay, lockerId);
+      assertRunning(signal);
+      if (Date.now() >= expires)
+        throw Error(
+          tr('Session expired. Start a new import.', 'Sessione scaduta. Avvia una nuova importazione.'),
+        );
+      committed = true;
+      close.disabled = true;
+      title.textContent = removing
+        ? tr('Removing', 'Rimozione in corso')
+        : tr('Importing', 'Importazione in corso');
+      status.textContent = tr('Waiting for Fortnite.GG to confirm…', 'Attendo la conferma da Fortnite.GG…');
+      // Submit exactly once. Only the read-only confirmation may be retried.
+      const frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.tabIndex = -1;
+      frame.style.cssText =
+        'position:fixed;left:-2000px;top:0;width:1024px;height:720px;opacity:0;pointer-events:none;border:0';
+      frame.referrerPolicy = 'no-referrer';
+      try {
+        frame.src = url;
+        document.body.append(frame);
+        actual = await confirmImport(next, lockerId, signal, removing ? selected : []);
+      } finally {
+        frame.remove();
+      }
     }
 
+    committed = true;
+    close.disabled = true;
     reloadReady = true;
-    // Only items marked in the preview and added by this import.
-    const before = new Set(latest),
-      unwish = removing ? [] : selected.filter((id) => wished?.has(id) && result.has(id) && !before.has(id));
-    let wishNote = '';
+    let wishNote = '',
+      left = 0;
     if (unwish.length) {
-      const left = await clearWishlist(unwish, lockerId, signal);
+      left = await clearWishlist(unwish, lockerId, signal);
       if (left === null)
         wishNote = tr(
           ' Wishlist changes could not be confirmed.',
@@ -3645,6 +3783,14 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
             tr(' Removed from your wishlist: ', ' Rimossi dalla wishlist: ') + (unwish.length - left) + '.';
         if (left) wishNote += tr(' Still in your wishlist: ', ' Ancora nella wishlist: ') + left + '.';
       }
+    }
+    if (!importing) {
+      title.textContent =
+        left === 0
+          ? tr('Wishlist updated', 'Wishlist aggiornata')
+          : tr('Import stopped', 'Importazione interrotta');
+      status.textContent = wishNote.trim();
+      return;
     }
     title.textContent = tr('Locker updated', 'Armadietto aggiornato');
     status.textContent =
