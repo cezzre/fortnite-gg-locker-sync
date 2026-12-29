@@ -43,7 +43,7 @@ The `beta` branch serves test versions from its own raw link. For both scripts i
 
 - Merge the development branch into `beta`, keep the `/beta/` URLs, regenerate the meta file and run the tests.
 - Number test versions with a fourth part (`1.15.0.1`), so the next release is always higher. Test versions of the statistics script are `0.9.x` until its first release, 1.0.0.
-- The locker script on `beta` is 1.15.0.13: 1.15.0 plus the wishlist removal, developed on its own branch from `main`.
+- The locker script on `beta` is 1.16.0, the same as on `main`.
 - Release to `main` from the development branch, then bring `beta` to the same version. Never merge `beta` into `main`: its URLs would move every user to test versions.
 
 ## Architecture

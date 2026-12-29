@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.16.0 (in testing)
+## 1.16.0
 
-- Remove items from your Fortnite.GG wishlist once they have been added to your locker. A star marks them in the preview, struck through while the item is selected. Nothing else on your wishlist changes.
+- Remove items from your Fortnite.GG wishlist once they have been added to your locker. A star marks them in the preview, struck through while the item is selected.
 - Also list wishlist items that are already in your locker, in their own group, and remove the ones you select. This works even when there is nothing new to import. Items that are not on your Epic account start unselected.
 - If the wishlist cannot be read, the import goes on without changing it and says so.
 
