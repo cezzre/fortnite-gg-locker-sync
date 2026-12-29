@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.0 (in testing)
+
+- Remove items from your Fortnite.GG wishlist once they have been added to your locker. A star marks them in the preview, struck through while the item is selected. Nothing else on your wishlist changes.
+- If the wishlist cannot be read, the import goes on without changing it and says so.
+
 ## 1.15.0
 
 - Continue on its own after you allow access to a site. Safari can ask for permission the first time each site is contacted, which used to stop the import. The script now says which site it is waiting for and keeps trying for up to two minutes, or 30 seconds for the optional item list.

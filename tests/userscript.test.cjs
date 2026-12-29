@@ -74,7 +74,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
     globalThis.test = {config, supportedLanguages, normalizeLanguage, lang, translations, tr,
       valid, validDay, lockerURL, readLockerId, locker, mapped, compare, merge, approved, remaining,
       deflateLocker, importLink, request, reach, fetchData, collect, login, fresh,
-      renderedLocker, descriptions, confirmImport, preview, once, pause,
+      renderedLocker, descriptions, confirmImport, preview, once, pause, readWishlist, clearWishlist,
       isSprites, spriteMessages, spriteMessageKeys, spritePreviewLabels, st, spriteModules, spriteDeployment,
       spriteURL, readSpriteId, spriteSnapshot, spriteCatalog, spriteLevel, spriteInventory,
       collectSprites, spritePlan, freshSprites, spriteWritePending, confirmSprites, onceSprites,
@@ -91,6 +91,7 @@ function harness({ url = 'https://fortnite.gg/locker?id=424242', owns = true, fr
           case 'collect': collect=fn; break;
           case 'descriptions': descriptions=fn; break;
           case 'preview': preview=fn; break;
+          case 'readWishlist': readWishlist=fn; break;
           case 'confirmImport': confirmImport=fn; break;
           case 'readSpriteId': readSpriteId=fn; break;
           case 'spriteSnapshot': spriteSnapshot=fn; break;
@@ -611,6 +612,65 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.equal(h.api.status.textContent, 'Items added: 1. Total: 5.');
     assert.equal(h.api.close.textContent, 'Reload'); assert.equal(h.api.launcher.disabled, false);
     assert.equal(h.api.state().active, false); assert.equal(h.api.state().committed, false);
+  });
+  await check('wishlist reading accepts only one clear list on the own locker page', async () => {
+    const h = harness(), controller = h.start(); let scripts, owns = true;
+    h.replace('fetchData', async (url, options) => { assert.equal(url, 'https://fortnite.gg/locker?id=424242'); assert.equal(options.method, undefined); return ''; });
+    h.context.DOMParser = class { parseFromString() { return { querySelector: () => owns ? {} : null, querySelectorAll: () => scripts.map(textContent => ({ textContent })) }; } };
+    const read = () => h.api.readWishlist('424242', controller.signal);
+    scripts = ['ThisItems=[1,2];WishlistItems=[10,11];LockerItems=ThisItems;IsMy=true;'];
+    assert.deepEqual([...await read()], [10, 11]);
+    scripts = ['WishlistItems=[10,11,];']; assert.deepEqual([...await read()], [10, 11]);
+    owns = false; await assert.rejects(read()); owns = true;
+    scripts = ['WishlistItems=[];']; assert.equal((await read()).size, 0);
+    for (const bad of [[], ['WishlistItems=ThisItems;'], ['WishlistItems=[1];', 'WishlistItems=[2];'], ['WishlistItems=[1,1];'], ['WishlistItems=[0];'], ['WishlistItems=[1,'] ]) {
+      scripts = bad; await assert.rejects(read());
+    }
+  });
+  await check('wishlist cards show a badge that explains the removal', async () => {
+    const h = harness(), controller = h.start();
+    const pending = h.api.preview([{ id: 1, name: 'A', type: 'Outfit', known: true, wished: true }, { id: 2, name: 'B', type: 'Outfit', known: true, wished: false }], 10000, controller.signal);
+    const badges = h.document.nodes.filter(node => node.className === 'wish-badge');
+    assert.equal(badges.length, 1); assert.equal(badges[0]['aria-label'], 'In your wishlist: removed once added');
+    controller.abort(); await pending;
+  });
+  await check('only added wishlist items are removed, once each and after the import is confirmed', async () => {
+    const run = async ({ wishlist = [10, 11, 99], post, read, ...options } = {}) => {
+      const h = harness(); prepareFlow(h, options);
+      const listed = new Set(wishlist), posts = []; let reads = 0;
+      h.replace('readWishlist', async () => { reads++; if (read) read(reads); return new Set(listed); });
+      h.replace('fetchData', async (url, request) => {
+        assert.equal(url, '/wishlist'); assert.equal(request.method, 'POST');
+        assert.equal(h.document.frames.length, 1); assert.equal(h.document.frames[0].removed, true);
+        const id = Number(request.body.match(/^delete=(\d+)$/)[1]); posts.push(id); post(id, listed); return '';
+      });
+      await h.api.launcher.onclick({ isTrusted: true });
+      return { h, posts, listed, text: h.api.status.textContent };
+    };
+    const drop = (id, listed) => listed.delete(id);
+    // 11 is not selected and 99 is unrelated: both stay.
+    let r = await run({ post: drop });
+    assert.deepEqual(r.posts, [10]); assert.deepEqual([...r.listed], [11, 99]);
+    assert.equal(r.text, 'Items added: 1. Total: 5. Removed from your wishlist: 1.');
+    r = await run({ wishlist: [99], post: drop });
+    assert.deepEqual(r.posts, []); assert.equal(r.text, 'Items added: 1. Total: 5.');
+    // An ambiguous failure is never resent, and stops the remaining removals.
+    r = await run({ selected: [10, 11], post() { throw Error('timeout'); } });
+    assert.deepEqual(r.posts, [10]); assert.match(r.text, /^Items added: 2\..* Still in your wishlist: 2\.$/);
+    assert.equal(r.h.api.title.textContent, 'Locker updated'); assert.equal(r.h.api.state().reloadReady, true);
+    // The response was lost but the item is gone.
+    r = await run({ post(id, listed) { listed.delete(id); throw Error('timeout'); } });
+    assert.match(r.text, / Removed from your wishlist: 1\.$/);
+    // Unreadable before the preview: never touched. Unreadable afterwards: reported.
+    r = await run({ post: drop, read() { throw Error('offline'); } });
+    assert.deepEqual(r.posts, []); assert.equal(r.text, 'Items added: 1. Total: 5.');
+    r = await run({ post: drop, read(n) { if (n > 2) throw Error('offline'); } });
+    assert.deepEqual(r.posts, [10]); assert.match(r.text, /Wishlist changes could not be confirmed\.$/);
+    // Already removed by Fortnite.GG with the import: nothing to send.
+    const h = harness(); prepareFlow(h); let reads = 0;
+    h.replace('readWishlist', async () => new Set(reads++ ? [] : [10]));
+    await h.api.launcher.onclick({ isTrusted: true });
+    assert.match(h.api.status.textContent, / Removed from your wishlist: 1\.$/);
   });
   await check('existing selections, expired sessions, and invalid latest data prevent submission', async () => {
     for (const options of [{ latest: [...base, 10] }, { expires: 1 }, { latest: [1, 1] }]) {
