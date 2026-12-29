@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.15.0-7c3aed" alt="Version 1.15.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.16.0-7c3aed" alt="Version 1.16.0"></a>
   <a href="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml"><img src="https://github.com/cezzre/fortnite-gg-locker-sync/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
   <a href="#languages"><img src="https://img.shields.io/badge/languages-13-0ea5e9" alt="13 languages"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
