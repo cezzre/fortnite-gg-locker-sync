@@ -87,6 +87,8 @@ Items without a name start unselected, so you can look at them before adding the
 
 A **star** marks items on your Fortnite.GG wishlist. They are removed from it once they have been added to your locker, so the star is struck through while the item is selected.
 
+**Already in your locker** lists items that are still on your wishlist although your locker has them. Leave them selected to remove them from the wishlist, even if there is nothing new to import. Items that aren't on your Epic account start unselected, because you may still want them.
+
 Emotes built into cosmetics you own are included. **Bundles you may own** lists bundles whose items you all have. Epic doesn't report bundles, so they start unselected: add the ones you want.
 
 If your locker has items that aren't on your Epic account, the preview shows **Not owned on Epic**. Click **Show**, select the ones you want to take off your page and click **Remove**. They start unselected, so check first that you signed in to the right Epic account.
@@ -243,7 +245,7 @@ For the curious, and for anyone who wants to check the code. Each script is a si
 2. It reads your current locker and shows the new items in the preview.
 3. After you confirm, it reads the locker again and adds your selection to that latest version, so changes made in the meantime are kept.
 4. It submits one import through a hidden iframe, then checks the result with up to three reads. Only the reads are ever retried.
-5. If you added items that were marked as being on your wishlist, it removes them from it one at a time, checking the wishlist before each one. Each removal is sent once, then the result is checked.
+5. If you selected items marked as being on your wishlist, it removes them from it one at a time, checking the wishlist before each one. Each removal is sent once, then the result is checked.
 
 A removal works the same way: it submits the latest locker without the items you selected, and succeeds only if they are gone when it checks.
 
@@ -304,7 +306,7 @@ node tests/userscript.test.cjs
 node tests/stats.test.cjs
 ```
 
-The suites have 57 and 14 check groups and also run on GitHub for every push to `main` and every pull request. They use synthetic accounts and never sign in or perform a live import, so layout and userscript manager behavior need testing in a real browser.
+The suites have 60 and 14 check groups and also run on GitHub for every push to `main` and every pull request. They use synthetic accounts and never sign in or perform a live import, so layout and userscript manager behavior need testing in a real browser.
 
 For a release, increase `@version` and copy the complete userscript header into the script's `.meta.js` file. The tests reject a mismatch.
 

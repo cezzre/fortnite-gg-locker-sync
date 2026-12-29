@@ -666,11 +666,63 @@ async function check(name, run) { await run(); groups++; console.log('PASS', nam
     assert.deepEqual(r.posts, []); assert.equal(r.text, 'Items added: 1. Total: 5.');
     r = await run({ post: drop, read(n) { if (n > 2) throw Error('offline'); } });
     assert.deepEqual(r.posts, [10]); assert.match(r.text, /Wishlist changes could not be confirmed\.$/);
+    // Already in the locker: offered too, together with additions or alone.
+    r = await run({ wishlist: [1, 10, 99], selected: [1, 10], post: drop });
+    assert.deepEqual(r.posts, [1, 10]); assert.deepEqual([...r.listed], [99]);
+    assert.match(r.text, /^Items added: 1\..* Removed from your wishlist: 2\.$/);
     // Already removed by Fortnite.GG with the import: nothing to send.
     const h = harness(); prepareFlow(h); let reads = 0;
     h.replace('readWishlist', async () => new Set(reads++ ? [] : [10]));
     await h.api.launcher.onclick({ isTrusted: true });
     assert.match(h.api.status.textContent, / Removed from your wishlist: 1\.$/);
+  });
+  await check('wishlist items already in the locker can be removed without any import', async () => {
+    const setup = ({ selected, current = [1, 2, 3], latest = current, post = (id, listed) => listed.delete(id) } = {}) => {
+      const h = harness(), listed = new Set([1, 2, 99]), posts = []; let shown;
+      prepareFlow(h, { incoming: new Set([1, 3]), current, latest });
+      h.replace('collect', async () => ({ result: new Set([1, 3]), skipped: new Set(), details: new Map(), createdDay: '2021-02-03', unowned: new Map([[2, {}]]) }));
+      h.replace('preview', async (rows, expires, signal, options) => { shown = { rows, options, status: h.api.status.textContent }; return selected || [...options.chosen]; });
+      h.replace('readWishlist', async () => new Set(listed));
+      h.replace('fetchData', async (url, request) => {
+        assert.equal(url, '/wishlist'); assert.equal(h.api.state().committed, true); assert.equal(h.api.close.disabled, true);
+        const id = Number(request.body.slice(7)); posts.push(id); post(id, listed); return '';
+      });
+      return { h, listed, posts, get shown() { return shown; }, run: () => h.api.launcher.onclick({ isTrusted: true }) };
+    };
+    // 2 is not on Epic: it is listed, but its wish starts unselected.
+    let t = setup(); await t.run();
+    assert.deepEqual(Array.from(t.shown.rows, r => [r.id, r.tidy, r.wished, r.unowned]), [[1, true, true, false], [2, true, true, true]]);
+    assert.deepEqual([...t.shown.options.chosen], [1]);
+    assert.match(t.shown.status, /No new items found\. In your wishlist but already in your locker: 2\./);
+    assert.deepEqual(t.posts, [1]); assert.deepEqual([...t.listed], [2, 99]); assert.equal(t.h.document.frames.length, 0);
+    assert.equal(t.h.api.title.textContent, 'Wishlist updated'); assert.equal(t.h.api.status.textContent, 'Removed from your wishlist: 1.');
+    assert.equal(t.h.api.close.textContent, 'Reload');
+    // Left the locker while the preview was open: the wish stays.
+    t = setup({ latest: [2, 3] }); await t.run();
+    assert.deepEqual(t.posts, []); assert.equal(t.h.api.status.textContent, 'Locker changed. Reload and try again.'); assert.equal(t.h.document.frames.length, 0);
+    t = setup({ post() { throw Error('timeout'); } }); await t.run();
+    assert.deepEqual(t.posts, [1]); assert.equal(t.h.api.title.textContent, 'Import stopped');
+    assert.equal(t.h.api.status.textContent, 'Still in your wishlist: 1.');
+  });
+  await check('the preview lists wishlist leftovers first and names the action after the selection', async () => {
+    const h = harness(), controller = h.start();
+    const pending = h.api.preview([
+      { id: 5, name: 'New', type: 'Outfit', known: true },
+      { id: 1, name: 'Old', type: 'Outfit', known: true, tidy: true, wished: true },
+      { id: 2, name: 'Pack', type: 'Bundle', known: false, parts: 2, tidy: true, wished: true, unowned: true }
+    ], 10000, controller.signal);
+    assert.deepEqual(h.document.nodes.filter(node => node.tag === 'h3').map(node => node.textContent), ['Already in your locker 2', 'Outfit 1']);
+    assert.deepEqual(h.document.nodes.filter(node => node.className === 'note').map(node => node.textContent), ['Not owned on Epic']);
+    assert.equal(h.document.nodes.filter(node => node['aria-label'] === 'In your wishlist: will be removed').length, 2);
+    assert.equal(h.api.ok.textContent, 'Import (2)');
+    const box = h.document.nodes.find(node => node.tag === 'input' && node['aria-label'] === 'New');
+    box.checked = false; box.onchange(); assert.equal(h.api.ok.textContent, 'Update wishlist (1)');
+    controller.abort(); await pending;
+  });
+  await check('catalog names cover every item, and bundles keep their marker', () => {
+    const { mapped } = harness().api;
+    const { named } = mapped(items, { ...catalog, Test_Bundle: 30000 }, [], { Test_Bundle: { items: ['cosmetic0', 'cosmetic9'] } });
+    assert.equal(named.get(5).key, 'cosmetic4'); assert.equal(named.get(30000).parts, 2);
   });
   await check('existing selections, expired sessions, and invalid latest data prevent submission', async () => {
     for (const options of [{ latest: [...base, 10] }, { expires: 1 }, { latest: [1, 1] }]) {

@@ -43,7 +43,7 @@ The `beta` branch serves test versions from its own raw link. For both scripts i
 
 - Merge the development branch into `beta`, keep the `/beta/` URLs, regenerate the meta file and run the tests.
 - Number test versions with a fourth part (`1.15.0.1`), so the next release is always higher. Test versions of the statistics script are `0.9.x` until its first release, 1.0.0.
-- The locker script on `beta` is 1.15.0.12: 1.15.0 plus the wishlist removal, developed on its own branch from `main`.
+- The locker script on `beta` is 1.15.0.13: 1.15.0 plus the wishlist removal, developed on its own branch from `main`.
 - Release to `main` from the development branch, then bring `beta` to the same version. Never merge `beta` into `main`: its URLs would move every user to test versions.
 
 ## Architecture
@@ -53,7 +53,7 @@ The `beta` branch serves test versions from its own raw link. For both scripts i
 Everything lives in one IIFE. `@match` covers all of Fortnite.GG only so managers list the script on every page. The IIFE returns early unless the page is a top-level `/locker` or `/sprites` collection page (no `custom-sort` or `import` parameter). `isSprites` then selects one of two flows, both started by `launcher.onclick`, which owns the abort controller, the per-collection Web Lock, error display and cleanup.
 
 **Locker flow (`once`)**: `login` (Epic device code) → `collect` (`athena` and `common_core` profiles, mapped to Fortnite.GG IDs through `/api/items.json`, plus built-in emotes from Fortnite-API and complete bundles from `/api/bundles.json`) → `fresh` → `descriptions` (names from Fortnite-API) → `preview` → `fresh` again → `importLink` → hidden iframe → `confirmImport` → `clearWishlist`.
-- `readWishlist` reads the `WishlistItems` array from the locker page. It is optional: unreadable means the wishlist is left alone. `clearWishlist` sends the site's own `POST /wishlist` with `delete=<id>`, one item each, only for items marked in the preview and confirmed in the locker. Its failure must not make the import look failed.
+- `readWishlist` reads the `WishlistItems` array from the locker page. It is optional: unreadable means the wishlist is left alone. `clearWishlist` sends the site's own `POST /wishlist` with `delete=<id>`, one item each, only for items marked in the preview and confirmed in the locker. `tidy` rows are wishes whose item is already in the locker: they share the additions view but must never enter the import payload, and start unselected if Epic lacks the item. With only those selected, no import is submitted. Its failure must not make the import look failed.
 - The import payload is the *whole* merged locker, not just the additions: the Athena creation date plus delta-encoded sorted IDs, raw-DEFLATEd by the local `deflateLocker` and base64url-encoded.
 - Bundles are inferred, not reported by Epic: a detail with `parts` is a bundle, always unselected and in its own group. Both extra lists are optional; if one fails, `partial` adds a note.
 - `unownedItems` lists locker items Epic lacks: only named entries of the main Fortnite-API list, matched by exact ID, never bundles. `once` alternates two `preview` views (null means switch); `remaining` builds the payload without the selected items. This relies on the site's import replacing the locker rather than merging (a live removal worked 2026-12-27); `confirmImport` fails if removed items are still there.
