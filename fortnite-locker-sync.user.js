@@ -13,7 +13,7 @@
 // @name:ru      Fortnite.GG • Синхронизация шкафчика и духов
 // @name:tr      Fortnite.GG • Dolabı ve büyücükleri eşitle
 // @namespace    local.fortnite.sync
-// @version      1.15.0.11
+// @version      1.15.0.12
 // @description  Preview and selectively sync Epic Games cosmetics and Sprites with your own Fortnite.GG collections.
 // @description:ar زامن عناصر التجميل والأرواح من Epic Games مع مجموعاتك على Fortnite.GG، مع معاينة التغييرات واختيارها.
 // @description:de Synchronisiere kosmetische Gegenstände und Geister von Epic Games mit deinen Fortnite.GG-Sammlungen – mit Vorschau und Auswahl.
@@ -109,6 +109,14 @@ SOFTWARE.
     normalizeLanguage(document.documentElement.lang) || normalizeLanguage(navigator.language) || 'en';
   const translations = {
     'ar': {
+      'In your wishlist: removed once added': 'في قائمة أمنياتك: سيُزال منها بعد إضافته',
+      ' In your wishlist, removed once added: ': ' في قائمة أمنياتك وستُزال منها بعد إضافتها: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' تعذر التحقق من قائمة أمنياتك، لذا لن تتغير.',
+      'Updating your wishlist… ': 'جارٍ تحديث قائمة أمنياتك… ',
+      ' Removed from your wishlist: ': ' أُزيلت من قائمة أمنياتك: ',
+      ' Still in your wishlist: ': ' ما زالت في قائمة أمنياتك: ',
+      ' Wishlist changes could not be confirmed.': ' تعذر تأكيد تغييرات قائمة الأمنيات.',
       'Bundles you may own': 'حزم قد تكون لديك',
       'Items owned: ': 'العناصر المملوكة: ',
       ' Bundles or built-in emotes could not be checked.': ' تعذر التحقق من الحزم أو الرقصات المدمجة.',
@@ -194,6 +202,15 @@ SOFTWARE.
         '. إذا طلب المتصفح إذنًا، فاسمح به: سيستمر الاستيراد تلقائيًا.',
     },
     'de': {
+      'In your wishlist: removed once added': 'Auf deiner Wunschliste: wird nach dem Hinzufügen entfernt',
+      ' In your wishlist, removed once added: ': ' Auf deiner Wunschliste, nach dem Hinzufügen entfernt: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' Deine Wunschliste konnte nicht geprüft werden und bleibt daher unverändert.',
+      'Updating your wishlist… ': 'Wunschliste wird aktualisiert… ',
+      ' Removed from your wishlist: ': ' Von deiner Wunschliste entfernt: ',
+      ' Still in your wishlist: ': ' Noch auf deiner Wunschliste: ',
+      ' Wishlist changes could not be confirmed.':
+        ' Änderungen an der Wunschliste konnten nicht bestätigt werden.',
       'Bundles you may own': 'Pakete, die du vielleicht besitzt',
       'Items owned: ': 'Gegenstände im Besitz: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -284,6 +301,15 @@ SOFTWARE.
         '. Falls dein Browser um Erlaubnis bittet, stimme zu: Der Import läuft dann von selbst weiter.',
     },
     'es': {
+      'In your wishlist: removed once added': 'En tu lista de deseos: se quitará al añadirlo',
+      ' In your wishlist, removed once added: ': ' En tu lista de deseos, se quitarán al añadirlos: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' No se ha podido comprobar tu lista de deseos, así que no cambiará.',
+      'Updating your wishlist… ': 'Actualizando tu lista de deseos… ',
+      ' Removed from your wishlist: ': ' Quitados de tu lista de deseos: ',
+      ' Still in your wishlist: ': ' Siguen en tu lista de deseos: ',
+      ' Wishlist changes could not be confirmed.':
+        ' No se han podido confirmar los cambios en la lista de deseos.',
       'Bundles you may own': 'Lotes que quizá tengas',
       'Items owned: ': 'Objetos que tienes: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -374,6 +400,15 @@ SOFTWARE.
         '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'es-419': {
+      'In your wishlist: removed once added': 'En tu lista de deseos: se quitará al agregarlo',
+      ' In your wishlist, removed once added: ': ' En tu lista de deseos, se quitarán al agregarlos: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' No se pudo comprobar tu lista de deseos, así que no cambiará.',
+      'Updating your wishlist… ': 'Actualizando tu lista de deseos… ',
+      ' Removed from your wishlist: ': ' Quitados de tu lista de deseos: ',
+      ' Still in your wishlist: ': ' Siguen en tu lista de deseos: ',
+      ' Wishlist changes could not be confirmed.':
+        ' No se pudieron confirmar los cambios en la lista de deseos.',
       'Bundles you may own': 'Lotes que quizás tengas',
       'Items owned: ': 'Objetos que tienes: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -464,6 +499,15 @@ SOFTWARE.
         '. Si el navegador pide permiso, acéptalo: la importación continuará sola.',
     },
     'fr': {
+      'In your wishlist: removed once added': 'Dans votre liste de souhaits : retiré après l’ajout',
+      ' In your wishlist, removed once added: ': ' Dans votre liste de souhaits, retirés après l’ajout : ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' Impossible de vérifier votre liste de souhaits : elle ne changera pas.',
+      'Updating your wishlist… ': 'Mise à jour de votre liste de souhaits… ',
+      ' Removed from your wishlist: ': ' Retirés de votre liste de souhaits : ',
+      ' Still in your wishlist: ': ' Toujours dans votre liste de souhaits : ',
+      ' Wishlist changes could not be confirmed.':
+        ' Impossible de confirmer les changements de la liste de souhaits.',
       'Bundles you may own': 'Packs que vous avez peut-être',
       'Items owned: ': 'Objets possédés : ',
       ' Bundles or built-in emotes could not be checked.':
@@ -554,6 +598,14 @@ SOFTWARE.
         '. Si votre navigateur demande une autorisation, acceptez-la : l’importation continuera toute seule.',
     },
     'ja': {
+      'In your wishlist: removed once added': 'ウィッシュリストに登録済み：追加後に削除されます',
+      ' In your wishlist, removed once added: ': ' ウィッシュリストに登録済み（追加後に削除）: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' ウィッシュリストを確認できなかったため、変更しません。',
+      'Updating your wishlist… ': 'ウィッシュリストを更新中… ',
+      ' Removed from your wishlist: ': ' ウィッシュリストから削除: ',
+      ' Still in your wishlist: ': ' ウィッシュリストに残っているアイテム: ',
+      ' Wishlist changes could not be confirmed.': ' ウィッシュリストの変更を確認できませんでした。',
       'Bundles you may own': '所有している可能性のあるバンドル',
       'Items owned: ': '所有アイテム数: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -644,6 +696,14 @@ SOFTWARE.
         '。ブラウザーに許可を求められたら、許可してください。インポートは自動的に続行されます。',
     },
     'ko': {
+      'In your wishlist: removed once added': '위시리스트에 있음: 추가 후 삭제됩니다',
+      ' In your wishlist, removed once added: ': ' 위시리스트에 있으며 추가 후 삭제될 아이템: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' 위시리스트를 확인할 수 없어 변경하지 않습니다.',
+      'Updating your wishlist… ': '위시리스트 업데이트 중… ',
+      ' Removed from your wishlist: ': ' 위시리스트에서 삭제됨: ',
+      ' Still in your wishlist: ': ' 위시리스트에 남아 있음: ',
+      ' Wishlist changes could not be confirmed.': ' 위시리스트 변경 사항을 확인할 수 없습니다.',
       'Bundles you may own': '보유 중일 수 있는 번들',
       'Items owned: ': '보유한 아이템: ',
       ' Bundles or built-in emotes could not be checked.': ' 번들 또는 내장 이모트를 확인할 수 없습니다.',
@@ -731,6 +791,14 @@ SOFTWARE.
         '. 브라우저에서 권한을 요청하면 허용해 주세요. 가져오기가 자동으로 계속됩니다.',
     },
     'pl': {
+      'In your wishlist: removed once added': 'Na twojej liście życzeń: zniknie z niej po dodaniu',
+      ' In your wishlist, removed once added: ': ' Na twojej liście życzeń, do usunięcia po dodaniu: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' Nie udało się sprawdzić listy życzeń, więc się nie zmieni.',
+      'Updating your wishlist… ': 'Aktualizowanie listy życzeń… ',
+      ' Removed from your wishlist: ': ' Usunięto z listy życzeń: ',
+      ' Still in your wishlist: ': ' Nadal na liście życzeń: ',
+      ' Wishlist changes could not be confirmed.': ' Nie udało się potwierdzić zmian na liście życzeń.',
       'Bundles you may own': 'Pakiety, które możesz mieć',
       'Items owned: ': 'Posiadane przedmioty: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -818,6 +886,15 @@ SOFTWARE.
         '. Jeśli przeglądarka poprosi o zgodę, zezwól: import będzie kontynuowany automatycznie.',
     },
     'pt-BR': {
+      'In your wishlist: removed once added': 'Na sua lista de desejos: será removido ao ser adicionado',
+      ' In your wishlist, removed once added: ': ' Na sua lista de desejos, removidos ao serem adicionados: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' Não foi possível verificar sua lista de desejos, então ela não será alterada.',
+      'Updating your wishlist… ': 'Atualizando sua lista de desejos… ',
+      ' Removed from your wishlist: ': ' Removidos da sua lista de desejos: ',
+      ' Still in your wishlist: ': ' Ainda na sua lista de desejos: ',
+      ' Wishlist changes could not be confirmed.':
+        ' Não foi possível confirmar as mudanças na lista de desejos.',
       'Bundles you may own': 'Pacotões que você talvez tenha',
       'Items owned: ': 'Itens que você tem: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -907,6 +984,14 @@ SOFTWARE.
         '. Se o navegador pedir permissão, permita: a importação continuará sozinha.',
     },
     'ru': {
+      'In your wishlist: removed once added': 'В списке желаний: будет удалено из него после добавления',
+      ' In your wishlist, removed once added: ': ' В списке желаний, будут удалены после добавления: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' Не удалось проверить список желаний, поэтому он не изменится.',
+      'Updating your wishlist… ': 'Обновление списка желаний… ',
+      ' Removed from your wishlist: ': ' Удалено из списка желаний: ',
+      ' Still in your wishlist: ': ' Осталось в списке желаний: ',
+      ' Wishlist changes could not be confirmed.': ' Не удалось подтвердить изменения в списке желаний.',
       'Bundles you may own': 'Наборы, которые могут у вас быть',
       'Items owned: ': 'Предметов в наличии: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -995,6 +1080,14 @@ SOFTWARE.
         '. Если браузер запросит разрешение, предоставьте его: импорт продолжится автоматически.',
     },
     'tr': {
+      'In your wishlist: removed once added': 'İstek listende: eklendikten sonra listeden kaldırılır',
+      ' In your wishlist, removed once added: ': ' İstek listende olup eklendikten sonra kaldırılacaklar: ',
+      ' Your wishlist could not be checked, so it will not change.':
+        ' İstek listen kontrol edilemedi, bu yüzden değişmeyecek.',
+      'Updating your wishlist… ': 'İstek listen güncelleniyor… ',
+      ' Removed from your wishlist: ': ' İstek listenden kaldırılanlar: ',
+      ' Still in your wishlist: ': ' Hâlâ istek listende olanlar: ',
+      ' Wishlist changes could not be confirmed.': ' İstek listesi değişiklikleri doğrulanamadı.',
       'Bundles you may own': 'Sahip olabileceğin paketler',
       'Items owned: ': 'Sahip olunan eşyalar: ',
       ' Bundles or built-in emotes could not be checked.':
@@ -2143,6 +2236,70 @@ SOFTWARE.
     );
   }
 
+  // The locker page also carries the signed-in user's wishlist. Anything but one
+  // clear list throws: callers then leave the wishlist alone.
+  async function readWishlist(lockerId, signal) {
+    const html = await fetchData(
+      lockerURL(lockerId),
+      { credentials: 'same-origin', cache: 'no-store' },
+      'text',
+      signal,
+      config.snapshotTimeoutMs,
+    );
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const lists = Array.from(doc.querySelectorAll('script:not([src])')).flatMap((script) => [
+      ...script.textContent.matchAll(/\bWishlistItems\s*=\s*(\[[\s\d,"']*\])/g),
+    ]);
+    if (!doc.querySelector('#change-privacy') || lists.length !== 1) throw Error('Wishlist unavailable');
+    // The site leaves a trailing comma in its lists.
+    const ids = JSON.parse(lists[0][1].replace(/'/g, '"').replace(/,\s*\]$/, ']')).map(Number);
+    if (!valid(ids, true)) throw Error('Wishlist unavailable');
+    return new Set(ids);
+  }
+
+  // Runs after the locker import is confirmed, so a failure here never throws: it
+  // returns how many items are still listed, or null if that cannot be read.
+  async function clearWishlist(ids, lockerId, signal) {
+    try {
+      for (const [index, id] of ids.entries()) {
+        status.textContent =
+          tr('Updating your wishlist… ', 'Aggiornamento della wishlist… ') + (index + 1) + ' / ' + ids.length;
+        meter.hidden = false;
+        fill.style.cssText = '--p:' + index / ids.length;
+        // Fortnite.GG may already have removed it with the import.
+        if (!(await readWishlist(lockerId, signal)).has(id)) continue;
+        assertRunning(signal);
+        // The site's own request: one item each, sent once and never retried.
+        await fetchData(
+          '/wishlist',
+          {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'delete=' + id,
+          },
+          'text',
+          signal,
+        );
+      }
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+    let left = null;
+    for (const ms of [500, 2000]) {
+      await pause(ms, signal);
+      try {
+        const listed = await readWishlist(lockerId, signal);
+        left = ids.filter((id) => listed.has(id)).length;
+        if (!left) break;
+      } catch (error) {
+        if (signal.aborted) throw error;
+      }
+    }
+    meter.hidden = true;
+    return left;
+  }
+
   // Epic's module IDs are public service identifiers, not installer account data.
   const spriteDeployment = '62a9473a2dca46b29ccf17577fcf42d7';
   const spriteModules = Object.freeze({
@@ -2992,6 +3149,9 @@ p{margin:0;padding:10px 20px 16px;color:#b9bbbe;font-size:14.5px;overflow-wrap:a
 .items .sprite-name{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 .items .pick{position:absolute;top:8px;inset-inline-end:8px;z-index:4}
 .items .pick:not(:checked){background:rgba(0,0,0,.55)}
+.wish-badge{position:absolute;top:8px;inset-inline-start:8px;z-index:4;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(0,0,0,.7);color:var(--fngg-yellow)}
+.wish-badge svg{width:20px;height:20px}
+.sprite-card:not(:has(.pick:checked)) .wish-strike{display:none}
 .sprite-art{flex:none;align-self:stretch;width:84px}
 .list-view .sprite-body{gap:3px;justify-content:center}
 .list-view .sprite-name{align-self:flex-start;max-width:100%;font-size:16px}
@@ -3183,6 +3343,35 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
         g.list.append(node);
         return node;
       }
+      // A star for wishlist items, struck through while the card is selected.
+      function wishBadge() {
+        const badge = el('span', '', 'wish-badge'),
+          svg = document.createElementNS(ns, 'svg'),
+          label = tr('In your wishlist: removed once added', 'Nella tua wishlist: rimosso dopo l’aggiunta');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        for (const [d, color, width] of [
+          ['M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'],
+          ['M3 3l18 18', '#101014', '6'],
+          ['M3 3l18 18', '#fff', '2.5'],
+        ]) {
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', d);
+          path.setAttribute('fill', color ? 'none' : 'currentColor');
+          if (color) {
+            path.setAttribute('class', 'wish-strike');
+            path.setAttribute('stroke', color);
+            path.setAttribute('stroke-width', width);
+            path.setAttribute('stroke-linecap', 'round');
+          }
+          svg.append(path);
+        }
+        badge.setAttribute('role', 'img');
+        badge.setAttribute('aria-label', label);
+        badge.title = label;
+        badge.append(svg);
+        return badge;
+      }
       function itemCard(r) {
         const g = r.parts
           ? group('bundle', r.type, 'group', 'items')
@@ -3201,6 +3390,7 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
               : r.type + ' · #' + r.id,
           '',
           '',
+          ...(r.wished ? [wishBadge()] : []),
         ).title = r.name + ' · ' + r.type + ' · #' + r.id;
       }
       function spriteCard(r) {
@@ -3311,6 +3501,18 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     status.textContent = tr('Loading item names and types…', 'Caricamento di nomi e categorie…');
     const rows = ids.length ? await descriptions(ids, details, signal, cosmetics) : [];
     assertRunning(signal);
+    // The import does not depend on the wishlist: if it is unreadable, leave it alone.
+    let wished = null;
+    if (ids.length) {
+      try {
+        wished = await readWishlist(lockerId, signal);
+      } catch (error) {
+        if (signal.aborted) throw error;
+      }
+      assertRunning(signal);
+    }
+    for (const row of rows) row.wished = !!wished?.has(row.id);
+    const wishedCount = rows.filter((row) => row.wished).length;
     const extraRows = extra.length ? await descriptions(extra, unowned, signal, cosmetics) : [];
     assertRunning(signal);
     const account =
@@ -3352,6 +3554,20 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
           (ids.length
             ? tr('Select items to add.', 'Scegli gli oggetti da aggiungere.')
             : tr('No new items found.', 'Nessun nuovo oggetto trovato.')) +
+          (wishedCount
+            ? tr(
+                ' In your wishlist, removed once added: ',
+                ' Nella tua wishlist, rimossi dopo l’aggiunta: ',
+              ) +
+              wishedCount +
+              '.'
+            : '') +
+          (ids.length && !wished
+            ? tr(
+                ' Your wishlist could not be checked, so it will not change.',
+                ' Non è stato possibile controllare la wishlist, quindi non cambierà.',
+              )
+            : '') +
           note;
         selected = await preview(rows, expires, signal, { unowned: extra.length, chosen: additions });
       }
@@ -3411,14 +3627,33 @@ footer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
       frame.remove();
     }
 
+    reloadReady = true;
+    // Only items marked in the preview and added by this import.
+    const before = new Set(latest),
+      unwish = removing ? [] : selected.filter((id) => wished?.has(id) && result.has(id) && !before.has(id));
+    let wishNote = '';
+    if (unwish.length) {
+      const left = await clearWishlist(unwish, lockerId, signal);
+      if (left === null)
+        wishNote = tr(
+          ' Wishlist changes could not be confirmed.',
+          ' Non è stato possibile confermare le modifiche alla wishlist.',
+        );
+      else {
+        if (left < unwish.length)
+          wishNote =
+            tr(' Removed from your wishlist: ', ' Rimossi dalla wishlist: ') + (unwish.length - left) + '.';
+        if (left) wishNote += tr(' Still in your wishlist: ', ' Ancora nella wishlist: ') + left + '.';
+      }
+    }
     title.textContent = tr('Locker updated', 'Armadietto aggiornato');
     status.textContent =
       (removing ? tr('Items removed: ', 'Oggetti rimossi: ') : tr('Items added: ', 'Oggetti aggiunti: ')) +
       Math.abs(next.length - latest.length) +
       tr('. Total: ', '. Totale: ') +
       actual.length +
-      '.';
-    reloadReady = true;
+      '.' +
+      wishNote;
   }
   launcher.onclick = async (e) => {
     if (!e.isTrusted || launcher.disabled) return;

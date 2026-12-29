@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.0 (in testing)
+
+- Remove items from your Fortnite.GG wishlist once they have been added to your locker. A star marks them in the preview, struck through while the item is selected. Nothing else on your wishlist changes.
+- If the wishlist cannot be read, the import goes on without changing it and says so.
+
 ## Statistics 1.0.0 (in testing)
 
 - New, separate script: **Statistics** in the Fortnite.GG menu, on every page. The locker script does not change and does not need it. It shows your own wins, K/D, eliminations, time played, modes and ranks, with one page per season and one for all time. The current season adds the items you used and what you played recently, and with whom; all time adds your best seasons, most used items and most frequent teammates. It also works when your statistics are private, and nothing is stored.
